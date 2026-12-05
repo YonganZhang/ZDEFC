@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-label="ZDEFC Concrete Code Walkthrough: AST-OCC Sibling Splice, BOFCQ Digest, and Symmetric Barrier">
+  <style>
+    :root {
+      --bg: #FAF9F6; --card: #FFFFFF; --code: #15191D; --code-ink: #E8ECEF; --code-muted: #8B949E;
+      --border: #D5D0C5; --ink: #14171A; --muted: #5C646D;
+      --accent: #1B5E43; --accent-soft: #E8F1EC; --blue: #365B82; --blue-soft: #EAF0F6; --gold: #D9A441;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111417; --card: #171B1F; --code: #0C0F12; --code-ink: #E8ECEF; --code-muted: #8B949E;
+        --border: #2B323A; --ink: #EAE8E1; --muted: #8E969F;
+        --accent: #4CCB96; --accent-soft: #142B22; --blue: #76A5D6; --blue-soft: #182534; --gold: #E5B95C;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    .bg { fill: var(--bg); }
+    .panel { fill: var(--card); stroke: var(--border); stroke-width: 1.4; rx: 8; }
+    .codebox { fill: var(--code); stroke: var(--border); stroke-width: 1; rx: 5; }
+    .hdr { font-size: 13px; font-weight: 700; }
+    .kicker { font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; }
+    .sub { font-size: 10.5px; fill: var(--muted); }
+    .ct { font-family: ui-monospace, Menlo, monospace; font-size: 10px; fill: var(--code-ink); }
+    .cm { font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; fill: var(--code-muted); }
+    .ca { font-family: ui-monospace, Menlo, monospace; font-size: 10px; fill: #7EE2B8; }
+    .cb { font-family: ui-monospace, Menlo, monospace; font-size: 10px; fill: #8ABDF5; }
+    .cs { font-family: ui-monospace, Menlo, monospace; font-size: 10px; fill: #E8C48E; }
+
+    /* Single unified 9s clock across all 3 walkthrough phases */
+    .step1 { animation: s1 9s ease-in-out infinite; }
+    .step2 { animation: s2 9s ease-in-out infinite; }
+    .step3 { animation: s3 9s ease-in-out infinite; }
+    .wire1 { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 7 5; animation: flow1 9s linear infinite; }
+    .wire2 { fill: none; stroke: var(--blue); stroke-width: 2.2; stroke-dasharray: 7 5; animation: flow2 9s linear infinite; }
+    .pulsebar { fill: var(--accent); animation: scan 9s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+    @keyframes s1 { 0%, 31% { opacity: 1; } 36%, 94% { opacity: 0.62; } 100% { opacity: 1; } }
+    @keyframes s2 { 0%, 28% { opacity: 0.62; } 33%, 64% { opacity: 1; } 69%, 100% { opacity: 0.62; } }
+    @keyframes s3 { 0%, 61% { opacity: 0.62; } 66%, 96% { opacity: 1; } 100% { opacity: 0.62; } }
+    @keyframes flow1 { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -120; } }
+    @keyframes flow2 { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -120; } }
+    @keyframes scan {
+      0%, 28% { transform: translateX(0px); }
+      33%, 61% { transform: translateX(311px); }
+      66%, 94% { transform: translateX(622px); }
+      100% { transform: translateX(0px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transform: none !important; opacity: 1 !important; } }
+  </style>
+
+  <rect class="bg" width="960" height="310" rx="10"/>
+  <text x="24" y="28" class="hdr" style="font-size:14.5px;">Concrete Walkthrough: Concurrent Sibling Edits in tiktoken/core.py (Chat = 0 · Lock-Free)</text>
+  <text x="936" y="28" text-anchor="end" class="kicker" style="fill:var(--accent);">NO PRE-WRITE LEASES · NO DIALOGUE</text>
+
+  <!-- Unified progress track -->
+  <rect x="24" y="38" width="912" height="3" rx="1.5" fill="var(--border)"/>
+  <rect class="pulsebar" x="24" y="38" width="290" height="3" rx="1.5"/>
+
+  <!-- Step 1: Child-Masked AST-OCC -->
+  <g class="step1">
+    <rect class="panel" x="24" y="54" width="290" height="232"/>
+    <text x="38" y="75" class="kicker" style="fill:var(--accent);">STEP 1 · WRITING STAGE (AST-OCC)</text>
+    <text x="38" y="93" class="hdr">Sibling AST Splice</text>
+    <text x="38" y="108" class="sub">Child-masked SHA256 keeps siblings unblocked</text>
+
+    <rect class="codebox" x="36" y="118" width="266" height="122"/>
+    <text x="46" y="135" class="cm"># class Encoding hashes &lt;CHILD:c&gt; slots</text>
+    <text x="46" y="151" class="cb">def encode(self, text, ...):  <tspan class="cm"># Agent 1</tspan></text>
+    <text x="46" y="166" class="ca">+   if transformers: return self._enc()</text>
+    <text x="46" y="185" class="cb">def decode_batch(self, batch): <tspan class="cm"># Agent 2</tspan></text>
+    <text x="46" y="200" class="ca">+   if self._pool(batch): return par()</text>
+    <text x="46" y="220" class="cm"># Stale read -&gt; local ±30-line refresh_hint</text>
+    <text x="46" y="233" class="cm"># 101/101 Lite-100 rejections fixed locally</text>
+
+    <rect x="36" y="249" width="266" height="24" rx="4" fill="var(--accent-soft)"/>
+    <text x="169" y="265" text-anchor="middle" class="kicker" style="fill:var(--accent);">ADMITTED IN PLACE · 0 LOCKS ACQUIRED</text>
+  </g>
+
+  <path class="wire1" d="M 314 170 L 331 170"/>
+  <polygon points="329,165 337,170 329,175" fill="var(--accent)"/>
+
+  <!-- Step 2: Bounded BOFCQ + Swarm Digest -->
+  <g class="step2">
+    <rect class="panel" x="335" y="54" width="290" height="232"/>
+    <text x="349" y="75" class="kicker" style="fill:var(--blue);">STEP 2 · COORDINATION (BOFCQ + SWARM)</text>
+    <text x="349" y="93" class="hdr">Bounded Turn-Start Digest</text>
+    <text x="349" y="108" class="sub">Extracted from committed code (≤ 512 tok)</text>
+
+    <rect class="codebox" x="347" y="118" width="266" height="122"/>
+    <text x="357" y="135" class="cm">// Turn-start JSON injected to Agent 2</text>
+    <text x="357" y="151" class="cb">"symbol"<tspan class="ct">: </tspan><tspan class="cs">"Encoding.encode:FunctionDef"</tspan></text>
+    <text x="357" y="166" class="cb">"status"<tspan class="ct">: </tspan><tspan class="ca">"verified_pass"</tspan></text>
+    <text x="357" y="182" class="cb">"delta"<tspan class="ct">: </tspan><tspan class="cs">"+ if transformers: ..."</tspan></text>
+    <text x="357" y="200" class="cb">"pheromone_alerts"<tspan class="ct">: </tspan><tspan class="cs">[1-hop, τ=0.50]</tspan></text>
+    <text x="357" y="216" class="cb">"firefly_beacon"<tspan class="ct">: </tspan><tspan class="cs">{pulse: "1/2", sig}</tspan></text>
+    <text x="357" y="233" class="cm">// Zero natural-language peer chat</text>
+
+    <rect x="347" y="249" width="266" height="24" rx="4" fill="var(--blue-soft)"/>
+    <text x="480" y="265" text-anchor="middle" class="kicker" style="fill:var(--blue);">ARTIFACT-MEDIATED · 0 CHAT TOKENS</text>
+  </g>
+
+  <path class="wire2" d="M 625 170 L 642 170"/>
+  <polygon points="640,165 648,170 640,175" fill="var(--blue)"/>
+
+  <!-- Step 3: Termite Mold & Symmetric Barrier -->
+  <g class="step3">
+    <rect class="panel" x="646" y="54" width="290" height="232"/>
+    <text x="660" y="75" class="kicker" style="fill:var(--accent);">STEP 3 · INTEGRATION (MOLD + BARRIER)</text>
+    <text x="660" y="93" class="hdr">Joint Snapshot Sealing</text>
+    <text x="660" y="108" class="sub">1-shot repair guard + tree-hash cached seal</text>
+
+    <rect class="codebox" x="658" y="118" width="266" height="122"/>
+    <text x="668" y="135" class="cm">// Agent 1 passes first -&gt; 0-token wait</text>
+    <text x="668" y="151" class="cb">submit(a1) <tspan class="ct">-&gt; </tspan><tspan class="cs">deferred_barrier: true</tspan></text>
+    <text x="668" y="170" class="cm">// Termite guards coupled edits (2-step):</text>
+    <text x="668" y="185" class="ca">1st fail -&gt; termite_repair (1-shot)</text>
+    <text x="668" y="200" class="cb">2nd fail -&gt; termite_warning (non-block)</text>
+    <text x="668" y="219" class="cm">// Agent 2 submits on joint tree T_t':</text>
+    <text x="668" y="233" class="ca">Δ₁ = Δ₂ = diff(T₀, T_t')  (0.0s hit)</text>
+
+    <rect x="658" y="249" width="266" height="24" rx="4" fill="var(--accent-soft)"/>
+    <text x="791" y="265" text-anchor="middle" class="kicker" style="fill:var(--accent);">0 / 215 POST-BARRIER CONFLICTS</text>
+  </g>
+</svg>

@@ -1,0 +1,163 @@
+{
+  "benchmark": "CooperBench-Lite (n=100, DeepSeek Flash)",
+  "total_episodes": 935,
+  "repos": [
+    {
+      "repo": "jinja",
+      "n": 28,
+      "Vanilla": 9,
+      "STORM": 9,
+      "ZDEFC-Base": 13,
+      "File-OCC-Base": 15,
+      "ZDEFC": 17,
+      "delta_vs_focc": 2
+    },
+    {
+      "repo": "click",
+      "n": 20,
+      "Vanilla": 3,
+      "STORM": 1,
+      "ZDEFC-Base": 4,
+      "File-OCC-Base": 8,
+      "ZDEFC": 6,
+      "delta_vs_focc": -2
+    },
+    {
+      "repo": "dspy",
+      "n": 9,
+      "Vanilla": 1,
+      "STORM": 1,
+      "ZDEFC-Base": 3,
+      "File-OCC-Base": 1,
+      "ZDEFC": 3,
+      "delta_vs_focc": 2
+    },
+    {
+      "repo": "pillow",
+      "n": 8,
+      "Vanilla": 2,
+      "STORM": 2,
+      "ZDEFC-Base": 2,
+      "File-OCC-Base": 3,
+      "ZDEFC": 3,
+      "delta_vs_focc": 0
+    },
+    {
+      "repo": "typst",
+      "n": 7,
+      "Vanilla": 0,
+      "STORM": 2,
+      "ZDEFC-Base": 2,
+      "File-OCC-Base": 1,
+      "ZDEFC": 1,
+      "delta_vs_focc": 0
+    },
+    {
+      "repo": "dirty-equals",
+      "n": 5,
+      "Vanilla": 0,
+      "STORM": 1,
+      "ZDEFC-Base": 0,
+      "File-OCC-Base": 0,
+      "ZDEFC": 0,
+      "delta_vs_focc": 0
+    },
+    {
+      "repo": "go-chi",
+      "n": 5,
+      "Vanilla": 1,
+      "STORM": 1,
+      "ZDEFC-Base": 3,
+      "File-OCC-Base": 2,
+      "ZDEFC": 1,
+      "delta_vs_focc": -1
+    },
+    {
+      "repo": "outlines",
+      "n": 5,
+      "Vanilla": 0,
+      "STORM": 3,
+      "ZDEFC-Base": 4,
+      "File-OCC-Base": 3,
+      "ZDEFC": 3,
+      "delta_vs_focc": 0
+    },
+    {
+      "repo": "tiktoken",
+      "n": 5,
+      "Vanilla": 2,
+      "STORM": 1,
+      "ZDEFC-Base": 3,
+      "File-OCC-Base": 4,
+      "ZDEFC": 4,
+      "delta_vs_focc": 0
+    },
+    {
+      "repo": "datasets",
+      "n": 3,
+      "Vanilla": 1,
+      "STORM": 1,
+      "ZDEFC-Base": 1,
+      "File-OCC-Base": 2,
+      "ZDEFC": 2,
+      "delta_vs_focc": 0
+    },
+    {
+      "repo": "llama-index",
+      "n": 3,
+      "Vanilla": 0,
+      "STORM": 0,
+      "ZDEFC-Base": 0,
+      "File-OCC-Base": 0,
+      "ZDEFC": 0,
+      "delta_vs_focc": 0
+    },
+    {
+      "repo": "react-hook-form",
+      "n": 2,
+      "Vanilla": 0,
+      "STORM": 1,
+      "ZDEFC-Base": 1,
+      "File-OCC-Base": 1,
+      "ZDEFC": 0,
+      "delta_vs_focc": -1
+    }
+  ],
+  "summary": {
+    "Vanilla": {
+      "strict": 19,
+      "native": 26,
+      "sub": 17,
+      "conflicts": 33,
+      "tok_m": 38.4
+    },
+    "STORM": {
+      "strict": 23,
+      "native": 30,
+      "sub": 21,
+      "conflicts": 45,
+      "tok_m": 35.9
+    },
+    "ZDEFC-Base": {
+      "strict": 36,
+      "native": 36,
+      "sub": 28,
+      "conflicts": 0,
+      "tok_m": 36.2
+    },
+    "File-OCC-Base": {
+      "strict": 40,
+      "native": 40,
+      "sub": 32,
+      "conflicts": 0,
+      "tok_m": 36.8
+    },
+    "ZDEFC": {
+      "strict": 40,
+      "native": 40,
+      "sub": 35,
+      "conflicts": 0,
+      "tok_m": 37.1
+    }
+  }
+}

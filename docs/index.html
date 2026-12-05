@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZDEFC — Stigmergic Code Integration (ACM TOSEM)</title>
+<meta name="description" content="Zero-Dialogue Environmental Field Coordination (ZDEFC): turning the shared repository into a lock-free, zero-dialogue coordination medium for concurrent multi-agent software engineering.">
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #F3F1EC;
+    --paper: #FFFFFF;
+    --ink: #14171A;
+    --ink-soft: #3D444B;
+    --muted: #626A73;
+    --rule: #DFDCD4;
+    --rule-strong: #BFB9AE;
+    --accent: #1B5E43;
+    --accent-bright: #144933;
+    --accent-fg: #FAF9F6;
+    --accent-tint: #E8F1EC;
+    --accent-row: #EFF6F2;
+    --slate-blue: #365B82;
+    --slate-tint: #EAF0F6;
+    --rose: #9E3B49;
+    --rose-tint: #F8EAEB;
+    --code-bg: #15191D;
+    --code-ink: #E8ECEF;
+    --code-muted: #9AA4AE;
+    --code-border: #282F36;
+    --fig-plate: #FFFFFF;
+    --nav-bg: rgba(250, 249, 246, 0.90);
+    --font-serif: "Newsreader", "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111417;
+      --surface: #171B1F;
+      --paper: #1B2025;
+      --ink: #EAE8E1;
+      --ink-soft: #C7C5BD;
+      --muted: #8E969F;
+      --rule: #282E35;
+      --rule-strong: #3B434D;
+      --accent: #4CCB96;
+      --accent-bright: #6EE0B0;
+      --accent-fg: #0D1411;
+      --accent-tint: #142B22;
+      --accent-row: #14271F;
+      --slate-blue: #76A5D6;
+      --slate-tint: #182534;
+      --rose: #E07B88;
+      --rose-tint: #2D181C;
+      --code-bg: #0C0F12;
+      --code-ink: #E8ECEF;
+      --code-muted: #8B949E;
+      --code-border: #252B32;
+      --fig-plate: #F6F5F0;
+      --nav-bg: rgba(17, 20, 23, 0.90);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #111417;
+    --surface: #171B1F;
+    --paper: #1B2025;
+    --ink: #EAE8E1;
+    --ink-soft: #C7C5BD;
+    --muted: #8E969F;
+    --rule: #282E35;
+    --rule-strong: #3B434D;
+    --accent: #4CCB96;
+    --accent-bright: #6EE0B0;
+    --accent-fg: #0D1411;
+    --accent-tint: #142B22;
+    --accent-row: #14271F;
+    --slate-blue: #76A5D6;
+    --slate-tint: #182534;
+    --rose: #E07B88;
+    --rose-tint: #2D181C;
+    --code-bg: #0C0F12;
+    --code-ink: #E8ECEF;
+    --code-muted: #8B949E;
+    --code-border: #252B32;
+    --fig-plate: #F6F5F0;
+    --nav-bg: rgba(17, 20, 23, 0.90);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent-bright); }
+  code, pre, .mono { font-family: var(--font-mono); }
+  code {
+    font-size: 0.86em;
+    background: var(--surface);
+    padding: 0.12em 0.36em;
+    border-radius: 3px;
+    border: 1px solid var(--rule);
+  }
+  pre code { background: none; padding: 0; border: 0; font-size: inherit; }
+
+  /* Sticky Editorial Masthead */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .masthead-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0.72rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-mark {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.12rem;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+  }
+  .brand-venue {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.15rem;
+    flex-wrap: wrap;
+    font-size: 0.86rem;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .theme-btn {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.28rem 0.62rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Layout Container */
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 3.4rem 0 2.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .kicker-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.1rem;
+  }
+  .venue-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-tint);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    padding: 0.24rem 0.65rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .anon-note {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  h1.paper-title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(2rem, 3.6vw, 2.95rem);
+    line-height: 1.14;
+    letter-spacing: -0.022em;
+    margin: 0 0 1.15rem;
+    max-width: 24ch;
+    color: var(--ink);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.75fr);
+    gap: 2.5rem;
+    align-items: start;
+    margin-bottom: 2.2rem;
+  }
+  .hero-lead {
+    font-size: 1.07rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    margin: 0 0 1.4rem;
+    max-width: 64ch;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.56rem 1.05rem;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .btn.primary:hover {
+    background: var(--accent-bright);
+    border-color: var(--accent-bright);
+    color: var(--accent-fg);
+  }
+
+  .hero-marginalia {
+    border-left: 1px solid var(--rule);
+    padding-left: 1.35rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .marginalia-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+  }
+  .hero-marginalia p { margin: 0 0 0.75rem; line-height: 1.55; }
+  .hero-marginalia p:last-child { margin-bottom: 0; }
+
+  /* KPI Strip (Hairline Editorial Callouts) */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    margin: 0 0 2.1rem;
+    background: var(--paper);
+  }
+  .kpi-item {
+    padding: 1.15rem 1.2rem;
+    border-right: 1px solid var(--rule);
+  }
+  .kpi-item:last-child { border-right: 0; }
+  .kpi-val {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--accent);
+    margin-bottom: 0.32rem;
+    letter-spacing: -0.02em;
+  }
+  .kpi-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.18rem;
+  }
+  .kpi-sub {
+    font-size: 0.77rem;
+    color: var(--muted);
+    line-height: 1.42;
+  }
+
+  /* Figure Plate */
+  .fig-plate {
+    margin: 0;
+  }
+  .fig-surface {
+    background: var(--fig-plate);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.75rem;
+  }
+  .fig-surface.svg-frame {
+    background: var(--paper);
+    padding: 0.5rem;
+  }
+  .fig-surface img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .fig-surface img.zoomable { cursor: zoom-in; }
+  .fig-caption {
+    margin-top: 0.68rem;
+    font-size: 0.87rem;
+    line-height: 1.58;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .fig-caption strong { color: var(--ink); font-weight: 600; }
+  .zoom-hint {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* Editorial Sections */
+  section.ed-sec {
+    padding: 3.4rem 0 0;
+    scroll-margin-top: 4rem;
+  }
+  .sec-header {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 2rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 1.15rem;
+    margin-bottom: 2rem;
+    align-items: baseline;
+  }
+  .sec-index {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .sec-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 2.3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .sec-deck {
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 64ch;
+  }
+
+  /* Two-Column Asymmetric Prose + Side Note */
+  .ed-split {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 2rem;
+    margin-bottom: 2.4rem;
+    align-items: start;
+  }
+  .ed-rail {
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.75rem;
+  }
+  .ed-rail h4 {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    margin: 0 0 0.45rem;
+  }
+  .ed-rail p { margin: 0 0 0.7rem; line-height: 1.52; }
+  .ed-main p {
+    margin: 0 0 1.05rem;
+    max-width: 68ch;
+    color: var(--ink-soft);
+  }
+  .ed-main p strong { color: var(--ink); }
+
+  /* 3-Stage Curse of Coordination List */
+  .stage-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 1.5rem 0 2rem;
+    background: var(--paper);
+  }
+  .stage-col {
+    padding: 1.15rem 1.25rem;
+    border-right: 1px solid var(--rule);
+  }
+  .stage-col:last-child { border-right: 0; }
+  .stage-tag {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--rose);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .stage-col h3 {
+    font-family: var(--font-serif);
+    font-size: 1.14rem;
+    margin: 0 0 0.45rem;
+    color: var(--ink);
+  }
+  .stage-col p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* Two-Layer Architecture Grid */
+  .layers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0 2.2rem;
+  }
+  .layer-panel {
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    background: var(--paper);
+    padding: 1.25rem 1.35rem;
+    border-radius: 3px;
+  }
+  .layer-panel.feedback { border-top-color: var(--slate-blue); }
+  .layer-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.28rem;
+  }
+  .layer-panel.feedback .layer-kicker { color: var(--slate-blue); }
+  .layer-panel h3 {
+    font-family: var(--font-serif);
+    font-size: 1.24rem;
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+  }
+  .mech-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .mech-list li {
+    padding: 0.62rem 0;
+    border-top: 1px solid var(--rule);
+    font-size: 0.89rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .mech-list li strong { color: var(--ink); }
+
+  /* Concrete Code Walkthrough */
+  .walkthrough-box {
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    border-radius: 4px;
+    margin: 2rem 0 2.4rem;
+    overflow: hidden;
+  }
+  .wt-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.85rem 1.2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--rule);
+  }
+  .wt-title {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .wt-steps {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .wt-btn {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 0.36rem 0.74rem;
+    border-radius: 3px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .wt-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .wt-pane { display: none; padding: 1.2rem; }
+  .wt-pane.active { display: block; }
+  .wt-note {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 0 0 1rem;
+    max-width: 78ch;
+  }
+  .code-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .code-col-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem 0.8rem;
+    background: #1D232A;
+    color: #D7DEE5;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    border: 1px solid var(--code-border);
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+  }
+  .code-col-head .tag {
+    color: #7EE2B8;
+    font-weight: 600;
+  }
+  .code-col-head .tag.blue { color: #8ABDF5; }
+  .code-col pre {
+    margin: 0;
+    padding: 0.95rem 1rem;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border: 1px solid var(--code-border);
+    border-radius: 0 0 4px 4px;
+    overflow-x: auto;
+    font-size: 0.79rem;
+    line-height: 1.54;
+  }
+  .hl-add { color: #7EE2B8; }
+  .hl-dim { color: #7C8691; }
+  .hl-key { color: #8ABDF5; }
+  .hl-str { color: #E8C48E; }
+
+  /* Booktabs Scientific Tables & Explorer */
+  .explorer-shell {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 1.35rem;
+    margin-bottom: 2.2rem;
+  }
+  .tab-bar {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.2rem;
+  }
+  .tab-btn {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.44rem 0.88rem;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .tab-btn:hover { color: var(--accent); border-color: var(--rule-strong); }
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .tab-caption {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 0 0 0.95rem;
+  }
+  .tab-caption strong { color: var(--ink); }
+
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+  }
+  .pill-group {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pill-label {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-right: 0.2rem;
+  }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
+    padding: 0.3rem 0.68rem;
+    border-radius: 3px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+  }
+
+  .hero-grid > *,
+  .sec-header > *,
+  .ed-split > *,
+  .layers-grid > *,
+  .code-split > *,
+  .contrast-grid > *,
+  .lesson-row > * { min-width: 0; }
+
+  .table-scroll { overflow-x: auto; max-width: 100%; }
+  table.sci {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+  }
+  table.sci thead th {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    padding: 0.58rem 0.68rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    background: transparent;
+  }
+  table.sci th.num, table.sci td.num { text-align: right; }
+  table.sci th.sortable { cursor: pointer; user-select: none; }
+  table.sci th.sortable:hover { color: var(--accent); }
+  table.sci tbody td {
+    padding: 0.56rem 0.68rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft);
+    vertical-align: middle;
+  }
+  table.sci tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+  table.sci tbody tr.hl {
+    background: var(--accent-row);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  table.sci tbody tr.hl td:first-child {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  table.sci tbody tr.hl td { color: var(--ink); }
+  table.sci tbody tr.group-sep td { border-top: 1.5px solid var(--rule-strong); }
+  table.sci tfoot td {
+    padding: 0.58rem 0.68rem;
+    border-bottom: 2px solid var(--ink);
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  .sub-head {
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.55rem;
+    color: var(--ink);
+  }
+
+  .badge-delta {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .badge-delta.pos { background: var(--accent-tint); color: var(--accent); }
+  .badge-delta.neg { background: var(--rose-tint); color: var(--rose); }
+  .badge-delta.zero { background: var(--surface); color: var(--muted); }
+  .badge-zero-conf {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .badge-conf {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--rose);
+  }
+
+  .telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .tel-item { font-size: 0.85rem; color: var(--ink-soft); }
+  .tel-item strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+
+  .fig-stack {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Theory & Practical Lessons */
+  .contrast-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    margin: 1.25rem 0 2.2rem;
+  }
+  .contrast-col {
+    padding: 1.35rem 1.45rem;
+    border-right: 1px solid var(--rule);
+  }
+  .contrast-col:last-child { border-right: 0; background: var(--accent-row); }
+  .contrast-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+  }
+  .contrast-col:last-child .contrast-label { color: var(--accent); }
+  .contrast-col h3 {
+    font-family: var(--font-serif);
+    font-size: 1.22rem;
+    margin: 0 0 0.65rem;
+    color: var(--ink);
+  }
+  .contrast-col p {
+    margin: 0 0 0.7rem;
+    font-size: 0.91rem;
+    color: var(--ink-soft);
+  }
+  .contrast-col p:last-child { margin-bottom: 0; }
+
+  .lessons-list {
+    border-top: 1px solid var(--rule);
+    margin: 1.2rem 0 0;
+  }
+  .lesson-row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .lesson-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .lesson-body h4 {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    margin: 0 0 0.35rem;
+    color: var(--ink);
+  }
+  .lesson-body p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    max-width: 68ch;
+  }
+
+  /* Reproduction & BibTeX */
+  .code-block-wrap {
+    margin-bottom: 1.5rem;
+  }
+  .code-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.9rem;
+    background: #1B2127;
+    color: #D0D7DE;
+    border: 1px solid var(--code-border);
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+  .copy-btn {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: 3px;
+    border: 1px solid #3C4652;
+    background: #252C34;
+    color: #E8ECEF;
+    cursor: pointer;
+  }
+  .copy-btn:hover { border-color: #4CCB96; color: #7EE2B8; }
+  .copy-btn.copied { background: #1B5E43; border-color: #4CCB96; color: #FFFFFF; }
+  .code-block-wrap pre {
+    margin: 0;
+    padding: 1.05rem 1.15rem;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border: 1px solid var(--code-border);
+    border-radius: 0 0 4px 4px;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.56;
+  }
+
+  /* Lightbox Dialog */
+  dialog#fig-lightbox {
+    max-width: 94vw;
+    max-height: 92vh;
+    width: min(1240px, 94vw);
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+    padding: 1rem 1.15rem;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+  dialog#fig-lightbox::backdrop { background: rgba(12, 15, 18, 0.76); }
+  .lb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .lb-title {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .lb-close {
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
+    padding: 0.32rem 0.72rem;
+    border-radius: 3px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .lb-close:hover { border-color: var(--accent); color: var(--accent); }
+  .lb-img-wrap {
+    background: var(--fig-plate);
+    padding: 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    overflow: auto;
+    max-height: 78vh;
+  }
+  .lb-img-wrap img { width: 100%; height: auto; display: block; }
+
+  footer.ed-footer {
+    margin-top: 4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .sec-header,
+    .ed-split,
+    .layers-grid,
+    .code-split,
+    .contrast-grid,
+    .lesson-row {
+      grid-template-columns: 1fr;
+    }
+    .hero-marginalia { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 1rem; }
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-item:nth-child(2) { border-right: 0; }
+    .kpi-item:nth-child(1), .kpi-item:nth-child(2) { border-bottom: 1px solid var(--rule); }
+    .stage-list { grid-template-columns: 1fr; }
+    .stage-col { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .stage-col:last-child { border-bottom: 0; }
+    .contrast-col { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .contrast-col:last-child { border-bottom: 0; }
+    .telemetry-strip { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .kpi-strip { grid-template-columns: 1fr; }
+    .kpi-item { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .kpi-item:last-child { border-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="masthead" aria-label="Primary Navigation">
+  <div class="masthead-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark">ZDEFC</span>
+      <span class="brand-venue">ACM TOSEM · Review Artifact</span>
+    </a>
+    <div class="nav-group">
+      <div class="nav-links">
+        <a href="#problem">Problem &amp; Architecture</a>
+        <a href="#walkthrough">Code Walkthrough</a>
+        <a href="#results">935-Episode Results</a>
+        <a href="#takeaways">Why It Works</a>
+        <a href="#reproduce">Reproduction &amp; BibTeX</a>
+      </div>
+      <button class="theme-btn" id="theme-toggle" type="button" onclick="cycleTheme()" title="Cycle color theme">Theme: Auto</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- 01. HERO & EXECUTIVE SUMMARY -->
+  <header class="hero">
+    <div class="kicker-row">
+      <span class="venue-badge">ACM TOSEM · Double-Anonymous Review Artifact</span>
+      <span class="anon-note">Anonymous Authors · 12 Open-Source Repositories · 3 Commercial Backbones</span>
+    </div>
+
+    <h1 class="paper-title">Stigmergic Code Integration: Zero-Dialogue Environmental Fields for Concurrent Multi-Agent Software Engineering</h1>
+
+    <div class="hero-grid">
+      <div>
+        <p class="hero-lead">
+          When two coding agents concurrently implement interdependent features in a shared repository, peer teams routinely score lower than one agent working sequentially.
+          <strong>Zero-Dialogue Environmental Field Coordination (ZDEFC)</strong> eliminates chat drift and coarse file overwrites by turning the shared repository itself into a two-layer coordination medium with zero natural-language peer dialogue (<code>Chat = 0</code>) and zero pre-write locks (<code>Lock-Free</code>).
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="assets/ZDEFC_TOSEM_Manuscript.pdf">Paper PDF (22 pp.)</a>
+          <a class="btn" href="#reproduce">Code &amp; Docker Artifact</a>
+          <a class="btn" href="#results">935-Episode Explorer</a>
+          <a class="btn" href="#bibtex">BibTeX</a>
+        </div>
+      </div>
+
+      <aside class="hero-marginalia" aria-label="Executive Summary Notes">
+        <div class="marginalia-label">Core Finding</div>
+        <p><strong>Protocol drives correctness; swarm feedback refines delivery.</strong> The Shared-State Protocol Layer alone lifts <code>StrictPass</code> from <code>19.0%</code> to <code>36.0%–40.0%</code> with zero merge conflicts; adding Ant, Firefly, and Termite raises clean submissions to <code>35/100</code> and cuts cost to <code>1.06M</code> tokens/pass.</p>
+        <p><strong>Only paired harness matching Solo.</strong> On Combined-30, ZDEFC resolves <code>15/30</code> (<code>50.0%</code>) vs. <code>14/30</code> for the Sequential Single-Agent Reference (<code>Solo</code>).</p>
+      </aside>
+    </div>
+
+    <div class="kpi-strip" role="region" aria-label="Headline Experimental Metrics">
+      <div class="kpi-item">
+        <div class="kpi-val">40.0%</div>
+        <div class="kpi-title">CooperBench-Lite StrictPass</div>
+        <div class="kpi-sub">40/100 conflict-free passes (2.1× Vanilla 19.0%, +73.9% over STORM 23.0%)</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">0 / 215</div>
+        <div class="kpi-title">Post-Barrier Merge Conflicts</div>
+        <div class="kpi-sub">Across Lite-100, OOD-25 &amp; 3-backbone Combined-30 (vs. 45/100 in STORM)</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">935</div>
+        <div class="kpi-title">Dockerized Evaluation Episodes</div>
+        <div class="kpi-sub">500 Lite-100 + 360 Combined-30 + 75 task-disjoint OOD-25 episodes</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">1.06M</div>
+        <div class="kpi-title">Tokens per Completed Pass</div>
+        <div class="kpi-sub">35/100 normal submissions vs. 2.26M (Vanilla) &amp; 1.71M (STORM)</div>
+      </div>
+    </div>
+
+    <figure class="fig-plate">
+      <div class="fig-surface svg-frame">
+        <img src="assets/overview.svg" alt="ZDEFC Closed-Loop Environmental Coordination Banner (8-second synchronized clock)"/>
+      </div>
+      <figcaption class="fig-caption">
+        <span><strong>Overview Clock.</strong> Concurrent agents operate without peer dialogue (<code>Chat = 0</code>) or pre-write leases (<code>Lock-Free</code>), coupling the <em>Shared-State Protocol Layer</em> (<code>AST-OCC</code>, bounded <code>BOFCQ</code>, symmetric barrier) with the <em>Swarm-Feedback Layer</em> (Ant, Firefly, Termite) to seal one conflict-free joint snapshot.</span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <!-- 02. THE PROBLEM & TWO-LAYER SOLUTION -->
+  <section id="problem" class="ed-sec">
+    <div class="sec-header">
+      <div class="sec-index">01 / Problem &amp; Mechanism</div>
+      <div>
+        <h2 class="sec-title">Breaking the Curse of Coordination Across All Three Stages</h2>
+        <p class="sec-deck">Why paired coding agents underperform a single agent working sequentially—and how relocating coordination state into the repository fixes each stage in turn.</p>
+      </div>
+    </div>
+
+    <div class="stage-list" role="region" aria-label="Three Stages of Coordination Breakdown">
+      <div class="stage-col">
+        <div class="stage-tag">Stage 1 · Writing</div>
+        <h3>Coarse File Overwrites</h3>
+        <p>File-level view caches and line-based patches overwrite sibling methods in shared modules, causing post-hoc merge conflicts on <strong>33/100</strong> Vanilla Coop and <strong>45/100</strong> STORM pairs on CooperBench-Lite.</p>
+      </div>
+      <div class="stage-col">
+        <div class="stage-tag">Stage 2 · Coordination</div>
+        <h3>Dialogue State Drift</h3>
+        <p>Unstructured natural-language chat drifts away from the live AST as code mutates, consuming context tokens on paraphrased summaries rather than verified code state.</p>
+      </div>
+      <div class="stage-col">
+        <div class="stage-tag">Stage 3 · Integration</div>
+        <h3>Collisions or Lock Serialization</h3>
+        <p>Uncoordinated commits collide at git merge, while pre-write scope leases (<code>Claim Plane</code>) force <strong>96.7%</strong> serial execution under static locking and inflate tokens by <strong>+78.2%</strong> (<code>18.1M</code> vs. <code>10.1M</code>).</p>
+      </div>
+    </div>
+
+    <div class="ed-split">
+      <aside class="ed-rail">
+        <h4>Design Contrast</h4>
+        <p>ZDEFC runs strictly at inference time without retraining models. Agents see only the live repository and compact environmental digests extracted from committed AST units and test outcomes.</p>
+      </aside>
+      <div class="ed-main">
+        <div class="table-scroll">
+          <table class="sci" aria-label="Design comparison of multi-agent coding harnesses">
+            <thead>
+              <tr>
+                <th>Coordination Paradigm / Harness</th>
+                <th class="num">Chat = 0</th>
+                <th class="num">Lock-Free</th>
+                <th>Writing</th>
+                <th>Coordination</th>
+                <th>Integration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Free-Form Dialogue / Blackboard</td>
+                <td class="num">—</td>
+                <td class="num">✓</td>
+                <td>—</td>
+                <td>Free-form peer chat</td>
+                <td>Independent merge</td>
+              </tr>
+              <tr>
+                <td>Shared-Workspace Sync (<code>STORM</code>)</td>
+                <td class="num">—</td>
+                <td class="num">✓</td>
+                <td>File-level view</td>
+                <td>Implicit conflict notes</td>
+                <td>Post-hoc 3-way merge</td>
+              </tr>
+              <tr>
+                <td>Pre-Write Authority (<code>Claim Plane</code>)</td>
+                <td class="num">—</td>
+                <td class="num">— (leases)</td>
+                <td>Region scope lock</td>
+                <td>Lease inspection + chat</td>
+                <td>Independent seal + lease end</td>
+              </tr>
+              <tr>
+                <td><code>ZDEFC-Base</code> (Shared-State Layer)</td>
+                <td class="num"><strong>✓</strong></td>
+                <td class="num"><strong>✓</strong></td>
+                <td>Child-masked <code>AST-OCC</code></td>
+                <td>Flat <code>BOFCQ</code> (≤ 512 tok)</td>
+                <td>Symmetric cached barrier</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>ZDEFC (+ Swarm-Feedback, Ours)</strong></td>
+                <td class="num"><strong>✓</strong></td>
+                <td class="num"><strong>✓</strong></td>
+                <td><strong>Child-masked AST-OCC</strong></td>
+                <td><strong>1-Hop Ant + K<sub>max</sub>=2 Firefly</strong></td>
+                <td><strong>Barrier + Termite Mold</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="layers-grid">
+      <div class="layer-panel">
+        <div class="layer-kicker">Layer 1 · ZDEFC-Base (Safety &amp; State Core)</div>
+        <h3>Shared-State Protocol Layer</h3>
+        <ul class="mech-list">
+          <li><strong>Child-Masked AST-OCC:</strong> Versions each Python <code>FunctionDef</code>, <code>AsyncFunctionDef</code>, and <code>ClassDef</code> by SHA-256 over child-masked text (<code>&lt;CHILD:c&gt;</code>), splicing concurrent sibling edits in reverse line order. Six dynamic Python hazard categories automatically elevate to whole-file scope, and stale writes return a ±30-line <code>refresh_hint</code> in place.</li>
+          <li><strong>Bounded Contract Digests (<code>BOFCQ</code>):</strong> Replaces peer chat with a turn-start JSON frontier capped strictly at <code>≤ 512</code> tokens, keeping only the latest typed receipt (symbol key, test status, 160-char signature, 180-char own-line diff) per modified symbol.</li>
+          <li><strong>Symmetric Cached Submission Barrier:</strong> First partner to pass verification enters zero-token wait (<code>deferred_barrier: true</code>); once the second passes on the joint tree (memoized by tree SHA-256 for <code>0.0s</code> cache hits), both seal the exact same <code>Δ₁ = Δ₂</code>.</li>
+        </ul>
+      </div>
+
+      <div class="layer-panel feedback">
+        <div class="layer-kicker">Layer 2 · ZDEFC Full (Convergence &amp; Regression Guard)</div>
+        <h3>Swarm-Feedback Layer</h3>
+        <ul class="mech-list">
+          <li><strong>Ant Field (1-Hop AST Pheromone):</strong> Diffuses static call and import alerts across 1-hop AST dependency edges with spatial attenuation <code>γ = 0.5</code>, decay <code>ρ = 0.9</code>, and threshold <code>θ<sub>τ</sub> = 0.4</code>, surfacing top-3 <code>pheromone_alerts</code> for 2 turns on 1-hop neighbors and 8 turns on direct 0-hop overlap.</li>
+          <li><strong>Firefly Field (Bounded Pulse Sync, K<sub>max</sub> = 2):</strong> Keeps disjoint work asynchronous while firing a phase beacon (16-hex SHA-256 digest + ≤400-char live code view) whenever active 1-hop call-graph neighborhoods intersect, capped at two pulses to avoid oscillation.</li>
+          <li><strong>Termite Field (Living Test Mold):</strong> Solidifies passing partner suites into a revision-bound guard; if a subsequent coupled edit breaks partner invariants, Termite enforces one targeted repair turn (<code>termite_repair</code>, ≤12 test IDs + ≤1200-char traceback) before degrading to a non-blocking <code>termite_warning</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="fig-plate">
+      <div class="fig-surface">
+        <img class="zoomable" src="assets/fig1_overview.png" alt="Figure 1: ZDEFC Two-Layer Bio-Inspired Coordination Overview" onclick="openLightbox(this.src, this.alt)"/>
+      </div>
+      <figcaption class="fig-caption">
+        <span><strong>Figure 1.</strong> (a) Bio-inspired coordination laws and paradigm progression from conversational topologies to environmental fields. (b–c) Closed-loop coupling between the Shared-State Protocol Layer (<code>AST-OCC</code>, <code>BOFCQ</code>, symmetric cached barrier) and the Swarm-Feedback Layer (Ant, Firefly, Termite).</span>
+        <span class="zoom-hint">Click figure to enlarge ↗</span>
+      </figcaption>
+    </figure>
+
+    <!-- Concrete Side-by-Side Code Walkthrough -->
+    <div id="walkthrough" class="walkthrough-box">
+      <div class="wt-bar">
+        <div class="wt-title">Concrete Walkthrough: Concurrent Sibling Edits in <code>tiktoken/core.py</code> (<code>Chat = 0</code>)</div>
+        <div class="wt-steps" role="tablist" aria-label="Walkthrough steps">
+          <button class="wt-btn active" type="button" onclick="showWalkthrough(1, this)">1. AST-OCC Sibling Splice</button>
+          <button class="wt-btn" type="button" onclick="showWalkthrough(2, this)">2. BOFCQ + Swarm Digest</button>
+          <button class="wt-btn" type="button" onclick="showWalkthrough(3, this)">3. Termite &amp; Joint Barrier</button>
+        </div>
+      </div>
+
+      <div id="wt-1" class="wt-pane active">
+        <p class="wt-note">
+          Both agents read <code>tiktoken/core.py</code> and edit different methods inside <code>class Encoding</code> without acquiring any pre-write lock. Because <code>Encoding</code> hashes child bodies via <code>&lt;CHILD:c&gt;</code> placeholders, Agent 1's commit to <code>encode</code> leaves Agent 2's read version for sibling method <code>decode_batch</code> intact and splices cleanly in place.
+        </p>
+        <div class="code-split">
+          <div class="code-col">
+            <div class="code-col-head"><span>Agent 1 · Edit <code>Encoding.encode</code></span><span class="tag">AST-OCC Admitted</span></div>
+<pre><code><span class="hl-dim"># Class shell hash uses &lt;CHILD:encode&gt;, &lt;CHILD:decode_batch&gt;</span>
+<span class="hl-key">class</span> Encoding:
+    <span class="hl-key">def</span> encode(self, text: str, *, allowed_special=set(), ...):
+<span class="hl-add">+       if transformers:</span>
+<span class="hl-add">+           return self._encode_transformers(text)</span>
+        <span class="hl-dim"># Checkpoints unit: tiktoken/core.py::Encoding.encode:FunctionDef</span>
+        <span class="hl-dim"># Emits BOFCQ receipt + Ant pheromone (0-hop/1-hop)</span></code></pre>
+          </div>
+          <div class="code-col">
+            <div class="code-col-head"><span>Agent 2 · Concurrent Edit <code>Encoding.decode_batch</code></span><span class="tag blue">Spliced In-Place</span></div>
+<pre><code><span class="hl-dim"># Agent 2's read_version on decode_batch is STILL valid!</span>
+<span class="hl-key">class</span> Encoding:
+    <span class="hl-key">def</span> decode_batch(self, batch: Sequence[Sequence[int]], ...):
+<span class="hl-add">+       if self._use_parallel_pool(len(batch)):</span>
+<span class="hl-add">+           return self._decode_parallel(batch, errors=errors)</span>
+        <span class="hl-dim"># If Agent 2 had touched stale encode(), AST-OCC returns</span>
+        <span class="hl-dim"># local ±30-line refresh_hint (101/101 resolved on Lite-100)</span></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="wt-2" class="wt-pane">
+        <p class="wt-note">
+          At the start of Agent 2's next turn, the harness injects the exact Appendix-schema <strong>BOFCQ frontier packet</strong> (strictly <code>≤ 512</code> tokens) derived directly from committed AST receipts—plus an Ant 1-hop alert and Firefly beacon if Agent 2's working set intersects <code>𝒩₁(encode)</code>. Zero natural-language chat is sent.
+        </p>
+        <div class="code-split">
+          <div class="code-col">
+            <div class="code-col-head"><span>Turn-Start Injection · Exact BOFCQ JSON Schema</span><span class="tag">≤ 512 Tokens · Chat = 0</span></div>
+<pre><code>{
+  <span class="hl-key">"partner_contract_frontier"</span>: [
+    {
+      <span class="hl-key">"delta"</span>: <span class="hl-str">"+    if transformers:\n+        return self._encode_transformers(text)"</span>,
+      <span class="hl-key">"partner_submitted"</span>: false,
+      <span class="hl-key">"passed"</span>: true,
+      <span class="hl-key">"signature"</span>: <span class="hl-str">"def encode(self, text: str, *, allowed_special=set(), ...)"</span>,
+      <span class="hl-key">"status"</span>: <span class="hl-str">"verified_pass"</span>,
+      <span class="hl-key">"symbol"</span>: <span class="hl-str">"tiktoken/core.py::Encoding.encode:FunctionDef"</span>
+    }
+  ],
+  <span class="hl-key">"partner_modified_files"</span>: [<span class="hl-str">"tiktoken/core.py"</span>],
+  <span class="hl-key">"partner_status"</span>: <span class="hl-str">"active"</span>
+}</code></pre>
+          </div>
+          <div class="code-col">
+            <div class="code-col-head"><span>Swarm-Feedback Overlay · Ant &amp; Firefly</span><span class="tag blue">Coupled Neighborhoods Only</span></div>
+<pre><code><span class="hl-dim">// Ant 1-hop AST dependency signal (γ=0.5, ρ=0.9, θ_τ=0.4)</span>
+<span class="hl-key">"pheromone_alerts"</span>: [
+  {
+    <span class="hl-key">"source"</span>: <span class="hl-str">"tiktoken/core.py::Encoding.encode"</span>,
+    <span class="hl-key">"strength"</span>: 0.50, <span class="hl-dim">// 1-hop neighbor (active Δt ≤ 2 turns)</span>
+    <span class="hl-key">"relation"</span>: <span class="hl-str">"1-hop AST caller/sibling closure"</span>
+  }
+],
+<span class="hl-dim">// Firefly bounded phase pulse (fires iff 𝒩₁(M₁) ∩ S₂ ≠ ∅, Kmax=2)</span>
+<span class="hl-key">"firefly_beacon"</span>: {
+  <span class="hl-key">"pulse"</span>: <span class="hl-str">"1/2"</span>,
+  <span class="hl-key">"tree_sig"</span>: <span class="hl-str">"a94f3c1e8b02d741"</span>,
+  <span class="hl-key">"coupled_view"</span>: <span class="hl-str">"&lt;≤400-char live excerpt of Encoding.encode&gt;"</span>
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="wt-3" class="wt-pane">
+        <p class="wt-note">
+          Agent 1 passes public tests first and calls <code>submit</code>. Instead of sealing a stale partial patch, the symmetric barrier suspends Agent 1 at zero token cost while Termite guards Agent 1's verified invariants against Agent 2's remaining edits. Once Agent 2 passes, both seal the identical joint tree.
+        </p>
+        <div class="code-split">
+          <div class="code-col">
+            <div class="code-col-head"><span>Agent 1 · Barrier Deferral &amp; Termite Mold</span><span class="tag">0-Token Wait</span></div>
+<pre><code><span class="hl-dim">// Agent 1 passes public suite at tree hash h₁</span>
+M_agent1 = &lt;owner: agent1, S₁, V₁, h₁, e₁, 𝒩₁(S₁)&gt;
+
+<span class="hl-dim">// Agent 1 calls submit() before Agent 2 finishes:</span>
+<span class="hl-key">submit</span>(agent1) -&gt; {
+  <span class="hl-key">"sealed"</span>: false,
+  <span class="hl-key">"deferred_barrier"</span>: true,
+  <span class="hl-key">"reason"</span>: <span class="hl-str">"waiting_for_partner_submission"</span>
+}</code></pre>
+          </div>
+          <div class="code-col">
+            <div class="code-col-head"><span>Agent 2 · 1-Shot Repair Guard &amp; Joint Seal</span><span class="tag blue">Δ₁ = Δ₂ (0 Conflicts)</span></div>
+<pre><code><span class="hl-dim">// If Agent 2's coupled edit breaks V₁(T_t):</span>
+Guard(agent2, M_agent1, T_t):
+  1st failure -&gt; <span class="hl-str">"termite_repair"</span> (block + ≤12 failing IDs)
+  2nd failure -&gt; <span class="hl-str">"termite_warning"</span> (non-blocking pass-through)
+
+<span class="hl-dim">// On Agent 2 submit() at joint snapshot T_{t'}:</span>
+Δ₁ = Δ₂ = diff(T₀, T_{t'})  <span class="hl-dim">// Tree-hash cached 0.0s hit</span>
+<span class="hl-add">// Result: 0 post-barrier merge conflicts across 215/215 pairs</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. FULL 935-EPISODE INTERACTIVE RESULTS EXPLORER -->
+  <section id="results" class="ed-sec">
+    <div class="sec-header">
+      <div class="sec-index">02 / Empirical Evaluation</div>
+      <div>
+        <h2 class="sec-title">935-Episode Interactive Results Explorer</h2>
+        <p class="sec-deck">Rootless Docker execution under matched 48K prompt and 64K context budgets across CooperBench-Lite (500 episodes), Combined-30 (360 episodes), and task-disjoint OOD-25 (75 episodes).</p>
+      </div>
+    </div>
+
+    <div class="explorer-shell">
+      <div class="tab-bar" role="tablist" aria-label="Benchmark Dataset Tabs">
+        <button class="tab-btn active" type="button" onclick="showTab('lite', this)">CooperBench-Lite (n=100)</button>
+        <button class="tab-btn" type="button" onclick="showTab('repos', this)">12-Repo Breakdown</button>
+        <button class="tab-btn" type="button" onclick="showTab('ood', this)">Unseen OOD-25 (n=25)</button>
+        <button class="tab-btn" type="button" onclick="showTab('c30', this)">Cross-Backbone Combined-30</button>
+        <button class="tab-btn" type="button" onclick="showTab('ablation', this)">Leave-One-Out Ablation</button>
+      </div>
+
+      <!-- Tab 1: CooperBench-Lite -->
+      <div id="tab-lite" class="tab-panel active">
+        <p class="tab-caption"><strong>Table 2 &amp; Paired McNemar Tests (n = 100 feature pairs, 500 episodes on DeepSeek Flash).</strong> <em>StrictPass</em> requires conflict-free three-way git merge and both sealed suites passing without single-agent fallback; <em>Strict + Sub.</em> additionally requires normal <code>submit</code> termination; <em>Tok / Sub. Pass</em> divides total provider tokens by <em>Strict + Sub.</em></p>
+        <div class="table-scroll">
+          <table class="sci">
+            <thead>
+              <tr>
+                <th>Harness</th>
+                <th class="num">StrictPass</th>
+                <th class="num">95% Wilson CI</th>
+                <th class="num">NativePass</th>
+                <th class="num">Strict + Sub.</th>
+                <th class="num">Conflicts</th>
+                <th class="num">Total Tok</th>
+                <th class="num">Tok / Sub. Pass</th>
+                <th class="num">Wall (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vanilla Coop</td>
+                <td class="num">19/100 (19.0%)</td>
+                <td class="num">12.5–27.8%</td>
+                <td class="num">26/100</td>
+                <td class="num">17/100</td>
+                <td class="num"><span class="badge-conf">33</span></td>
+                <td class="num">38.4M</td>
+                <td class="num">2.26M</td>
+                <td class="num">105.6</td>
+              </tr>
+              <tr>
+                <td>STORM (NeurIPS)</td>
+                <td class="num">23/100 (23.0%)</td>
+                <td class="num">15.8–32.2%</td>
+                <td class="num">30/100</td>
+                <td class="num">21/100</td>
+                <td class="num"><span class="badge-conf">45</span></td>
+                <td class="num">35.9M</td>
+                <td class="num">1.71M</td>
+                <td class="num">122.1</td>
+              </tr>
+              <tr>
+                <td>ZDEFC-Base (AST-OCC Protocol)</td>
+                <td class="num">36/100 (36.0%)</td>
+                <td class="num">27.3–45.8%</td>
+                <td class="num">36/100</td>
+                <td class="num">28/100</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">36.2M</td>
+                <td class="num">1.29M</td>
+                <td class="num">149.9</td>
+              </tr>
+              <tr>
+                <td>File-OCC-Base (Whole-File Control)</td>
+                <td class="num">40/100 (40.0%)</td>
+                <td class="num">30.9–49.8%</td>
+                <td class="num">40/100</td>
+                <td class="num">32/100</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">36.8M</td>
+                <td class="num">1.15M</td>
+                <td class="num">145.1</td>
+              </tr>
+              <tr class="hl">
+                <td>ZDEFC (Full, Ours)</td>
+                <td class="num">40/100 (40.0%)</td>
+                <td class="num">30.9–49.8%</td>
+                <td class="num">40/100</td>
+                <td class="num">35/100</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">37.1M</td>
+                <td class="num">1.06M</td>
+                <td class="num">144.5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="sub-head">Exact Two-Sided McNemar Paired Outcomes vs. ZDEFC (Full)</h4>
+        <div class="table-scroll">
+          <table class="sci">
+            <thead>
+              <tr>
+                <th>Comparator / Metric</th>
+                <th class="num">Both Pass</th>
+                <th class="num">ZDEFC Only (W)</th>
+                <th class="num">Comparator Only (L)</th>
+                <th class="num">Neither</th>
+                <th class="num">Exact McNemar <em>p</em></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Vanilla Coop / StrictPass</td><td class="num">17</td><td class="num">23</td><td class="num">2</td><td class="num">58</td><td class="num"><strong>1.9 × 10⁻⁵</strong></td></tr>
+              <tr><td>Vanilla Coop / NativePass</td><td class="num">22</td><td class="num">18</td><td class="num">4</td><td class="num">56</td><td class="num"><strong>0.004</strong></td></tr>
+              <tr><td>STORM / StrictPass</td><td class="num">15</td><td class="num">25</td><td class="num">8</td><td class="num">52</td><td class="num"><strong>0.005</strong></td></tr>
+              <tr><td>STORM / NativePass</td><td class="num">19</td><td class="num">21</td><td class="num">11</td><td class="num">49</td><td class="num">0.11</td></tr>
+              <tr><td>ZDEFC-Base / Strict, Native</td><td class="num">27</td><td class="num">13</td><td class="num">9</td><td class="num">51</td><td class="num">0.52</td></tr>
+              <tr><td>ZDEFC-Base / Strict + Sub.</td><td class="num">22</td><td class="num">13</td><td class="num">6</td><td class="num">59</td><td class="num">0.17</td></tr>
+              <tr><td>File-OCC-Base / Strict, Native</td><td class="num">29</td><td class="num">11</td><td class="num">11</td><td class="num">49</td><td class="num">1.00</td></tr>
+              <tr><td>File-OCC-Base / Strict + Sub.</td><td class="num">25</td><td class="num">10</td><td class="num">7</td><td class="num">58</td><td class="num">0.63</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: 12-Repo Breakdown -->
+      <div id="tab-repos" class="tab-panel">
+        <p class="tab-caption"><strong>Per-Repository StrictPass Breakdown (12 Repositories, 100 Pairs).</strong> Loaded dynamically from <code>assets/figure_data.json</code> with offline inline JSON fallback. Across 26 repository-task clusters, gains remain highly significant vs. Vanilla Coop (<code>p &lt; 0.001</code>).</p>
+        <div class="filter-bar">
+          <div class="pill-group" role="group" aria-label="Filter repositories by delta against File-OCC-Base">
+            <span class="pill-label">Filter Δ vs File-OCC:</span>
+            <button class="pill active" type="button" onclick="filterRepos('all', this)">All (12)</button>
+            <button class="pill" type="button" onclick="filterRepos('win', this)">ZDEFC Wins (2)</button>
+            <button class="pill" type="button" onclick="filterRepos('tie', this)">Ties (7)</button>
+            <button class="pill" type="button" onclick="filterRepos('loss', this)">Losses (3)</button>
+          </div>
+          <span class="pill-label">Click any column header to sort</span>
+        </div>
+        <div class="table-scroll">
+          <table class="sci" id="repo-table">
+            <thead>
+              <tr>
+                <th class="sortable" onclick="sortRepos('repo')">Repository ↕</th>
+                <th class="num sortable" onclick="sortRepos('n')">Pairs (n) ↕</th>
+                <th class="num sortable" onclick="sortRepos('Vanilla')">Vanilla ↕</th>
+                <th class="num sortable" onclick="sortRepos('STORM')">STORM ↕</th>
+                <th class="num sortable" onclick="sortRepos('ZDEFC-Base')">ZDEFC-Base ↕</th>
+                <th class="num sortable" onclick="sortRepos('File-OCC-Base')">File-OCC-Base ↕</th>
+                <th class="num sortable" onclick="sortRepos('ZDEFC')">ZDEFC (Full) ↕</th>
+                <th class="num sortable" onclick="sortRepos('delta_vs_focc')">Δ vs File-OCC ↕</th>
+              </tr>
+            </thead>
+            <tbody id="repo-tbody"></tbody>
+            <tfoot id="repo-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Unseen OOD-25 -->
+      <div id="tab-ood" class="tab-panel">
+        <p class="tab-caption"><strong>Task-Disjoint Unseen Holdout OOD-25 (n = 25 pairs, 75 episodes on DeepSeek Flash).</strong> Evaluates four repository cohorts absent from CooperBench-Lite and Combined-30: <code>Outlines-1371</code>, <code>DSPy-8563</code>, <code>Datasets-7309</code>, and <code>LlamaIndex-17070</code>.</p>
+        <div class="table-scroll">
+          <table class="sci">
+            <thead>
+              <tr>
+                <th>Harness</th>
+                <th class="num">StrictPass (95% Wilson CI)</th>
+                <th class="num">NativePass</th>
+                <th class="num">Strict + Sub.</th>
+                <th class="num">Conflicts</th>
+                <th class="num">Paired W / L (p)</th>
+                <th class="num">Total Tok</th>
+                <th class="num">Wall (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>STORM (NeurIPS)</td>
+                <td class="num">3/25 (12.0%, 4.2–30.0%)</td>
+                <td class="num">5/25</td>
+                <td class="num">3/25</td>
+                <td class="num"><span class="badge-conf">15</span></td>
+                <td class="num">7 / 0 (<em>p</em> = 0.016)</td>
+                <td class="num">9.6M (382K/ep)</td>
+                <td class="num">160.7</td>
+              </tr>
+              <tr>
+                <td>Vanilla Coop</td>
+                <td class="num">7/25 (28.0%, 14.3–47.6%)</td>
+                <td class="num">8/25</td>
+                <td class="num">6/25</td>
+                <td class="num"><span class="badge-conf">5</span></td>
+                <td class="num">4 / 1 (<em>p</em> = 0.38)</td>
+                <td class="num">11.5M (459K/ep)</td>
+                <td class="num">162.2</td>
+              </tr>
+              <tr class="hl">
+                <td>ZDEFC (Full, Ours)</td>
+                <td class="num">10/25 (40.0%, 23.4–59.3%)</td>
+                <td class="num">10/25</td>
+                <td class="num">7/25</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">—</td>
+                <td class="num">10.4M (417K/ep)</td>
+                <td class="num">206.4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 4: Cross-Backbone Combined-30 -->
+      <div id="tab-c30" class="tab-panel">
+        <p class="tab-caption"><strong>Multi-Baseline Progression &amp; Cross-Backbone Generalization on Combined-30 (n = 30 pairs).</strong> <code>Non-Rust-26</code> (n = 26) excludes the 4 <code>typst</code> Rust pairs affected by an upstream <code>tree-sitter-rust</code> parser failure on unmodified HEAD, with Python pairs using fine-grained AST splicing and Go falling back to whole-file versioning.</p>
+        <div class="table-scroll">
+          <table class="sci">
+            <thead>
+              <tr>
+                <th>Backbone / Harness</th>
+                <th>Paradigm</th>
+                <th class="num">Combined-30 Strict (95% CI)</th>
+                <th class="num">Non-Rust-26 Strict</th>
+                <th class="num">Conflicts</th>
+                <th class="num">Total Tok</th>
+                <th class="num">Wall (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DeepSeek Flash / <code>Solo</code></td>
+                <td>Sequential Reference</td>
+                <td class="num">14/30 (46.7%, 30.2–63.9%)</td>
+                <td class="num">13/26 (50.0%)</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">6.4M</td>
+                <td class="num">51.8</td>
+              </tr>
+              <tr class="group-sep">
+                <td>DeepSeek Flash / Vanilla Coop</td>
+                <td>Unconstrained Peer</td>
+                <td class="num">13/30 (43.3%, 27.4–60.8%)</td>
+                <td class="num">12/26 (46.2%)</td>
+                <td class="num"><span class="badge-conf">8</span></td>
+                <td class="num">12.1M</td>
+                <td class="num">116.4</td>
+              </tr>
+              <tr>
+                <td>DeepSeek Flash / STORM</td>
+                <td>Workspace Sync + Notes</td>
+                <td class="num">10/30 (33.3%, 19.2–51.2%)</td>
+                <td class="num">9/26 (34.6%)</td>
+                <td class="num"><span class="badge-conf">11</span></td>
+                <td class="num">13.3M</td>
+                <td class="num">148.2</td>
+              </tr>
+              <tr>
+                <td>DeepSeek Flash / Claim Plane</td>
+                <td>Pre-Write Scope Leases</td>
+                <td class="num">10/30 (33.3%, 19.2–51.2%)</td>
+                <td class="num">9/26 (34.6%)</td>
+                <td class="num"><span class="badge-conf">1</span></td>
+                <td class="num">18.1M</td>
+                <td class="num">157.3</td>
+              </tr>
+              <tr>
+                <td>DeepSeek Flash / Shared Ledger</td>
+                <td>Static Contract Broadcast</td>
+                <td class="num">11/30 (36.7%, 21.9–54.5%)</td>
+                <td class="num">11/26 (42.3%)</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">8.9M</td>
+                <td class="num">176.3</td>
+              </tr>
+              <tr class="hl">
+                <td>DeepSeek Flash / ZDEFC (Ours)</td>
+                <td>Two-Layer Environmental</td>
+                <td class="num">15/30 (50.0%, 33.2–66.8%)</td>
+                <td class="num">14/26 (53.8%)</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">10.1M</td>
+                <td class="num">180.6</td>
+              </tr>
+              <tr class="group-sep">
+                <td>Claude Sonnet 4.5 / Vanilla Coop</td>
+                <td>Unconstrained Peer</td>
+                <td class="num">12/30 (40.0%)</td>
+                <td class="num">10/26 (38.5%)</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">18.7M</td>
+                <td class="num">376.6</td>
+              </tr>
+              <tr class="hl">
+                <td>Claude Sonnet 4.5 / ZDEFC</td>
+                <td>Two-Layer Environmental</td>
+                <td class="num">13/30 (43.3%)</td>
+                <td class="num">12/26 (46.2%)</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">18.0M</td>
+                <td class="num">450.5</td>
+              </tr>
+              <tr class="hl group-sep">
+                <td>Gemini 3 Flash / ZDEFC</td>
+                <td>Two-Layer Environmental</td>
+                <td class="num">14/30 (46.7%)</td>
+                <td class="num">14/26 (53.8%)</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">16.6M</td>
+                <td class="num">543.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="sub-head">Concurrent Edit-Interleaving Audit in Full ZDEFC (n = 30 Pairs per Backbone)</h4>
+        <div class="table-scroll">
+          <table class="sci">
+            <thead>
+              <tr>
+                <th>Commercial Backbone (ZDEFC)</th>
+                <th class="num">Phys. Overlap</th>
+                <th class="num">Logical Turn Overlap</th>
+                <th class="num">Interleaved Commits (≥ 2 sw.)</th>
+                <th class="num">Post-Barrier Conflicts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DeepSeek Flash</td>
+                <td class="num">0.0% (serial driver)</td>
+                <td class="num"><strong>76.6%</strong></td>
+                <td class="num">7/30 (23.3%)</td>
+                <td class="num"><span class="badge-zero-conf">0/30 (0.0%)</span></td>
+              </tr>
+              <tr>
+                <td>Gemini 3 Flash</td>
+                <td class="num">0.0% (serial driver)</td>
+                <td class="num"><strong>84.7%</strong></td>
+                <td class="num">21/30 (70.0%)</td>
+                <td class="num"><span class="badge-zero-conf">0/30 (0.0%)</span></td>
+              </tr>
+              <tr>
+                <td>Claude Sonnet 4.5</td>
+                <td class="num">0.0% (serial driver)</td>
+                <td class="num"><strong>92.3%</strong></td>
+                <td class="num">21/30 (70.0%)</td>
+                <td class="num"><span class="badge-zero-conf">0/30 (0.0%)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 5: Leave-One-Out Ablation -->
+      <div id="tab-ablation" class="tab-panel">
+        <p class="tab-caption"><strong>Leave-One-Out Swarm-Feedback Layer Ablations on Combined-30 (n = 30, DeepSeek Flash).</strong> Every variant retains the Shared-State Protocol Layer (<code>ZDEFC-Base</code>) and records <code>0/30</code> post-barrier merge conflicts.</p>
+        <div class="table-scroll">
+          <table class="sci">
+            <thead>
+              <tr>
+                <th>Variant</th>
+                <th>Removed Mechanism</th>
+                <th class="num">StrictPass (95% CI)</th>
+                <th class="num">Conflicts</th>
+                <th class="num">B / N</th>
+                <th class="num">W / L (<em>p</em>)</th>
+                <th class="num">Total Tok (Delta vs Vanilla)</th>
+                <th class="num">Wall (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td>ZDEFC (Full Two-Layer)</td>
+                <td>None</td>
+                <td class="num">15/30 (50.0%, 33.2–66.8%)</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">10.1M (−16.1%)</td>
+                <td class="num">180.6</td>
+              </tr>
+              <tr>
+                <td>ZDEFC w/o Termite</td>
+                <td>Living Mold (Integration)</td>
+                <td class="num">13/30 (43.3%, 27.4–60.8%)</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">11 / 13</td>
+                <td class="num">4 / 2 (0.69)</td>
+                <td class="num">10.5M (−13.3%)</td>
+                <td class="num">162.5</td>
+              </tr>
+              <tr>
+                <td>ZDEFC w/o Ant</td>
+                <td>1-Hop Pheromone (Coord.)</td>
+                <td class="num">11/30 (36.7%, 21.9–54.5%)</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">11 / 15</td>
+                <td class="num">4 / 0 (0.13)</td>
+                <td class="num">11.0M (−8.5%)</td>
+                <td class="num">119.2</td>
+              </tr>
+              <tr>
+                <td>ZDEFC w/o Firefly</td>
+                <td>K<sub>max</sub>=2 Sync (Coord.)</td>
+                <td class="num">11/30 (36.7%, 21.9–54.5%)</td>
+                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num">9 / 13</td>
+                <td class="num">6 / 2 (0.29)</td>
+                <td class="num">9.9M (−17.8%)</td>
+                <td class="num">159.9</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="telemetry-strip" aria-label="Runtime Event Telemetry">
+          <div class="tel-item">
+            <strong>200 Firefly · 55 Termite</strong>
+            Events triggered on CooperBench-Lite; only <code>3/55</code> Termite inspections escalated to a 1-shot repair prompt (<code>60</code> &amp; <code>22</code> on Combined-30).
+          </div>
+          <div class="tel-item">
+            <strong>101 / 101 Local AST-OCC</strong>
+            All in-episode stale-write rejections on Lite-100 resolved locally via automatic ±30-line <code>refresh_hint</code> updates (<code>27/27</code> on Combined-30).
+          </div>
+          <div class="tel-item">
+            <strong>−43.9% Raw Token Bill</strong>
+            ZDEFC cuts Combined-30 tokens vs. Claim Plane (<code>10.1M</code> vs. <code>18.1M</code>); removing Ant inflates token use by <code>+9.0%</code> due to blind re-reads.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fig-stack">
+      <figure class="fig-plate">
+        <div class="fig-surface">
+          <img class="zoomable" src="assets/fig2_main_benchmark.png" alt="Figure 2: CooperBench-Lite Outcomes, Pareto Frontier, and Episode Composition" onclick="openLightbox(this.src, this.alt)"/>
+        </div>
+        <figcaption class="fig-caption">
+          <span><strong>Figure 2.</strong> CooperBench-Lite (n = 100 pairs, DeepSeek Flash): (a) forest-dumbbell plot of StrictPass (95% Wilson CI) and Strict+Submitted; (b) tokens per completed pass vs. normal submission frontier placing ZDEFC at top-left (<code>1.06M</code> tokens, <code>35%</code>); (c) 100-pair outcome composition showing merge conflicts dropping from <code>33%</code>/<code>45%</code> to <code>0%</code>.</span>
+          <span class="zoom-hint">Click figure to enlarge ↗</span>
+        </figcaption>
+      </figure>
+
+      <figure class="fig-plate">
+        <div class="fig-surface">
+          <img class="zoomable" src="assets/fig3_generalization_and_interleaving.png" alt="Figure 3: 12-Repository StrictPass Heatmap and Cross-Backbone Edit-Interleaving Audit" onclick="openLightbox(this.src, this.alt)"/>
+        </div>
+        <figcaption class="fig-caption">
+          <span><strong>Figure 3.</strong> (a) Per-repository StrictPass heatmap across all 12 CooperBench-Lite codebases alongside net pair differences (<code>Δ</code> vs. File-OCC-Base). (b) Logical turn overlap (<code>76.6%–92.3%</code>) and multi-switch interleaved commits (<code>23.3%–70.0%</code>) across three commercial backbones with <code>0%</code> merge conflicts.</span>
+          <span class="zoom-hint">Click figure to enlarge ↗</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 04. WHY IT WORKS: THEORETICAL & PRACTICAL TAKEAWAYS -->
+  <section id="takeaways" class="ed-sec">
+    <div class="sec-header">
+      <div class="sec-index">03 / Theory &amp; Lessons</div>
+      <div>
+        <h2 class="sec-title">Why Shared State Beats Peer Dialogue</h2>
+        <p class="sec-deck">The curse of coordination is less a limitation of individual coding models than a mismatch in the medium through which teams keep their truth.</p>
+      </div>
+    </div>
+
+    <div class="contrast-grid" role="region" aria-label="Instruction-Mediated vs Artifact-Mediated Conditioning">
+      <div class="contrast-col">
+        <div class="contrast-label">Conversational Harnesses</div>
+        <h3>Instruction-Mediated Conditioning</h3>
+        <p>Partner updates arrive as free-form prose summaries or imperative chat requests. Each message is a delayed, lossy snapshot of a mutating tree.</p>
+        <p>Acting on prose requires an agent to translate natural language back into exact file paths, symbol signatures, and call-graph invariants, creating an indirect mapping vulnerable to paraphrasing drift and weak structural binding.</p>
+      </div>
+      <div class="contrast-col">
+        <div class="contrast-label">ZDEFC Environmental Fields</div>
+        <h3>Artifact-Mediated Conditioning</h3>
+        <p>Every signal (<code>BOFCQ</code> receipts, Ant dependency alerts, Firefly code beacons, and Termite test tracebacks) is computed directly from committed repository state and executable checks.</p>
+        <p>Coding models are pretrained and reinforced on source diffs, repository trees, and test outputs rather than multi-party engineering chat; artifact-mediated traces match the representation space in which they reason reliably.</p>
+      </div>
+    </div>
+
+    <div class="ed-split">
+      <aside class="ed-rail">
+        <h4>Simplicity vs. Specialization</h4>
+        <p><code>File-OCC-Base</code> matches full <code>ZDEFC</code> at <code>40.0%</code> StrictPass (<code>11–11</code> McNemar symmetry, <code>p = 1.00</code>). Simplicity secures correctness; swarm specialization improves delivery flow (<code>35%</code> vs. <code>32%</code> normal submit, <code>1.06M</code> vs. <code>1.15M</code> tok/pass).</p>
+      </aside>
+      <div class="ed-main">
+        <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin:0 0 0.4rem;">Three Practical Design Lessons (Section 5.2)</h3>
+        <div class="lessons-list">
+          <div class="lesson-row">
+            <div class="lesson-num">Lesson 01</div>
+            <div class="lesson-body">
+              <h4>Make the Repository the Single Source of Truth</h4>
+              <p>Derive coordination digests from committed syntax units, test outcomes, and static dependencies rather than agent-authored prose. Derived digests are bounded, verifiable, and incapable of drifting from live code.</p>
+            </div>
+          </div>
+          <div class="lesson-row">
+            <div class="lesson-num">Lesson 02</div>
+            <div class="lesson-body">
+              <h4>Separate Write Safety from Convergence Feedback</h4>
+              <p>Optimistic write validation and a symmetric submission barrier form a language-agnostic core that guarantees conflict-free composition immediately (even at whole-file granularity). Dependency alerts and regression molds act as tunable accelerators.</p>
+            </div>
+          </div>
+          <div class="lesson-row">
+            <div class="lesson-num">Lesson 03</div>
+            <div class="lesson-body">
+              <h4>Scale the Shared Environment, Not the Conversation Graph</h4>
+              <p>Every worker reads the same bounded turn-start digest regardless of team size, avoiding combinatorial peer-dialogue blowup. Future bottlenecks shift to environmental primitives: barriers for <code>N ≥ 3</code> asynchronous workers, polyglot AST versioning, and type/coverage fields.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. REPRODUCTION & BIBTEX -->
+  <section id="reproduce" class="ed-sec">
+    <div class="sec-header">
+      <div class="sec-index">04 / Artifact &amp; Citation</div>
+      <div>
+        <h2 class="sec-title">One-Command Reproduction &amp; BibTeX</h2>
+        <p class="sec-deck">Deterministic verification of asset synchronization, all 12 CooperBench-Lite repository counts (100 pairs), and Table 2 summary invariants from frozen release data.</p>
+      </div>
+    </div>
+
+    <div class="ed-split">
+      <aside class="ed-rail">
+        <h4>Artifact Contents</h4>
+        <p><code>assets/overview.svg</code><br><code>assets/walkthrough.svg</code><br><code>assets/results_frontier.svg</code><br><code>data/figure_data.json</code><br><code>docs/index.html</code><br><code>docs/assets/*.png</code><br><code>docs/assets/ZDEFC_TOSEM_Manuscript.pdf</code><br><code>Dockerfile</code> · <code>LICENSE</code><br><code>reproduce_tables_and_figs.sh</code></p>
+      </aside>
+      <div>
+        <div class="code-block-wrap">
+          <div class="code-bar">
+            <span>bash · Build &amp; Verify Artifact Invariants</span>
+            <button class="copy-btn" type="button" onclick="copyCode('repro-code', this)">Copy</button>
+          </div>
+          <pre id="repro-code"><code># 1. Build deterministic reproduction container (Python 3.11 + verification &amp; plotting)
+docker build -t zdefc-artifact .
+
+# 2. Verify data/doc asset sync, 12-repo 100-pair sums, and Table 2 invariants
+docker run --rm zdefc-artifact   # or run directly on host: bash reproduce_tables_and_figs.sh</code></pre>
+        </div>
+
+        <div id="bibtex" class="code-block-wrap" style="scroll-margin-top:4.5rem;">
+          <div class="code-bar">
+            <span>bibtex · ACM TOSEM Anonymous Citation</span>
+            <button class="copy-btn" type="button" onclick="copyCode('bib-code', this)">Copy</button>
+          </div>
+          <pre id="bib-code"><code>@article{anonymous2026zdefc,
+  title   = {Stigmergic Code Integration: Zero-Dialogue Environmental Fields for Concurrent Multi-Agent Software Engineering},
+  author  = {Anonymous Authors},
+  journal = {ACM Transactions on Software Engineering and Methodology (TOSEM)},
+  year    = {2026},
+  note    = {Under double-anonymous review}
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ed-footer">
+    <span>ZDEFC · Double-Anonymous Review Artifact for ACM TOSEM</span>
+    <span>100% standalone static HTML · Verified against <code>main.tex</code> &amp; <code>data/figure_data.json</code></span>
+  </footer>
+</main>
+
+<dialog id="fig-lightbox" onclick="if(event.target===this)this.close()">
+  <div class="lb-head">
+    <span class="lb-title" id="lb-title">Figure Preview</span>
+    <button class="lb-close" type="button" onclick="document.getElementById('fig-lightbox').close()">Close (Esc)</button>
+  </div>
+  <div class="lb-img-wrap">
+    <img id="lb-img" src="" alt=""/>
+  </div>
+</dialog>
+
+<script id="figure-data-fallback" type="application/json">
+{
+  "benchmark": "CooperBench-Lite (n=100, DeepSeek Flash)",
+  "total_episodes": 935,
+  "repos": [
+    {"repo": "jinja", "n": 28, "Vanilla": 9, "STORM": 9, "ZDEFC-Base": 13, "File-OCC-Base": 15, "ZDEFC": 17, "delta_vs_focc": 2},
+    {"repo": "click", "n": 20, "Vanilla": 3, "STORM": 1, "ZDEFC-Base": 4, "File-OCC-Base": 8, "ZDEFC": 6, "delta_vs_focc": -2},
+    {"repo": "dspy", "n": 9, "Vanilla": 1, "STORM": 1, "ZDEFC-Base": 3, "File-OCC-Base": 1, "ZDEFC": 3, "delta_vs_focc": 2},
+    {"repo": "pillow", "n": 8, "Vanilla": 2, "STORM": 2, "ZDEFC-Base": 2, "File-OCC-Base": 3, "ZDEFC": 3, "delta_vs_focc": 0},
+    {"repo": "typst", "n": 7, "Vanilla": 0, "STORM": 2, "ZDEFC-Base": 2, "File-OCC-Base": 1, "ZDEFC": 1, "delta_vs_focc": 0},
+    {"repo": "dirty-equals", "n": 5, "Vanilla": 0, "STORM": 1, "ZDEFC-Base": 0, "File-OCC-Base": 0, "ZDEFC": 0, "delta_vs_focc": 0},
+    {"repo": "go-chi", "n": 5, "Vanilla": 1, "STORM": 1, "ZDEFC-Base": 3, "File-OCC-Base": 2, "ZDEFC": 1, "delta_vs_focc": -1},
+    {"repo": "outlines", "n": 5, "Vanilla": 0, "STORM": 3, "ZDEFC-Base": 4, "File-OCC-Base": 3, "ZDEFC": 3, "delta_vs_focc": 0},
+    {"repo": "tiktoken", "n": 5, "Vanilla": 2, "STORM": 1, "ZDEFC-Base": 3, "File-OCC-Base": 4, "ZDEFC": 4, "delta_vs_focc": 0},
+    {"repo": "datasets", "n": 3, "Vanilla": 1, "STORM": 1, "ZDEFC-Base": 1, "File-OCC-Base": 2, "ZDEFC": 2, "delta_vs_focc": 0},
+    {"repo": "llama-index", "n": 3, "Vanilla": 0, "STORM": 0, "ZDEFC-Base": 0, "File-OCC-Base": 0, "ZDEFC": 0, "delta_vs_focc": 0},
+    {"repo": "react-hook-form", "n": 2, "Vanilla": 0, "STORM": 1, "ZDEFC-Base": 1, "File-OCC-Base": 1, "ZDEFC": 0, "delta_vs_focc": -1}
+  ]
+}
+</script>
+
+<script>
+const fallbackPayload = JSON.parse(document.getElementById('figure-data-fallback').textContent);
+let repoData = fallbackPayload.repos;
+let currentFilter = 'all';
+let sortKey = 'n';
+let sortAsc = false;
+
+if (window.location.protocol !== 'file:') {
+  fetch('assets/figure_data.json')
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      if (d && Array.isArray(d.repos)) {
+        repoData = d.repos;
+        renderRepos();
+      }
+    })
+    .catch(() => {});
+}
+
+function showTab(id, btn) {
+  ['lite', 'repos', 'ood', 'c30', 'ablation'].forEach(k => {
+    const el = document.getElementById('tab-' + k);
+    if (el) el.classList.toggle('active', k === id);
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function showWalkthrough(step, btn) {
+  [1, 2, 3].forEach(k => {
+    const el = document.getElementById('wt-' + k);
+    if (el) el.classList.toggle('active', k === step);
+  });
+  document.querySelectorAll('.wt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function fmtCell(v, n) {
+  const pct = ((v / n) * 100).toFixed(1).replace(/\.0$/, '');
+  return `${v}/${n} (${pct}%)`;
+}
+
+function renderRepos() {
+  const tbody = document.getElementById('repo-tbody');
+  const tfoot = document.getElementById('repo-tfoot');
+  const rows = repoData
+    .filter(r => {
+      if (currentFilter === 'win') return r.delta_vs_focc > 0;
+      if (currentFilter === 'tie') return r.delta_vs_focc === 0;
+      if (currentFilter === 'loss') return r.delta_vs_focc < 0;
+      return true;
+    })
+    .slice()
+    .sort((a, b) => {
+      const va = a[sortKey];
+      const vb = b[sortKey];
+      if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+      return sortAsc ? va - vb : vb - va;
+    });
+
+  tbody.innerHTML = rows.map(r => {
+    const d = r.delta_vs_focc;
+    const badge = d > 0
+      ? `<span class="badge-delta pos">+${d} pairs</span>`
+      : d < 0
+      ? `<span class="badge-delta neg">${d} pairs</span>`
+      : `<span class="badge-delta zero">0 (tie)</span>`;
+    return `<tr>
+      <td><code>${r.repo}</code></td>
+      <td class="num">${r.n}</td>
+      <td class="num">${fmtCell(r.Vanilla, r.n)}</td>
+      <td class="num">${fmtCell(r.STORM, r.n)}</td>
+      <td class="num">${fmtCell(r['ZDEFC-Base'], r.n)}</td>
+      <td class="num">${fmtCell(r['File-OCC-Base'], r.n)}</td>
+      <td class="num"><strong>${fmtCell(r.ZDEFC, r.n)}</strong></td>
+      <td class="num">${badge}</td>
+    </tr>`;
+  }).join('');
+
+  const sum = rows.reduce((acc, r) => {
+    acc.n += r.n;
+    acc.Vanilla += r.Vanilla;
+    acc.STORM += r.STORM;
+    acc.ZBase += r['ZDEFC-Base'];
+    acc.FBase += r['File-OCC-Base'];
+    acc.ZDEFC += r.ZDEFC;
+    acc.delta += r.delta_vs_focc;
+    return acc;
+  }, { n: 0, Vanilla: 0, STORM: 0, ZBase: 0, FBase: 0, ZDEFC: 0, delta: 0 });
+
+  const dStr = sum.delta > 0 ? `+${sum.delta}` : `${sum.delta}`;
+  tfoot.innerHTML = `<tr>
+    <td>Shown Total (${rows.length} repos)</td>
+    <td class="num">${sum.n}</td>
+    <td class="num">${fmtCell(sum.Vanilla, sum.n || 1)}</td>
+    <td class="num">${fmtCell(sum.STORM, sum.n || 1)}</td>
+    <td class="num">${fmtCell(sum.ZBase, sum.n || 1)}</td>
+    <td class="num">${fmtCell(sum.FBase, sum.n || 1)}</td>
+    <td class="num">${fmtCell(sum.ZDEFC, sum.n || 1)}</td>
+    <td class="num">${dStr} pairs</td>
+  </tr>`;
+}
+
+function filterRepos(mode, btn) {
+  currentFilter = mode;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderRepos();
+}
+
+function sortRepos(key) {
+  if (sortKey === key) sortAsc = !sortAsc;
+  else { sortKey = key; sortAsc = (key === 'repo'); }
+  renderRepos();
+}
+
+function copyCode(id, btn) {
+  const text = document.getElementById(id).innerText;
+  const markCopied = () => {
+    const old = btn.textContent;
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = old;
+      btn.classList.remove('copied');
+    }, 1800);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+  } else {
+    fallbackCopy(text, markCopied);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    cb();
+  } finally {
+    document.body.removeChild(ta);
+  }
+}
+
+function openLightbox(src, title) {
+  const dlg = document.getElementById('fig-lightbox');
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-img').alt = title;
+  document.getElementById('lb-title').textContent = title;
+  dlg.showModal();
+}
+
+const themeOrder = ['auto', 'light', 'dark'];
+let themeIdx = 0;
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % themeOrder.length;
+  const mode = themeOrder[themeIdx];
+  const root = document.documentElement;
+  if (mode === 'auto') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', mode);
+  document.getElementById('theme-toggle').textContent =
+    'Theme: ' + mode.charAt(0).toUpperCase() + mode.slice(1);
+}
+
+renderRepos();
+</script>
+</body>
+</html>

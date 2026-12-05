@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="960" height="270" role="img" aria-label="ZDEFC Zero-Dialogue Environmental Field Coordination Closed Loop">
+  <style>
+    :root {
+      --bg: #FAF9F6; --card: #FFFFFF; --border: #D5D0C5; --ink: #14171A; --muted: #5C646D;
+      --accent: #1B5E43; --accent-soft: #E8F1EC; --blue: #365B82; --rose: #9E3B49;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111417; --card: #171B1F; --border: #2B323A; --ink: #EAE8E1; --muted: #8E969F;
+        --accent: #4CCB96; --accent-soft: #142B22; --blue: #76A5D6; --rose: #E07B88;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+    .bg { fill: var(--bg); }
+    .box { fill: var(--card); stroke: var(--border); stroke-width: 1.5; rx: 10; }
+    .box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; rx: 10; }
+    .title { font-size: 13px; font-weight: 700; }
+    .sub { font-size: 10.5px; fill: var(--muted); }
+    .badge { font-size: 10px; font-weight: 700; fill: var(--accent); }
+
+    /* Single unified 8s clock cycle across all 4 phases */
+    .flow { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 8 6; animation: cycle-flow 8s linear infinite; }
+    .fb { fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-dasharray: 6 6; animation: cycle-fb 8s linear infinite; }
+    .phase-1 { animation: p1-window 8s ease-in-out infinite; }
+    .phase-2 { animation: p2-window 8s ease-in-out infinite; }
+    .phase-3 { animation: p3-window 8s ease-in-out infinite; }
+    .phase-4 { animation: p4-window 8s ease-in-out infinite; }
+
+    @keyframes cycle-flow { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -112; } }
+    @keyframes cycle-fb {
+      0%, 48% { stroke-dashoffset: 0; opacity: 0.38; }
+      52%, 75% { opacity: 1; }
+      100% { stroke-dashoffset: 96; opacity: 0.38; }
+    }
+    @keyframes p1-window {
+      0%, 22% { opacity: 1; }
+      28%, 94% { opacity: 0.72; }
+      100% { opacity: 1; }
+    }
+    @keyframes p2-window {
+      0%, 18% { opacity: 0.72; }
+      22%, 50% { opacity: 1; }
+      56%, 100% { opacity: 0.72; }
+    }
+    @keyframes p3-window {
+      0%, 46% { opacity: 0.72; }
+      50%, 75% { opacity: 1; }
+      80%, 100% { opacity: 0.72; }
+    }
+    @keyframes p4-window {
+      0%, 71% { opacity: 0.72; }
+      75%, 96% { opacity: 1; }
+      100% { opacity: 0.72; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+  <rect class="bg" width="960" height="270" rx="14"/>
+  <text x="480" y="30" text-anchor="middle" style="font-size:15px;font-weight:700;">ZDEFC: Zero-Dialogue Environmental Field Coordination (Chat = 0 · Lock-Free)</text>
+
+  <!-- Phase 1 (0-22%): Node 1 Concurrent AI Agents -->
+  <g class="phase-1">
+    <rect class="box" x="28" y="64" width="164" height="106" rx="10"/>
+    <text class="title" x="110" y="96" text-anchor="middle">Concurrent AI Agents</text>
+    <text class="sub" x="110" y="116" text-anchor="middle">Agent 1 &amp; Agent 2</text>
+    <text class="sub" x="110" y="134" text-anchor="middle">Zero Peer Chat (Chat = 0)</text>
+    <text class="badge" x="110" y="154" text-anchor="middle">Logically Interleaved</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path class="flow" d="M 192 117 L 238 117"/>
+  <polygon points="236,112 246,117 236,122" fill="var(--accent)"/>
+
+  <!-- Phase 2 (22-50%): Node 2 Shared-State Protocol Layer -->
+  <g class="phase-2">
+    <rect class="box-accent" x="248" y="54" width="212" height="126" rx="10"/>
+    <text class="title" x="354" y="80" text-anchor="middle">Shared-State Protocol Layer</text>
+    <text class="sub" x="354" y="102" text-anchor="middle">Child-Masked AST-OCC Gate</text>
+    <text class="sub" x="354" y="120" text-anchor="middle">Bounded BOFCQ Digest (≤512 tok)</text>
+    <text class="sub" x="354" y="138" text-anchor="middle">Symmetric Tree-Hash Barrier</text>
+    <text class="badge" x="354" y="162" text-anchor="middle">36%–40% Strict · 0 Conflicts</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path class="flow" d="M 460 117 L 506 117"/>
+  <polygon points="504,112 514,117 504,122" fill="var(--accent)"/>
+
+  <!-- Phase 3 (50-75%): Node 3 Swarm-Feedback Layer -->
+  <g class="phase-3">
+    <rect class="box" x="516" y="54" width="204" height="126" rx="10"/>
+    <text class="title" x="618" y="80" text-anchor="middle">Swarm-Feedback Layer</text>
+    <text class="sub" x="618" y="102" text-anchor="middle">Ant 1-Hop AST Pheromone</text>
+    <text class="sub" x="618" y="120" text-anchor="middle">Firefly Pulse Sync (Kmax = 2)</text>
+    <text class="sub" x="618" y="138" text-anchor="middle">Termite Living Test Mold</text>
+    <text class="badge" x="618" y="162" text-anchor="middle">35% Normal Submit · 1.06M/Sub.</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <path class="flow" d="M 720 117 L 766 117"/>
+  <polygon points="764,112 774,117 764,122" fill="var(--accent)"/>
+
+  <!-- Phase 4 (75-96%): Node 4 Synchronized Joint Snapshot -->
+  <g class="phase-4">
+    <rect class="box-accent" x="776" y="64" width="156" height="106" rx="10"/>
+    <text class="title" x="854" y="96" text-anchor="middle">Joint Snapshot</text>
+    <text class="sub" x="854" y="116" text-anchor="middle">40.0% StrictPass</text>
+    <text class="sub" x="854" y="134" text-anchor="middle">0 / 215 Conflicts</text>
+    <text class="badge" x="854" y="154" text-anchor="middle">Verified Integration</text>
+  </g>
+
+  <!-- Orthogonal Feedback Path (2px clean gap below Node 1 at y=170) -->
+  <path class="fb" d="M 618 180 L 618 226 L 110 226 L 110 178"/>
+  <polygon points="105,180 110,172 115,180" fill="var(--blue)"/>
+  <text class="sub" x="364" y="246" text-anchor="middle">Artifact-Mediated Feedback Loop: Bounded BOFCQ Digests + Local Refresh Hints + Test Diagnostics</text>
+</svg>
