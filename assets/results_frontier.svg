@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="ZDEFC Empirical Benchmark Results Across 935 Containerized Episodes">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-label="ZDEFC Empirical Benchmark Results Across 935 Containerized Episodes">
   <style>
     :root {
-      --bg: #FAF9F6; --card: #FFFFFF; --surface: #F3F1EC; --border: #D5D0C5;
-      --ink: #14171A; --muted: #5C646D; --other: #8E98A2;
-      --accent: #1B5E43; --accent-soft: #E8F1EC; --blue: #365B82; --rose: #9E3B49; --rose-soft: #F8EAEB;
+      --bg: #F7F9FB; --card: #FFFFFF; --surface: #EEF2F6; --border: #CBD5E1;
+      --ink: #0F172A; --muted: #475569; --other: #94A3B8;
+      --accent: #0F4C81; --accent-soft: #EBF3FA; --good: #11633B; --good-soft: #E9F6EE; --rose: #A61B34;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111417; --card: #171B1F; --surface: #1E2328; --border: #2B323A;
-        --ink: #EAE8E1; --muted: #8E969F; --other: #68737E;
-        --accent: #4CCB96; --accent-soft: #142B22; --blue: #76A5D6; --rose: #E07B88; --rose-soft: #2D181C;
+        --bg: #0E1319; --card: #161D26; --surface: #1F2937; --border: #2B3645;
+        --ink: #F1F5F9; --muted: #94A3B8; --other: #64748B;
+        --accent: #5EA2E0; --accent-soft: #152538; --good: #45C486; --good-soft: #12281D; --rose: #EA6B7E;
       }
     }
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
     .bg { fill: var(--bg); }
-    .card { fill: var(--card); stroke: var(--border); stroke-width: 1.3; rx: 8; }
+    .card { fill: var(--card); stroke: var(--border); stroke-width: 1.3; rx: 6; }
     .title { font-size: 13.5px; font-weight: 700; }
-    .kicker { font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; }
+    .kicker { font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 700; }
     .lbl { font-size: 11px; font-weight: 600; }
     .sub { font-size: 10px; fill: var(--muted); }
     .val { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 700; }
-    .track { fill: var(--surface); rx: 4; }
+    .track { fill: var(--surface); rx: 3; }
 
     /* Single unified 8s clock for bar reveal + highlight pulse */
     .bar-anim { transform-box: fill-box; transform-origin: left center; animation: grow 8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
@@ -40,81 +40,80 @@
     }
   </style>
 
-  <rect class="bg" width="960" height="320" rx="10"/>
-  <text x="24" y="28" class="title" style="font-size:14.5px;">935-Episode Benchmark Snapshot: Resolution, Zero Conflicts &amp; Token Efficiency</text>
-  <text x="936" y="28" text-anchor="end" class="kicker" style="fill:var(--accent);">COOPERBENCH-LITE · COMBINED-30 · OOD-25</text>
+  <rect class="bg" width="960" height="340" rx="8"/>
+  <text x="24" y="28" class="title" style="font-size:14.5px;">935-Episode Benchmark Snapshot: Resolution, Zero Conflicts, and Token Efficiency</text>
+  <text x="936" y="28" text-anchor="end" class="kicker" style="fill:var(--accent);">CooperBench-Lite, Combined-30, OOD-25</text>
 
   <!-- Left Panel: CooperBench-Lite StrictPass (x=24..472) -->
-  <rect class="card" x="24" y="44" width="448" height="252"/>
-  <text x="42" y="68" class="kicker" style="fill:var(--accent);">COOPERBENCH-LITE (N = 100 PAIRS, DEEPSEEK FLASH)</text>
+  <rect class="card" x="24" y="44" width="448" height="272"/>
+  <text x="42" y="68" class="kicker" style="fill:var(--accent);">CooperBench-Lite (n = 100 pairs, DeepSeek Flash)</text>
   <text x="42" y="86" class="title">StrictPass (%) &amp; Post-Barrier Conflicts</text>
 
-  <!-- Track x=150..340 (width=190 -> 50% scale max, 40%=152px, 36%=137px, 23%=87px, 19%=72px) -->
-  <!-- Row 1: Vanilla Coop -->
-  <text x="42" y="116" class="lbl">Vanilla Coop</text>
-  <rect class="track" x="150" y="104" width="190" height="16"/>
-  <rect class="bar-anim" x="150" y="104" width="72" height="16" rx="4" fill="var(--other)"/>
-  <text x="456" y="116" text-anchor="end" class="val">19.0% <tspan fill="var(--rose)">(33 confl)</tspan></text>
+  <!-- Track x=150..340 (width=190 -> 50% max scale: 40%=152px, 36%=137px, 23%=87px, 19%=72px) -->
+  <text x="42" y="120" class="lbl">Vanilla Coop</text>
+  <rect class="track" x="150" y="108" width="190" height="16"/>
+  <rect class="bar-anim" x="150" y="108" width="72" height="16" rx="3" fill="var(--other)"/>
+  <text x="456" y="120" text-anchor="end" class="val">19.0% <tspan fill="var(--rose)">(33 confl)</tspan></text>
 
-  <!-- Row 2: STORM -->
-  <text x="42" y="152" class="lbl">STORM (NeurIPS)</text>
-  <rect class="track" x="150" y="140" width="190" height="16"/>
-  <rect class="bar-anim" x="150" y="140" width="87" height="16" rx="4" fill="var(--other)"/>
-  <text x="456" y="152" text-anchor="end" class="val">23.0% <tspan fill="var(--rose)">(45 confl)</tspan></text>
+  <text x="42" y="158" class="lbl">STORM (NeurIPS)</text>
+  <rect class="track" x="150" y="146" width="190" height="16"/>
+  <rect class="bar-anim" x="150" y="146" width="87" height="16" rx="3" fill="var(--other)"/>
+  <text x="456" y="158" text-anchor="end" class="val">23.0% <tspan fill="var(--rose)">(45 confl)</tspan></text>
 
-  <!-- Row 3: ZDEFC-Base -->
-  <text x="42" y="188" class="lbl">ZDEFC-Base</text>
-  <rect class="track" x="150" y="176" width="190" height="16"/>
-  <rect class="bar-anim" x="150" y="176" width="137" height="16" rx="4" fill="var(--blue)"/>
-  <text x="456" y="188" text-anchor="end" class="val">36.0% <tspan fill="var(--accent)">(0 confl)</tspan></text>
+  <text x="42" y="196" class="lbl">ZDEFC-Base</text>
+  <rect class="track" x="150" y="184" width="190" height="16"/>
+  <rect class="bar-anim" x="150" y="184" width="137" height="16" rx="3" fill="var(--accent)"/>
+  <text x="456" y="196" text-anchor="end" class="val">36.0% <tspan fill="var(--good)">(0 confl)</tspan></text>
 
-  <!-- Row 4: File-OCC-Base -->
-  <text x="42" y="224" class="lbl">File-OCC-Base</text>
-  <rect class="track" x="150" y="212" width="190" height="16"/>
-  <rect class="bar-anim" x="150" y="212" width="152" height="16" rx="4" fill="var(--blue)" opacity="0.72"/>
-  <text x="456" y="224" text-anchor="end" class="val">40.0% <tspan fill="var(--accent)">(0 confl)</tspan></text>
+  <text x="42" y="234" class="lbl">File-OCC-Base</text>
+  <rect class="track" x="150" y="222" width="190" height="16"/>
+  <rect class="bar-anim" x="150" y="222" width="152" height="16" rx="3" fill="var(--accent)" opacity="0.72"/>
+  <text x="456" y="234" text-anchor="end" class="val">40.0% <tspan fill="var(--good)">(0 confl)</tspan></text>
 
-  <!-- Row 5: ZDEFC Full -->
   <g class="hl-pulse">
-    <rect x="34" y="241" width="428" height="34" rx="5" fill="var(--accent-soft)"/>
-    <text x="42" y="262" class="lbl" style="fill:var(--accent);font-weight:700;">ZDEFC (Full)</text>
-    <rect class="track" x="150" y="250" width="190" height="16"/>
-    <rect class="bar-anim" x="150" y="250" width="152" height="16" rx="4" fill="var(--accent)"/>
-    <text x="456" y="262" text-anchor="end" class="val" style="fill:var(--accent);">40.0% (0 confl)</text>
+    <rect x="34" y="253" width="428" height="34" rx="4" fill="var(--good-soft)"/>
+    <text x="42" y="274" class="lbl" style="fill:var(--good);font-weight:700;">ZDEFC (Full)</text>
+    <rect class="track" x="150" y="262" width="190" height="16"/>
+    <rect class="bar-anim" x="150" y="262" width="152" height="16" rx="3" fill="var(--good)"/>
+    <text x="456" y="274" text-anchor="end" class="val" style="fill:var(--good);">40.0% (0 confl)</text>
   </g>
-  <text x="42" y="288" class="sub">McNemar vs. Vanilla p = 1.9e-5; vs. STORM p = 0.005; Normal submit 35/100</text>
+  <text x="42" y="304" class="sub">McNemar vs. Vanilla p = 1.9e-5; vs. STORM p = 0.005; Normal submit 35/100</text>
 
   <!-- Right Panel: Efficiency & Generalization (x=488..936) -->
-  <rect class="card" x="488" y="44" width="448" height="252"/>
-  <text x="506" y="68" class="kicker" style="fill:var(--blue);">EFFICIENCY &amp; CROSS-COHORT GENERALIZATION</text>
-  <text x="506" y="86" class="title">Cost per Pass, OOD-25 &amp; Multi-Vendor</text>
+  <rect class="card" x="488" y="44" width="448" height="272"/>
+  <text x="506" y="68" class="kicker" style="fill:var(--accent);">Efficiency &amp; Cross-Cohort Generalization</text>
+  <text x="506" y="86" class="title">Tokens per Submitted Pass, OOD-25 &amp; Backbones</text>
 
-  <!-- Metric Block 1: Tokens / Completed Pass -->
-  <text x="506" y="108" class="lbl">Tokens / Completed Pass (Lower is Better)</text>
-  <rect class="track" x="506" y="115" width="290" height="12"/>
-  <rect class="bar-anim" x="506" y="115" width="290" height="12" rx="3" fill="var(--other)" opacity="0.55"/>
-  <text x="918" y="125" text-anchor="end" class="val" fill="var(--muted)">2.26M Vanilla</text>
-  <rect class="track" x="506" y="131" width="290" height="12"/>
-  <rect class="bar-anim" x="506" y="131" width="219" height="12" rx="3" fill="var(--other)" opacity="0.75"/>
-  <text x="918" y="141" text-anchor="end" class="val" fill="var(--muted)">1.71M STORM</text>
-  <rect class="track" x="506" y="147" width="290" height="12"/>
-  <rect class="bar-anim" x="506" y="147" width="136" height="12" rx="3" fill="var(--accent)"/>
-  <text x="918" y="157" text-anchor="end" class="val" style="fill:var(--accent);">1.06M ZDEFC</text>
+  <!-- Metric Block 1: Tokens / Submitted Pass (max 2.50M -> 280px) -->
+  <text x="506" y="112" class="lbl">Tokens / Submitted Pass (Lower is Better)</text>
+  <rect class="track" x="506" y="120" width="280" height="12"/>
+  <rect class="bar-anim" x="506" y="120" width="253" height="12" rx="3" fill="var(--other)" opacity="0.6"/>
+  <text x="918" y="130" text-anchor="end" class="val" fill="var(--muted)">2.26M Vanilla</text>
 
-  <!-- Metric Block 2: Unseen OOD-25 -->
-  <text x="506" y="179" class="lbl">Unseen Task-Disjoint OOD-25 (n = 25 pairs)</text>
-  <rect class="track" x="506" y="186" width="290" height="12"/>
-  <rect class="bar-anim" x="506" y="186" width="87" height="12" rx="3" fill="var(--other)" opacity="0.65"/>
-  <text x="918" y="196" text-anchor="end" class="val">12.0% STORM</text>
-  <rect class="track" x="506" y="202" width="290" height="12"/>
-  <rect class="bar-anim" x="506" y="202" width="203" height="12" rx="3" fill="var(--other)"/>
-  <text x="918" y="212" text-anchor="end" class="val">28.0% Vanilla</text>
-  <rect class="track" x="506" y="218" width="290" height="12"/>
-  <rect class="bar-anim" x="506" y="218" width="290" height="12" rx="3" fill="var(--accent)"/>
-  <text x="918" y="228" text-anchor="end" class="val" style="fill:var(--accent);">40.0% ZDEFC</text>
+  <rect class="track" x="506" y="136" width="280" height="12"/>
+  <rect class="bar-anim" x="506" y="136" width="192" height="12" rx="3" fill="var(--other)"/>
+  <text x="918" y="146" text-anchor="end" class="val" fill="var(--muted)">1.71M STORM</text>
+
+  <rect class="track" x="506" y="152" width="280" height="12"/>
+  <rect class="bar-anim" x="506" y="152" width="119" height="12" rx="3" fill="var(--good)"/>
+  <text x="918" y="162" text-anchor="end" class="val" style="fill:var(--good);">1.06M ZDEFC</text>
+
+  <!-- Metric Block 2: Unseen OOD-25 (max 50% -> 280px) -->
+  <text x="506" y="186" class="lbl">Unseen Task-Disjoint OOD-25 (n = 25 pairs)</text>
+  <rect class="track" x="506" y="194" width="280" height="12"/>
+  <rect class="bar-anim" x="506" y="194" width="67" height="12" rx="3" fill="var(--other)" opacity="0.6"/>
+  <text x="918" y="204" text-anchor="end" class="val">12.0% STORM</text>
+
+  <rect class="track" x="506" y="210" width="280" height="12"/>
+  <rect class="bar-anim" x="506" y="210" width="157" height="12" rx="3" fill="var(--other)"/>
+  <text x="918" y="220" text-anchor="end" class="val">28.0% Vanilla</text>
+
+  <rect class="track" x="506" y="226" width="280" height="12"/>
+  <rect class="bar-anim" x="506" y="226" width="224" height="12" rx="3" fill="var(--good)"/>
+  <text x="918" y="236" text-anchor="end" class="val" style="fill:var(--good);">40.0% ZDEFC</text>
 
   <!-- Metric Block 3: Combined-30 & 3 Backbones -->
-  <rect x="506" y="240" width="412" height="44" rx="5" fill="var(--surface)"/>
-  <text x="518" y="257" class="val" style="fill:var(--ink);">Combined-30: <tspan fill="var(--accent)">50.0% ZDEFC (15/30)</tspan> vs. Solo 46.7% (14/30)</text>
-  <text x="518" y="274" class="sub">0/30 conflicts: DeepSeek (50.0%) · Gemini 3 Flash (46.7%) · Claude 4.5 (43.3%)</text>
+  <rect x="506" y="252" width="412" height="48" rx="4" fill="var(--surface)"/>
+  <text x="518" y="271" class="val" style="fill:var(--ink);">Combined-30: <tspan fill="var(--good)">50.0% ZDEFC (15/30)</tspan> vs. Solo 46.7% (14/30)</text>
+  <text x="518" y="289" class="sub">0/30 conflicts across DeepSeek (50.0%), Gemini 3 (46.7%), Claude 4.5 (43.3%)</text>
 </svg>

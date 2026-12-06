@@ -3,128 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZDEFC — Stigmergic Code Integration (ACM TOSEM)</title>
-<meta name="description" content="Zero-Dialogue Environmental Field Coordination (ZDEFC): turning the shared repository into a lock-free, zero-dialogue coordination medium for concurrent multi-agent software engineering.">
+<title>ZDEFC: Stigmergic Code Integration for Concurrent Multi-Agent Software Engineering</title>
+<meta name="description" content="Zero-Dialogue Environmental Field Coordination (ZDEFC): turning the shared repository into a lock-free, zero-dialogue coordination medium across 935 Dockerized episodes.">
 <style>
   :root {
-    --bg: #FAF9F6;
-    --surface: #F3F1EC;
-    --paper: #FFFFFF;
-    --ink: #14171A;
-    --ink-soft: #3D444B;
-    --muted: #626A73;
-    --rule: #DFDCD4;
-    --rule-strong: #BFB9AE;
-    --accent: #1B5E43;
-    --accent-bright: #144933;
-    --accent-fg: #FAF9F6;
-    --accent-tint: #E8F1EC;
-    --accent-row: #EFF6F2;
-    --slate-blue: #365B82;
-    --slate-tint: #EAF0F6;
-    --rose: #9E3B49;
-    --rose-tint: #F8EAEB;
-    --code-bg: #15191D;
-    --code-ink: #E8ECEF;
-    --code-muted: #9AA4AE;
-    --code-border: #282F36;
+    --canvas: #F7F9FB;
+    --surface: #EEF2F6;
+    --sheet: #FFFFFF;
+    --ink: #0F172A;
+    --ink-soft: #334155;
+    --muted: #475569;
+    --rule: #D6DEE8;
+    --rule-strong: #94A3B8;
+    --accent: #0F4C81;
+    --accent-hover: #0B3A63;
+    --accent-fg: #FFFFFF;
+    --accent-tint: #EBF3FA;
+    --diff-add: #11633B;
+    --diff-add-bg: #E9F6EE;
+    --conflict: #A61B34;
+    --conflict-bg: #FDECEF;
+    --code-bg: #0F172A;
+    --code-bar: #162033;
+    --code-ink: #E2E8F0;
+    --code-muted: #94A3B8;
+    --code-border: #263348;
     --fig-plate: #FFFFFF;
-    --nav-bg: rgba(250, 249, 246, 0.90);
-    --font-serif: "Newsreader", "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-    --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    --nav-bg: rgba(247, 249, 251, 0.92);
+    --font-sans: "Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #111417;
-      --surface: #171B1F;
-      --paper: #1B2025;
-      --ink: #EAE8E1;
-      --ink-soft: #C7C5BD;
-      --muted: #8E969F;
-      --rule: #282E35;
-      --rule-strong: #3B434D;
-      --accent: #4CCB96;
-      --accent-bright: #6EE0B0;
-      --accent-fg: #0D1411;
-      --accent-tint: #142B22;
-      --accent-row: #14271F;
-      --slate-blue: #76A5D6;
-      --slate-tint: #182534;
-      --rose: #E07B88;
-      --rose-tint: #2D181C;
-      --code-bg: #0C0F12;
-      --code-ink: #E8ECEF;
-      --code-muted: #8B949E;
-      --code-border: #252B32;
-      --fig-plate: #F6F5F0;
-      --nav-bg: rgba(17, 20, 23, 0.90);
+      --canvas: #0E1319;
+      --surface: #151C24;
+      --sheet: #18202A;
+      --ink: #F1F5F9;
+      --ink-soft: #CBD5E1;
+      --muted: #94A3B8;
+      --rule: #263140;
+      --rule-strong: #475569;
+      --accent: #5EA2E0;
+      --accent-hover: #7FB7EB;
+      --accent-fg: #081018;
+      --accent-tint: #152538;
+      --diff-add: #45C486;
+      --diff-add-bg: #12281D;
+      --conflict: #EA6B7E;
+      --conflict-bg: #2F171D;
+      --code-bg: #0A0E13;
+      --code-bar: #111822;
+      --code-ink: #E2E8F0;
+      --code-muted: #94A3B8;
+      --code-border: #232F40;
+      --fig-plate: #F8FAFC;
+      --nav-bg: rgba(14, 19, 25, 0.92);
     }
   }
 
   :root[data-theme="dark"] {
-    --bg: #111417;
-    --surface: #171B1F;
-    --paper: #1B2025;
-    --ink: #EAE8E1;
-    --ink-soft: #C7C5BD;
-    --muted: #8E969F;
-    --rule: #282E35;
-    --rule-strong: #3B434D;
-    --accent: #4CCB96;
-    --accent-bright: #6EE0B0;
-    --accent-fg: #0D1411;
-    --accent-tint: #142B22;
-    --accent-row: #14271F;
-    --slate-blue: #76A5D6;
-    --slate-tint: #182534;
-    --rose: #E07B88;
-    --rose-tint: #2D181C;
-    --code-bg: #0C0F12;
-    --code-ink: #E8ECEF;
-    --code-muted: #8B949E;
-    --code-border: #252B32;
-    --fig-plate: #F6F5F0;
-    --nav-bg: rgba(17, 20, 23, 0.90);
+    --canvas: #0E1319;
+    --surface: #151C24;
+    --sheet: #18202A;
+    --ink: #F1F5F9;
+    --ink-soft: #CBD5E1;
+    --muted: #94A3B8;
+    --rule: #263140;
+    --rule-strong: #475569;
+    --accent: #5EA2E0;
+    --accent-hover: #7FB7EB;
+    --accent-fg: #081018;
+    --accent-tint: #152538;
+    --diff-add: #45C486;
+    --diff-add-bg: #12281D;
+    --conflict: #EA6B7E;
+    --conflict-bg: #2F171D;
+    --code-bg: #0A0E13;
+    --code-bar: #111822;
+    --code-ink: #E2E8F0;
+    --code-muted: #94A3B8;
+    --code-border: #232F40;
+    --fig-plate: #F8FAFC;
+    --nav-bg: rgba(14, 19, 25, 0.92);
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; font-size: 16px; }
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--canvas);
     color: var(--ink);
     font-family: var(--font-sans);
-    line-height: 1.68;
+    line-height: 1.64;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
   a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { color: var(--accent-bright); }
-  code, pre, .mono { font-family: var(--font-mono); }
+  a:hover { color: var(--accent-hover); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  code, pre { font-family: var(--font-mono); }
   code {
     font-size: 0.86em;
     background: var(--surface);
-    padding: 0.12em 0.36em;
-    border-radius: 3px;
+    padding: 0.12em 0.34em;
+    border-radius: 2px;
     border: 1px solid var(--rule);
+    white-space: nowrap;
   }
-  pre code { background: none; padding: 0; border: 0; font-size: inherit; }
+  pre code { background: none; padding: 0; border: 0; font-size: inherit; white-space: pre; }
 
-  /* Sticky Editorial Masthead */
-  .masthead {
+  /* Sticky Top Navigation */
+  .topbar {
     position: sticky;
     top: 0;
     z-index: 60;
     background: var(--nav-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--rule);
   }
-  .masthead-inner {
-    max-width: 1140px;
+  .topbar-inner {
+    max-width: 1180px;
     margin: 0 auto;
     padding: 0.72rem 1.5rem;
     display: flex;
@@ -136,22 +137,18 @@
   .brand {
     display: inline-flex;
     align-items: baseline;
-    gap: 0.55rem;
+    gap: 0.7rem;
     text-decoration: none;
     color: var(--ink);
   }
-  .brand-mark {
-    font-family: var(--font-serif);
+  .brand-name {
     font-weight: 700;
-    font-size: 1.12rem;
-    letter-spacing: -0.01em;
+    font-size: 1.04rem;
+    letter-spacing: -0.02em;
     color: var(--accent);
   }
-  .brand-venue {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+  .brand-tag {
+    font-size: 0.82rem;
     color: var(--muted);
   }
   .nav-group {
@@ -162,111 +159,103 @@
   }
   .nav-links {
     display: flex;
-    gap: 1.15rem;
+    gap: 1.2rem;
     flex-wrap: wrap;
-    font-size: 0.86rem;
+    font-size: 0.87rem;
   }
   .nav-links a {
     color: var(--ink-soft);
     text-decoration: none;
     font-weight: 500;
-    transition: color 0.15s ease;
   }
   .nav-links a:hover { color: var(--accent); }
   .theme-btn {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    padding: 0.28rem 0.62rem;
-    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.28rem 0.65rem;
+    border-radius: 3px;
     border: 1px solid var(--rule-strong);
-    background: var(--surface);
+    background: var(--sheet);
     color: var(--ink-soft);
     cursor: pointer;
   }
   .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* Layout Container */
-  .container {
-    max-width: 1140px;
+  /* Main Container */
+  .page {
+    max-width: 1180px;
     margin: 0 auto;
     padding: 0 1.5rem 5rem;
   }
 
   /* Hero */
   .hero {
-    padding: 3.4rem 0 2.6rem;
+    padding: 3rem 0 2.6rem;
     border-bottom: 1px solid var(--rule);
   }
-  .kicker-row {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.1rem;
-  }
-  .venue-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+  .venue-line {
+    display: inline-block;
+    font-size: 0.84rem;
+    font-weight: 600;
     color: var(--accent);
     background: var(--accent-tint);
-    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-    padding: 0.24rem 0.65rem;
-    border-radius: 3px;
-    font-weight: 600;
+    border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    padding: 0.22rem 0.62rem;
+    border-radius: 2px;
+    margin-bottom: 1.1rem;
   }
-  .anon-note {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--muted);
-  }
-  h1.paper-title {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: clamp(2rem, 3.6vw, 2.95rem);
-    line-height: 1.14;
-    letter-spacing: -0.022em;
-    margin: 0 0 1.15rem;
+  h1.hero-title {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.35rem;
     max-width: 24ch;
     color: var(--ink);
   }
-  .hero-grid {
+  .hero-split {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.75fr);
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+    gap: 2.25rem;
     align-items: start;
-    margin-bottom: 2.2rem;
+    margin-bottom: 2.25rem;
   }
+  .hero-split > *,
+  .section-grid > *,
+  .code-split > *,
+  .video-layout > * { min-width: 0; }
+
   .hero-lead {
-    font-size: 1.07rem;
-    line-height: 1.72;
+    font-size: 1.06rem;
+    line-height: 1.66;
     color: var(--ink-soft);
-    margin: 0 0 1.4rem;
-    max-width: 64ch;
+    margin: 0 0 1.15rem;
+    max-width: 60ch;
+  }
+  .hero-note {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin: 0 0 1.5rem;
+    max-width: 60ch;
   }
   .hero-actions {
     display: flex;
-    gap: 0.65rem;
+    gap: 0.55rem;
     flex-wrap: wrap;
   }
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.42rem;
-    padding: 0.56rem 1.05rem;
-    border-radius: 4px;
-    font-size: 0.88rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 3px;
+    font-size: 0.85rem;
     font-weight: 600;
     text-decoration: none;
     border: 1px solid var(--rule-strong);
-    background: var(--paper);
+    background: var(--sheet);
     color: var(--ink);
     cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
   }
   .btn:hover { border-color: var(--accent); color: var(--accent); }
   .btn.primary {
@@ -275,239 +264,327 @@
     color: var(--accent-fg);
   }
   .btn.primary:hover {
-    background: var(--accent-bright);
-    border-color: var(--accent-bright);
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
     color: var(--accent-fg);
   }
 
-  .hero-marginalia {
-    border-left: 1px solid var(--rule);
-    padding-left: 1.35rem;
-    font-size: 0.86rem;
-    color: var(--muted);
+  /* Hero Interactive AST Diff Inspector (Single Bold Focal Element) */
+  .hero-inspector {
+    border: 1px solid var(--rule-strong);
+    background: var(--sheet);
+    border-radius: 3px;
+    overflow: hidden;
   }
-  .marginalia-label {
+  .insp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.68rem 0.95rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--rule);
+  }
+  .insp-file {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    margin-bottom: 0.35rem;
-    font-weight: 600;
-  }
-  .hero-marginalia p { margin: 0 0 0.75rem; line-height: 1.55; }
-  .hero-marginalia p:last-child { margin-bottom: 0; }
-
-  /* KPI Strip (Hairline Editorial Callouts) */
-  .kpi-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--rule-strong);
-    border-bottom: 1px solid var(--rule-strong);
-    margin: 0 0 2.1rem;
-    background: var(--paper);
-  }
-  .kpi-item {
-    padding: 1.15rem 1.2rem;
-    border-right: 1px solid var(--rule);
-  }
-  .kpi-item:last-child { border-right: 0; }
-  .kpi-val {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    font-size: 2rem;
-    line-height: 1.1;
-    color: var(--accent);
-    margin-bottom: 0.32rem;
-    letter-spacing: -0.02em;
-  }
-  .kpi-title {
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--ink);
-    margin-bottom: 0.18rem;
   }
-  .kpi-sub {
-    font-size: 0.77rem;
+  .insp-switch {
+    display: inline-flex;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .insp-btn {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.68rem;
+    border: 0;
+    background: var(--sheet);
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .insp-btn + .insp-btn { border-left: 1px solid var(--rule-strong); }
+  .insp-btn.active { background: var(--accent); color: var(--accent-fg); }
+  .insp-pane { display: none; }
+  .insp-pane.active { display: block; }
+  .insp-status {
+    padding: 0.58rem 0.95rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--rule);
+  }
+  .insp-status.bad { background: var(--conflict-bg); color: var(--conflict); }
+  .insp-status.good { background: var(--diff-add-bg); color: var(--diff-add); }
+  .insp-code {
+    margin: 0;
+    padding: 0.95rem 1.05rem;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    font-size: 0.79rem;
+    line-height: 1.54;
+    overflow-x: auto;
+  }
+  .insp-foot {
+    padding: 0.65rem 0.95rem;
+    font-size: 0.82rem;
     color: var(--muted);
-    line-height: 1.42;
+    background: var(--surface);
+    border-top: 1px solid var(--rule);
+  }
+  .c-add { color: #6EE7B7; }
+  .c-del { color: #FDA4AF; }
+  .c-key { color: #93C5FD; }
+  .c-str { color: #FDE68A; }
+  .c-dim { color: #94A3B8; }
+
+  /* Metric Ledger Strip */
+  .ledger-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    margin: 0 0 2rem;
+    background: var(--sheet);
+  }
+  .ledger-cell {
+    padding: 1.05rem 1.15rem;
+    border-right: 1px solid var(--rule);
+  }
+  .ledger-cell:last-child { border-right: 0; }
+  .ledger-num {
+    font-size: 1.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 0.24rem;
+  }
+  .ledger-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.16rem;
+  }
+  .ledger-detail {
+    font-size: 0.79rem;
+    color: var(--muted);
+    line-height: 1.4;
   }
 
-  /* Figure Plate */
-  .fig-plate {
-    margin: 0;
-  }
-  .fig-surface {
+  /* Figure Frames */
+  .fig-block { margin: 0; }
+  .fig-frame {
     background: var(--fig-plate);
     border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 0.75rem;
+    border-radius: 3px;
+    padding: 0.65rem;
   }
-  .fig-surface.svg-frame {
-    background: var(--paper);
-    padding: 0.5rem;
+  .fig-frame.svg-plate {
+    background: var(--canvas);
+    padding: 0.35rem;
   }
-  .fig-surface img {
+  .fig-frame img {
     width: 100%;
     height: auto;
     display: block;
   }
-  .fig-surface img.zoomable { cursor: zoom-in; }
-  .fig-caption {
-    margin-top: 0.68rem;
+  .fig-frame img.zoomable { cursor: zoom-in; }
+  .fig-cap {
+    margin-top: 0.62rem;
     font-size: 0.87rem;
-    line-height: 1.58;
     color: var(--muted);
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
     align-items: baseline;
+    gap: 1rem;
     flex-wrap: wrap;
   }
-  .fig-caption strong { color: var(--ink); font-weight: 600; }
-  .zoom-hint {
-    font-family: var(--font-mono);
-    font-size: 0.73rem;
+  .fig-cap strong { color: var(--ink); }
+  .zoom-note {
+    font-size: 0.8rem;
+    font-weight: 600;
     color: var(--accent);
     white-space: nowrap;
   }
 
-  /* Editorial Sections */
-  section.ed-sec {
+  /* Sections */
+  section.block {
     padding: 3.4rem 0 0;
     scroll-margin-top: 4rem;
   }
-  .sec-header {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 2rem;
+  .block-head {
     border-top: 2px solid var(--ink);
     padding-top: 1.15rem;
-    margin-bottom: 2rem;
-    align-items: baseline;
+    margin-bottom: 1.75rem;
   }
-  .sec-index {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .sec-title {
-    font-family: var(--font-serif);
-    font-size: clamp(1.55rem, 2.3vw, 2rem);
-    font-weight: 600;
+  .block-head h2 {
+    font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1.2;
-    letter-spacing: -0.015em;
-    margin: 0 0 0.5rem;
-    color: var(--ink);
-  }
-  .sec-deck {
-    font-size: 1.02rem;
-    color: var(--ink-soft);
-    margin: 0;
-    max-width: 64ch;
-  }
-
-  /* Two-Column Asymmetric Prose + Side Note */
-  .ed-split {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 2rem;
-    margin-bottom: 2.4rem;
-    align-items: start;
-  }
-  .ed-rail {
-    font-size: 0.85rem;
-    color: var(--muted);
-    border-top: 1px solid var(--rule);
-    padding-top: 0.75rem;
-  }
-  .ed-rail h4 {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink);
     margin: 0 0 0.45rem;
+    color: var(--ink);
   }
-  .ed-rail p { margin: 0 0 0.7rem; line-height: 1.52; }
-  .ed-main p {
-    margin: 0 0 1.05rem;
+  .block-head p {
+    margin: 0;
     max-width: 68ch;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  /* Video Theater */
+  .video-theater {
+    border: 1px solid var(--rule-strong);
+    background: var(--sheet);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .vt-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+    flex-wrap: wrap;
+  }
+  .vt-tab {
+    flex: 1 1 280px;
+    text-align: left;
+    padding: 0.85rem 1.1rem;
+    border: 0;
+    border-right: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.14s ease;
+  }
+  .vt-tab:last-child { border-right: 0; }
+  .vt-tab strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--ink);
+    margin-bottom: 0.16rem;
+  }
+  .vt-tab span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .vt-tab.active {
+    background: var(--sheet);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .vt-tab.active strong { color: var(--accent); }
+
+  .video-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+    gap: 0;
+  }
+  .video-stage {
+    background: #080B10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--rule);
+  }
+  .video-stage video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+  }
+  .video-notes {
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .video-notes h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.45rem;
+    color: var(--ink);
+  }
+  .video-notes p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.8rem;
+  }
+  .chapter-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.84rem;
     color: var(--ink-soft);
   }
-  .ed-main p strong { color: var(--ink); }
+  .chapter-list li { margin-bottom: 0.38rem; }
+  .chapter-list strong { color: var(--ink); }
+  .video-link-row {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.83rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
 
-  /* 3-Stage Curse of Coordination List */
-  .stage-list {
+  /* Stage Breakdown & Architecture */
+  .stage-strip {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    margin: 1.5rem 0 2rem;
-    background: var(--paper);
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    background: var(--sheet);
+    margin-bottom: 1.8rem;
   }
-  .stage-col {
+  .stage-item {
     padding: 1.15rem 1.25rem;
     border-right: 1px solid var(--rule);
   }
-  .stage-col:last-child { border-right: 0; }
-  .stage-tag {
-    font-family: var(--font-mono);
-    font-size: 0.73rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--rose);
-    font-weight: 600;
-    margin-bottom: 0.35rem;
+  .stage-item:last-child { border-right: 0; }
+  .stage-num {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--conflict);
+    margin-bottom: 0.25rem;
   }
-  .stage-col h3 {
-    font-family: var(--font-serif);
-    font-size: 1.14rem;
-    margin: 0 0 0.45rem;
+  .stage-item h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.42rem;
     color: var(--ink);
   }
-  .stage-col p {
+  .stage-item p {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: 0.89rem;
     color: var(--ink-soft);
-    line-height: 1.55;
   }
 
-  /* Two-Layer Architecture Grid */
-  .layers-grid {
+  .two-layer-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
-    margin: 1.5rem 0 2.2rem;
+    margin: 1.8rem 0;
   }
-  .layer-panel {
+  .layer-col {
+    background: var(--sheet);
     border: 1px solid var(--rule);
     border-top: 3px solid var(--accent);
-    background: var(--paper);
     padding: 1.25rem 1.35rem;
-    border-radius: 3px;
   }
-  .layer-panel.feedback { border-top-color: var(--slate-blue); }
-  .layer-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.73rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 0.28rem;
-  }
-  .layer-panel.feedback .layer-kicker { color: var(--slate-blue); }
-  .layer-panel h3 {
-    font-family: var(--font-serif);
-    font-size: 1.24rem;
-    margin: 0 0 0.75rem;
+  .layer-col.swarm { border-top-color: var(--diff-add); }
+  .layer-col h3 {
+    font-size: 1.12rem;
+    margin: 0 0 0.25rem;
     color: var(--ink);
+  }
+  .layer-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 0.85rem;
   }
   .mech-list {
     list-style: none;
@@ -515,66 +592,53 @@
     margin: 0;
   }
   .mech-list li {
-    padding: 0.62rem 0;
+    padding: 0.6rem 0;
     border-top: 1px solid var(--rule);
     font-size: 0.89rem;
     color: var(--ink-soft);
-    line-height: 1.55;
   }
   .mech-list li strong { color: var(--ink); }
 
-  /* Concrete Code Walkthrough */
-  .walkthrough-box {
+  /* Walkthrough Box */
+  .walkthrough {
     border: 1px solid var(--rule-strong);
-    background: var(--paper);
-    border-radius: 4px;
-    margin: 2rem 0 2.4rem;
-    overflow: hidden;
+    background: var(--sheet);
+    margin: 2rem 0;
   }
-  .wt-bar {
+  .wt-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.75rem;
-    padding: 0.85rem 1.2rem;
+    padding: 0.8rem 1.15rem;
     background: var(--surface);
     border-bottom: 1px solid var(--rule);
   }
-  .wt-title {
-    font-family: var(--font-serif);
-    font-size: 1.12rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .wt-steps {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-  }
+  .wt-head strong { font-size: 0.98rem; color: var(--ink); }
+  .wt-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
   .wt-btn {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    padding: 0.36rem 0.74rem;
+    font-size: 0.81rem;
+    font-weight: 600;
+    padding: 0.34rem 0.72rem;
     border-radius: 3px;
     border: 1px solid var(--rule-strong);
-    background: var(--paper);
+    background: var(--sheet);
     color: var(--ink-soft);
     cursor: pointer;
-    font-weight: 500;
   }
   .wt-btn.active {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-fg);
   }
-  .wt-pane { display: none; padding: 1.2rem; }
+  .wt-pane { display: none; padding: 1.15rem; }
   .wt-pane.active { display: block; }
-  .wt-note {
+  .wt-summary {
+    margin: 0 0 0.95rem;
     font-size: 0.9rem;
     color: var(--ink-soft);
-    margin: 0 0 1rem;
-    max-width: 78ch;
+    max-width: 74ch;
   }
   .code-split {
     display: grid;
@@ -585,102 +649,82 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.45rem 0.8rem;
-    background: #1D232A;
-    color: #D7DEE5;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    padding: 0.44rem 0.8rem;
+    background: var(--code-bar);
+    color: #E2E8F0;
+    font-size: 0.8rem;
+    font-weight: 600;
     border: 1px solid var(--code-border);
     border-bottom: 0;
-    border-radius: 4px 4px 0 0;
   }
-  .code-col-head .tag {
-    color: #7EE2B8;
-    font-weight: 600;
-  }
-  .code-col-head .tag.blue { color: #8ABDF5; }
+  .code-col-head .state-ok { color: #6EE7B7; }
+  .code-col-head .state-info { color: #93C5FD; }
   .code-col pre {
     margin: 0;
     padding: 0.95rem 1rem;
     background: var(--code-bg);
     color: var(--code-ink);
     border: 1px solid var(--code-border);
-    border-radius: 0 0 4px 4px;
     overflow-x: auto;
     font-size: 0.79rem;
     line-height: 1.54;
   }
-  .hl-add { color: #7EE2B8; }
-  .hl-dim { color: #7C8691; }
-  .hl-key { color: #8ABDF5; }
-  .hl-str { color: #E8C48E; }
 
-  /* Booktabs Scientific Tables & Explorer */
-  .explorer-shell {
+  /* Scientific Tables & Results Explorer */
+  .explorer {
     border: 1px solid var(--rule);
-    background: var(--paper);
-    border-radius: 4px;
-    padding: 1.35rem;
-    margin-bottom: 2.2rem;
+    background: var(--sheet);
+    padding: 1.25rem;
+    margin-bottom: 2rem;
   }
   .tab-bar {
     display: flex;
-    gap: 0.35rem;
+    gap: 0.4rem;
     flex-wrap: wrap;
     border-bottom: 1px solid var(--rule);
     padding-bottom: 0.85rem;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.15rem;
   }
   .tab-btn {
     font-size: 0.85rem;
     font-weight: 600;
-    padding: 0.44rem 0.88rem;
+    padding: 0.42rem 0.86rem;
     border-radius: 3px;
-    border: 1px solid transparent;
+    border: 1px solid var(--rule);
     background: var(--surface);
     color: var(--ink-soft);
     cursor: pointer;
-    transition: all 0.14s ease;
   }
-  .tab-btn:hover { color: var(--accent); border-color: var(--rule-strong); }
+  .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
   .tab-btn.active {
     background: var(--accent);
-    color: var(--accent-fg);
     border-color: var(--accent);
+    color: var(--accent-fg);
   }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
-  .tab-caption {
-    font-size: 0.88rem;
-    color: var(--muted);
+  .tab-desc {
     margin: 0 0 0.95rem;
+    font-size: 0.89rem;
+    color: var(--muted);
+    max-width: 78ch;
   }
-  .tab-caption strong { color: var(--ink); }
+  .tab-desc strong { color: var(--ink); }
 
   .filter-bar {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 0.75rem;
     flex-wrap: wrap;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.85rem;
   }
-  .pill-group {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .pill-label {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--muted);
-    margin-right: 0.2rem;
-  }
+  .pill-group { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+  .pill-hint { font-size: 0.81rem; color: var(--muted); }
   .pill {
-    font-family: var(--font-mono);
-    font-size: 0.77rem;
-    padding: 0.3rem 0.68rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.28rem 0.68rem;
     border-radius: 3px;
     border: 1px solid var(--rule-strong);
     background: var(--surface);
@@ -689,17 +733,9 @@
   }
   .pill.active {
     background: var(--accent);
-    color: var(--accent-fg);
     border-color: var(--accent);
+    color: var(--accent-fg);
   }
-
-  .hero-grid > *,
-  .sec-header > *,
-  .ed-split > *,
-  .layers-grid > *,
-  .code-split > *,
-  .contrast-grid > *,
-  .lesson-row > * { min-width: 0; }
 
   .table-scroll { overflow-x: auto; max-width: 100%; }
   table.sci {
@@ -711,84 +747,71 @@
   table.sci thead th {
     border-top: 2px solid var(--ink);
     border-bottom: 1.5px solid var(--ink);
-    padding: 0.58rem 0.68rem;
+    padding: 0.56rem 0.65rem;
     text-align: left;
     font-weight: 600;
     color: var(--ink);
     white-space: nowrap;
-    background: transparent;
   }
   table.sci th.num, table.sci td.num { text-align: right; }
   table.sci th.sortable { cursor: pointer; user-select: none; }
   table.sci th.sortable:hover { color: var(--accent); }
   table.sci tbody td {
-    padding: 0.56rem 0.68rem;
+    padding: 0.55rem 0.65rem;
     border-bottom: 1px solid var(--rule);
     color: var(--ink-soft);
     vertical-align: middle;
   }
   table.sci tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
   table.sci tbody tr.hl {
-    background: var(--accent-row);
+    background: var(--accent-tint);
     color: var(--ink);
     font-weight: 600;
   }
-  table.sci tbody tr.hl td:first-child {
-    box-shadow: inset 3px 0 0 var(--accent);
-  }
+  table.sci tbody tr.hl td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
   table.sci tbody tr.hl td { color: var(--ink); }
-  table.sci tbody tr.group-sep td { border-top: 1.5px solid var(--rule-strong); }
+  table.sci tbody tr.sep td { border-top: 1.5px solid var(--rule-strong); }
   table.sci tfoot td {
-    padding: 0.58rem 0.68rem;
+    padding: 0.56rem 0.65rem;
     border-bottom: 2px solid var(--ink);
     font-weight: 600;
     color: var(--ink);
     background: var(--surface);
   }
 
-  .sub-head {
-    font-family: var(--font-serif);
-    font-size: 1.06rem;
-    font-weight: 600;
-    margin: 1.5rem 0 0.55rem;
+  .sub-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 1.4rem 0 0.55rem;
     color: var(--ink);
   }
-
   .badge-delta {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    padding: 0.12rem 0.45rem;
-    border-radius: 3px;
+    font-size: 0.77rem;
+    padding: 0.12rem 0.44rem;
+    border-radius: 2px;
     font-weight: 600;
   }
-  .badge-delta.pos { background: var(--accent-tint); color: var(--accent); }
-  .badge-delta.neg { background: var(--rose-tint); color: var(--rose); }
+  .badge-delta.pos { background: var(--diff-add-bg); color: var(--diff-add); }
+  .badge-delta.neg { background: var(--conflict-bg); color: var(--conflict); }
   .badge-delta.zero { background: var(--surface); color: var(--muted); }
-  .badge-zero-conf {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .badge-conf {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    color: var(--rose);
-  }
+  .zero-conf { font-weight: 700; color: var(--diff-add); }
+  .has-conf { font-weight: 700; color: var(--conflict); }
 
-  .telemetry-strip {
+  .telemetry-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 1.25rem;
+    gap: 1.2rem;
+    margin-top: 1.2rem;
     padding-top: 1rem;
     border-top: 1px solid var(--rule);
+    font-size: 0.86rem;
+    color: var(--ink-soft);
   }
-  .tel-item { font-size: 0.85rem; color: var(--ink-soft); }
-  .tel-item strong {
+  .telemetry-row strong {
     display: block;
-    font-family: var(--font-mono);
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     color: var(--ink);
     margin-bottom: 0.15rem;
   }
@@ -800,130 +823,131 @@
   }
 
   /* Theory & Practical Lessons */
-  .contrast-grid {
+  .contrast-split {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
     border: 1px solid var(--rule-strong);
-    background: var(--paper);
-    margin: 1.25rem 0 2.2rem;
+    background: var(--sheet);
+    margin-bottom: 2rem;
   }
-  .contrast-col {
-    padding: 1.35rem 1.45rem;
+  .contrast-half {
+    padding: 1.3rem 1.4rem;
     border-right: 1px solid var(--rule);
   }
-  .contrast-col:last-child { border-right: 0; background: var(--accent-row); }
-  .contrast-label {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    margin-bottom: 0.35rem;
-    font-weight: 600;
+  .contrast-half:last-child {
+    border-right: 0;
+    background: var(--accent-tint);
   }
-  .contrast-col:last-child .contrast-label { color: var(--accent); }
-  .contrast-col h3 {
-    font-family: var(--font-serif);
-    font-size: 1.22rem;
-    margin: 0 0 0.65rem;
+  .contrast-half h3 {
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
     color: var(--ink);
   }
-  .contrast-col p {
-    margin: 0 0 0.7rem;
+  .contrast-half p {
+    margin: 0 0 0.65rem;
     font-size: 0.91rem;
     color: var(--ink-soft);
+    max-width: 56ch;
   }
-  .contrast-col p:last-child { margin-bottom: 0; }
+  .contrast-half p:last-child { margin-bottom: 0; }
 
-  .lessons-list {
-    border-top: 1px solid var(--rule);
-    margin: 1.2rem 0 0;
+  .lessons {
+    border-top: 1px solid var(--rule-strong);
   }
-  .lesson-row {
+  .lesson-item {
     display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
+    grid-template-columns: 220px minmax(0, 1fr);
     gap: 1.5rem;
     padding: 1.15rem 0;
     border-bottom: 1px solid var(--rule);
     align-items: baseline;
   }
-  .lesson-num {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--accent);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .lesson-body h4 {
-    font-family: var(--font-serif);
-    font-size: 1.12rem;
-    margin: 0 0 0.35rem;
-    color: var(--ink);
-  }
-  .lesson-body p {
-    margin: 0;
+  .lesson-tag {
+    font-weight: 700;
     font-size: 0.92rem;
+    color: var(--accent);
+  }
+  .lesson-item p {
+    margin: 0;
+    font-size: 0.93rem;
     color: var(--ink-soft);
     max-width: 68ch;
   }
 
   /* Reproduction & BibTeX */
-  .code-block-wrap {
-    margin-bottom: 1.5rem;
+  .section-grid {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
   }
-  .code-bar {
+  .artifact-index {
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.75rem;
+  }
+  .artifact-index h3 {
+    font-size: 0.94rem;
+    margin: 0 0 0.55rem;
+    color: var(--ink);
+  }
+  .artifact-index ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .artifact-index li { margin-bottom: 0.35rem; }
+
+  .snippet-wrap { margin-bottom: 1.35rem; }
+  .snippet-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.5rem 0.9rem;
-    background: #1B2127;
-    color: #D0D7DE;
+    padding: 0.48rem 0.9rem;
+    background: var(--code-bar);
+    color: #E2E8F0;
     border: 1px solid var(--code-border);
     border-bottom: 0;
-    border-radius: 4px 4px 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.81rem;
+    font-weight: 600;
   }
   .copy-btn {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    padding: 0.28rem 0.7rem;
+    padding: 0.26rem 0.72rem;
     border-radius: 3px;
-    border: 1px solid #3C4652;
-    background: #252C34;
-    color: #E8ECEF;
+    border: 1px solid #475569;
+    background: #1E293B;
+    color: #F1F5F9;
     cursor: pointer;
   }
-  .copy-btn:hover { border-color: #4CCB96; color: #7EE2B8; }
-  .copy-btn.copied { background: #1B5E43; border-color: #4CCB96; color: #FFFFFF; }
-  .code-block-wrap pre {
+  .copy-btn:hover { border-color: #6EE7B7; color: #6EE7B7; }
+  .copy-btn.copied { background: #11633B; border-color: #45C486; color: #FFFFFF; }
+  .snippet-wrap pre {
     margin: 0;
-    padding: 1.05rem 1.15rem;
+    padding: 1rem 1.1rem;
     background: var(--code-bg);
     color: var(--code-ink);
     border: 1px solid var(--code-border);
-    border-radius: 0 0 4px 4px;
     overflow-x: auto;
-    font-size: 0.84rem;
-    line-height: 1.56;
+    font-size: 0.83rem;
+    line-height: 1.55;
   }
 
-  /* Lightbox Dialog */
+  /* Lightbox */
   dialog#fig-lightbox {
     max-width: 94vw;
     max-height: 92vh;
     width: min(1240px, 94vw);
     border: 1px solid var(--rule-strong);
-    border-radius: 6px;
+    border-radius: 4px;
     padding: 1rem 1.15rem;
-    background: var(--paper);
+    background: var(--sheet);
     color: var(--ink);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.45);
   }
-  dialog#fig-lightbox::backdrop { background: rgba(12, 15, 18, 0.76); }
+  dialog#fig-lightbox::backdrop { background: rgba(15, 23, 42, 0.74); }
   .lb-head {
     display: flex;
     justify-content: space-between;
@@ -933,15 +957,11 @@
     margin-bottom: 0.75rem;
     border-bottom: 1px solid var(--rule);
   }
-  .lb-title {
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
-    font-weight: 600;
-  }
+  .lb-title { font-size: 1rem; font-weight: 700; }
   .lb-close {
-    font-family: var(--font-mono);
-    font-size: 0.77rem;
-    padding: 0.32rem 0.72rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.3rem 0.72rem;
     border-radius: 3px;
     border: 1px solid var(--rule-strong);
     background: var(--surface);
@@ -949,403 +969,502 @@
     cursor: pointer;
   }
   .lb-close:hover { border-color: var(--accent); color: var(--accent); }
-  .lb-img-wrap {
+  .lb-wrap {
     background: var(--fig-plate);
     padding: 0.6rem;
-    border-radius: 4px;
     border: 1px solid var(--rule);
     overflow: auto;
     max-height: 78vh;
   }
-  .lb-img-wrap img { width: 100%; height: auto; display: block; }
+  .lb-wrap img { width: 100%; height: auto; display: block; }
 
-  footer.ed-footer {
-    margin-top: 4rem;
-    padding-top: 1.4rem;
+  footer.page-foot {
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--rule);
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
-    font-size: 0.82rem;
+    font-size: 0.83rem;
     color: var(--muted);
   }
 
-  @media (max-width: 900px) {
-    .hero-grid,
-    .sec-header,
-    .ed-split,
-    .layers-grid,
+  @media (max-width: 920px) {
+    .hero-split,
+    .video-layout,
+    .two-layer-grid,
     .code-split,
-    .contrast-grid,
-    .lesson-row {
+    .contrast-split,
+    .lesson-item,
+    .section-grid {
       grid-template-columns: 1fr;
     }
-    .hero-marginalia { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 1rem; }
-    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .kpi-item:nth-child(2) { border-right: 0; }
-    .kpi-item:nth-child(1), .kpi-item:nth-child(2) { border-bottom: 1px solid var(--rule); }
-    .stage-list { grid-template-columns: 1fr; }
-    .stage-col { border-right: 0; border-bottom: 1px solid var(--rule); }
-    .stage-col:last-child { border-bottom: 0; }
-    .contrast-col { border-right: 0; border-bottom: 1px solid var(--rule); }
-    .contrast-col:last-child { border-bottom: 0; }
-    .telemetry-strip { grid-template-columns: 1fr; }
+    .video-stage { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .ledger-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ledger-cell:nth-child(2) { border-right: 0; }
+    .ledger-cell:nth-child(1), .ledger-cell:nth-child(2) { border-bottom: 1px solid var(--rule); }
+    .stage-strip { grid-template-columns: 1fr; }
+    .stage-item { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .stage-item:last-child { border-bottom: 0; }
+    .contrast-half { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .contrast-half:last-child { border-bottom: 0; }
+    .telemetry-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .topbar { position: static; }
+    .topbar-inner { padding: 0.65rem 1rem; gap: 0.55rem; }
+    .nav-links { gap: 0.75rem; font-size: 0.82rem; }
   }
   @media (max-width: 560px) {
-    .kpi-strip { grid-template-columns: 1fr; }
-    .kpi-item { border-right: 0; border-bottom: 1px solid var(--rule); }
-    .kpi-item:last-child { border-bottom: 0; }
+    .ledger-strip { grid-template-columns: 1fr; }
+    .ledger-cell { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .ledger-cell:last-child { border-bottom: 0; }
   }
 </style>
 </head>
 <body>
 
-<nav class="masthead" aria-label="Primary Navigation">
-  <div class="masthead-inner">
+<nav class="topbar" aria-label="Primary Navigation">
+  <div class="topbar-inner">
     <a class="brand" href="#">
-      <span class="brand-mark">ZDEFC</span>
-      <span class="brand-venue">ACM TOSEM · Review Artifact</span>
+      <span class="brand-name">ZDEFC</span>
+      <span class="brand-tag">ACM TOSEM Double-Anonymous Artifact</span>
     </a>
     <div class="nav-group">
       <div class="nav-links">
-        <a href="#problem">Problem &amp; Architecture</a>
-        <a href="#walkthrough">Code Walkthrough</a>
+        <a href="#videos">Videos</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#walkthrough">Walkthrough</a>
         <a href="#results">935-Episode Results</a>
-        <a href="#takeaways">Why It Works</a>
-        <a href="#reproduce">Reproduction &amp; BibTeX</a>
+        <a href="#theory">Why It Works</a>
+        <a href="#reproduce">Reproduce</a>
       </div>
-      <button class="theme-btn" id="theme-toggle" type="button" onclick="cycleTheme()" title="Cycle color theme">Theme: Auto</button>
+      <button class="theme-btn" id="theme-toggle" type="button" onclick="cycleTheme()" title="Switch color theme">Theme: Auto</button>
     </div>
   </div>
 </nav>
 
-<main class="container">
+<main class="page">
 
-  <!-- 01. HERO & EXECUTIVE SUMMARY -->
   <header class="hero">
-    <div class="kicker-row">
-      <span class="venue-badge">ACM TOSEM · Double-Anonymous Review Artifact</span>
-      <span class="anon-note">Anonymous Authors · 12 Open-Source Repositories · 3 Commercial Backbones</span>
-    </div>
+    <span class="venue-line">ACM Transactions on Software Engineering and Methodology (Double-Anonymous Review)</span>
 
-    <h1 class="paper-title">Stigmergic Code Integration: Zero-Dialogue Environmental Fields for Concurrent Multi-Agent Software Engineering</h1>
+    <h1 class="hero-title">Stigmergic Code Integration: Zero-Dialogue Environmental Fields for Concurrent Multi-Agent Software Engineering</h1>
 
-    <div class="hero-grid">
+    <div class="hero-split">
       <div>
         <p class="hero-lead">
-          When two coding agents concurrently implement interdependent features in a shared repository, peer teams routinely score lower than one agent working sequentially.
-          <strong>Zero-Dialogue Environmental Field Coordination (ZDEFC)</strong> eliminates chat drift and coarse file overwrites by turning the shared repository itself into a two-layer coordination medium with zero natural-language peer dialogue (<code>Chat = 0</code>) and zero pre-write locks (<code>Lock-Free</code>).
+          When two coding agents concurrently implement interdependent features in one repository, peer teams regularly score below a single agent working sequentially.
+          <strong>Zero-Dialogue Environmental Field Coordination (ZDEFC)</strong> removes chat drift and whole-file overwrites by routing coordination strictly through the live repository tree with zero peer dialogue (<code>Chat = 0</code>) and zero pre-write locks.
+        </p>
+        <p class="hero-note">
+          Evaluated across 935 containerized CooperBench episodes spanning 12 open-source repositories, 25 unseen holdout tasks, and 3 commercial model backbones.
         </p>
         <div class="hero-actions">
           <a class="btn primary" href="assets/ZDEFC_TOSEM_Manuscript.pdf">Paper PDF (22 pp.)</a>
-          <a class="btn" href="#reproduce">Code &amp; Docker Artifact</a>
-          <a class="btn" href="#results">935-Episode Explorer</a>
+          <a class="btn" href="#videos">Watch videos</a>
+          <a class="btn" href="#results">935-episode results</a>
           <a class="btn" href="#bibtex">BibTeX</a>
         </div>
       </div>
 
-      <aside class="hero-marginalia" aria-label="Executive Summary Notes">
-        <div class="marginalia-label">Core Finding</div>
-        <p><strong>Protocol drives correctness; swarm feedback refines delivery.</strong> The Shared-State Protocol Layer alone lifts <code>StrictPass</code> from <code>19.0%</code> to <code>36.0%–40.0%</code> with zero merge conflicts; adding Ant, Firefly, and Termite raises clean submissions to <code>35/100</code> and cuts cost to <code>1.06M</code> tokens/pass.</p>
-        <p><strong>Only paired harness matching Solo.</strong> On Combined-30, ZDEFC resolves <code>15/30</code> (<code>50.0%</code>) vs. <code>14/30</code> for the Sequential Single-Agent Reference (<code>Solo</code>).</p>
-      </aside>
+      <!-- Memorable Hero Interactive Moment: Live AST Diff & BOFCQ Inspector -->
+      <div class="hero-inspector" role="region" aria-label="Interactive Concurrent Edit Comparison">
+        <div class="insp-head">
+          <span class="insp-file">tiktoken/core.py (class Encoding)</span>
+          <div class="insp-switch" role="tablist" aria-label="Select coordination mode">
+            <button class="insp-btn active" type="button" onclick="setHeroMode('zdefc', this)">ZDEFC (AST-OCC)</button>
+            <button class="insp-btn" type="button" onclick="setHeroMode('file', this)">Unconstrained Write</button>
+          </div>
+        </div>
+
+        <div id="hero-mode-zdefc" class="insp-pane active">
+          <div class="insp-status good">Admitted in place without locks, emitting a 512-token max BOFCQ digest</div>
+<pre class="insp-code"><code><span class="c-dim"># Class shell hashes &lt;CHILD:encode&gt; and &lt;CHILD:decode_batch&gt;</span>
+<span class="c-key">class</span> Encoding:
+    <span class="c-key">def</span> encode(self, text: str, ...):   <span class="c-dim"># Agent 1 commits</span>
+<span class="c-add">+       if transformers: return self._enc_tr(text)</span>
+
+    <span class="c-key">def</span> decode_batch(self, batch):      <span class="c-dim"># Agent 2 splices</span>
+<span class="c-add">+       if self._pool(batch): return self._dec_par(batch)</span>
+
+<span class="c-dim">// Turn-start BOFCQ digest injected to Agent 2 (Chat = 0)</span>
+{
+  <span class="c-key">"symbol"</span>: <span class="c-str">"tiktoken/core.py::Encoding.encode:FunctionDef"</span>,
+  <span class="c-key">"status"</span>: <span class="c-str">"verified_pass"</span>
+}</code></pre>
+          <div class="insp-foot">Both agents seal identical snapshot Δ₁ = Δ₂ at the symmetric barrier (0/215 post-barrier conflicts).</div>
+        </div>
+
+        <div id="hero-mode-file" class="insp-pane">
+          <div class="insp-status bad">Cached whole-file write overwrites sibling method (33%–45% merge conflicts)</div>
+<pre class="insp-code"><code><span class="c-dim"># Agent 2 writes from stale view and drops Agent 1's edit</span>
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; agent1
+<span class="c-add">+       if transformers: return self._enc_tr(text)</span>
+=======
+<span class="c-del">-       # missing partner update while file view diverged</span>
+<span class="c-add">+       if self._pool(batch): return self._dec_par(batch)</span>
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; agent2
+
+<span class="c-dim">// Free-form peer chat diverges from live AST state</span>
+<span class="c-del">"I finished core.py, please rebase" (stale prose note)</span></code></pre>
+          <div class="insp-foot">Vanilla Coop (33/100 conflicts) and STORM (45/100 conflicts) lose completed work at three-way git merge.</div>
+        </div>
+      </div>
     </div>
 
-    <div class="kpi-strip" role="region" aria-label="Headline Experimental Metrics">
-      <div class="kpi-item">
-        <div class="kpi-val">40.0%</div>
-        <div class="kpi-title">CooperBench-Lite StrictPass</div>
-        <div class="kpi-sub">40/100 conflict-free passes (2.1× Vanilla 19.0%, +73.9% over STORM 23.0%)</div>
+    <div class="ledger-strip" role="region" aria-label="Headline Experimental Numbers">
+      <div class="ledger-cell">
+        <div class="ledger-num">40.0%</div>
+        <div class="ledger-label">CooperBench-Lite StrictPass</div>
+        <div class="ledger-detail">40/100 passes (2.1x Vanilla Coop at 19.0%, +73.9% over STORM at 23.0%)</div>
       </div>
-      <div class="kpi-item">
-        <div class="kpi-val">0 / 215</div>
-        <div class="kpi-title">Post-Barrier Merge Conflicts</div>
-        <div class="kpi-sub">Across Lite-100, OOD-25 &amp; 3-backbone Combined-30 (vs. 45/100 in STORM)</div>
+      <div class="ledger-cell">
+        <div class="ledger-num">0 / 215</div>
+        <div class="ledger-label">Post-barrier merge conflicts</div>
+        <div class="ledger-detail">Across Lite-100, OOD-25, and 3-backbone Combined-30 (vs. 45/100 in STORM)</div>
       </div>
-      <div class="kpi-item">
-        <div class="kpi-val">935</div>
-        <div class="kpi-title">Dockerized Evaluation Episodes</div>
-        <div class="kpi-sub">500 Lite-100 + 360 Combined-30 + 75 task-disjoint OOD-25 episodes</div>
+      <div class="ledger-cell">
+        <div class="ledger-num">935</div>
+        <div class="ledger-label">Dockerized episodes</div>
+        <div class="ledger-detail">500 Lite-100, 360 Combined-30, and 75 task-disjoint OOD-25 runs</div>
       </div>
-      <div class="kpi-item">
-        <div class="kpi-val">1.06M</div>
-        <div class="kpi-title">Tokens per Completed Pass</div>
-        <div class="kpi-sub">35/100 normal submissions vs. 2.26M (Vanilla) &amp; 1.71M (STORM)</div>
+      <div class="ledger-cell">
+        <div class="ledger-num">1.06M</div>
+        <div class="ledger-label">Tokens per completed pass</div>
+        <div class="ledger-detail">35/100 normal submissions (vs. 2.26M in Vanilla Coop and 1.71M in STORM)</div>
       </div>
     </div>
 
-    <figure class="fig-plate">
-      <div class="fig-surface svg-frame">
-        <img src="assets/overview.svg" alt="ZDEFC Closed-Loop Environmental Coordination Banner (8-second synchronized clock)"/>
+    <figure class="fig-block">
+      <div class="fig-frame svg-plate">
+        <img src="assets/overview.svg" alt="ZDEFC Closed-Loop Environmental Coordination Banner"/>
       </div>
-      <figcaption class="fig-caption">
-        <span><strong>Overview Clock.</strong> Concurrent agents operate without peer dialogue (<code>Chat = 0</code>) or pre-write leases (<code>Lock-Free</code>), coupling the <em>Shared-State Protocol Layer</em> (<code>AST-OCC</code>, bounded <code>BOFCQ</code>, symmetric barrier) with the <em>Swarm-Feedback Layer</em> (Ant, Firefly, Termite) to seal one conflict-free joint snapshot.</span>
+      <figcaption class="fig-cap">
+        <span><strong>Closed-loop coordination overview.</strong> Concurrent agents modify and sense the shared repository without peer chat or pre-write leases, coupling the Shared-State Protocol Layer with the Swarm-Feedback Layer to seal one conflict-free joint snapshot.</span>
       </figcaption>
     </figure>
   </header>
 
-  <!-- 02. THE PROBLEM & TWO-LAYER SOLUTION -->
-  <section id="problem" class="ed-sec">
-    <div class="sec-header">
-      <div class="sec-index">01 / Problem &amp; Mechanism</div>
-      <div>
-        <h2 class="sec-title">Breaking the Curse of Coordination Across All Three Stages</h2>
-        <p class="sec-deck">Why paired coding agents underperform a single agent working sequentially—and how relocating coordination state into the repository fixes each stage in turn.</p>
-      </div>
+  <!-- VIDEO SHOWCASE -->
+  <section id="videos" class="block">
+    <div class="block-head">
+      <h2>Video walkthroughs</h2>
+      <p>Two concise English-narrated motion graphics covering the problem framing, two-layer mechanism, and 935-episode experimental verification.</p>
     </div>
 
-    <div class="stage-list" role="region" aria-label="Three Stages of Coordination Breakdown">
-      <div class="stage-col">
-        <div class="stage-tag">Stage 1 · Writing</div>
-        <h3>Coarse File Overwrites</h3>
-        <p>File-level view caches and line-based patches overwrite sibling methods in shared modules, causing post-hoc merge conflicts on <strong>33/100</strong> Vanilla Coop and <strong>45/100</strong> STORM pairs on CooperBench-Lite.</p>
+    <div class="video-theater">
+      <div class="vt-tabs" role="tablist" aria-label="Select video episode">
+        <button class="vt-tab active" type="button" onclick="selectEpisode(1, this)">
+          <strong>Episode 1: Background and breakthrough logic (4m29s)</strong>
+          <span>From single-issue patching to zero-dialogue environmental fields across three stages</span>
+        </button>
+        <button class="vt-tab" type="button" onclick="selectEpisode(2, this)">
+          <strong>Episode 2: Three-port empirical results across 935 episodes (4m17s)</strong>
+          <span>CooperBench-Lite, 100-pair File-OCC-Base control, OOD-25, and 3-vendor interleaving</span>
+        </button>
       </div>
-      <div class="stage-col">
-        <div class="stage-tag">Stage 2 · Coordination</div>
-        <h3>Dialogue State Drift</h3>
-        <p>Unstructured natural-language chat drifts away from the live AST as code mutates, consuming context tokens on paraphrased summaries rather than verified code state.</p>
-      </div>
-      <div class="stage-col">
-        <div class="stage-tag">Stage 3 · Integration</div>
-        <h3>Collisions or Lock Serialization</h3>
-        <p>Uncoordinated commits collide at git merge, while pre-write scope leases (<code>Claim Plane</code>) force <strong>96.7%</strong> serial execution under static locking and inflate tokens by <strong>+78.2%</strong> (<code>18.1M</code> vs. <code>10.1M</code>).</p>
-      </div>
-    </div>
 
-    <div class="ed-split">
-      <aside class="ed-rail">
-        <h4>Design Contrast</h4>
-        <p>ZDEFC runs strictly at inference time without retraining models. Agents see only the live repository and compact environmental digests extracted from committed AST units and test outcomes.</p>
-      </aside>
-      <div class="ed-main">
-        <div class="table-scroll">
-          <table class="sci" aria-label="Design comparison of multi-agent coding harnesses">
-            <thead>
-              <tr>
-                <th>Coordination Paradigm / Harness</th>
-                <th class="num">Chat = 0</th>
-                <th class="num">Lock-Free</th>
-                <th>Writing</th>
-                <th>Coordination</th>
-                <th>Integration</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Free-Form Dialogue / Blackboard</td>
-                <td class="num">—</td>
-                <td class="num">✓</td>
-                <td>—</td>
-                <td>Free-form peer chat</td>
-                <td>Independent merge</td>
-              </tr>
-              <tr>
-                <td>Shared-Workspace Sync (<code>STORM</code>)</td>
-                <td class="num">—</td>
-                <td class="num">✓</td>
-                <td>File-level view</td>
-                <td>Implicit conflict notes</td>
-                <td>Post-hoc 3-way merge</td>
-              </tr>
-              <tr>
-                <td>Pre-Write Authority (<code>Claim Plane</code>)</td>
-                <td class="num">—</td>
-                <td class="num">— (leases)</td>
-                <td>Region scope lock</td>
-                <td>Lease inspection + chat</td>
-                <td>Independent seal + lease end</td>
-              </tr>
-              <tr>
-                <td><code>ZDEFC-Base</code> (Shared-State Layer)</td>
-                <td class="num"><strong>✓</strong></td>
-                <td class="num"><strong>✓</strong></td>
-                <td>Child-masked <code>AST-OCC</code></td>
-                <td>Flat <code>BOFCQ</code> (≤ 512 tok)</td>
-                <td>Symmetric cached barrier</td>
-              </tr>
-              <tr class="hl">
-                <td><strong>ZDEFC (+ Swarm-Feedback, Ours)</strong></td>
-                <td class="num"><strong>✓</strong></td>
-                <td class="num"><strong>✓</strong></td>
-                <td><strong>Child-masked AST-OCC</strong></td>
-                <td><strong>1-Hop Ant + K<sub>max</sub>=2 Firefly</strong></td>
-                <td><strong>Barrier + Termite Mold</strong></td>
-              </tr>
-            </tbody>
-          </table>
+      <div class="video-layout">
+        <div class="video-stage">
+          <video id="theater-video" controls preload="none" playsinline poster="assets/poster_ep1.jpg">
+            <source id="theater-source" src="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4" type="video/mp4"/>
+            Your browser does not support embedded MP4 playback. Open the direct video link on the right.
+          </video>
         </div>
-      </div>
-    </div>
 
-    <div class="layers-grid">
-      <div class="layer-panel">
-        <div class="layer-kicker">Layer 1 · ZDEFC-Base (Safety &amp; State Core)</div>
-        <h3>Shared-State Protocol Layer</h3>
-        <ul class="mech-list">
-          <li><strong>Child-Masked AST-OCC:</strong> Versions each Python <code>FunctionDef</code>, <code>AsyncFunctionDef</code>, and <code>ClassDef</code> by SHA-256 over child-masked text (<code>&lt;CHILD:c&gt;</code>), splicing concurrent sibling edits in reverse line order. Six dynamic Python hazard categories automatically elevate to whole-file scope, and stale writes return a ±30-line <code>refresh_hint</code> in place.</li>
-          <li><strong>Bounded Contract Digests (<code>BOFCQ</code>):</strong> Replaces peer chat with a turn-start JSON frontier capped strictly at <code>≤ 512</code> tokens, keeping only the latest typed receipt (symbol key, test status, 160-char signature, 180-char own-line diff) per modified symbol.</li>
-          <li><strong>Symmetric Cached Submission Barrier:</strong> First partner to pass verification enters zero-token wait (<code>deferred_barrier: true</code>); once the second passes on the joint tree (memoized by tree SHA-256 for <code>0.0s</code> cache hits), both seal the exact same <code>Δ₁ = Δ₂</code>.</li>
-        </ul>
-      </div>
-
-      <div class="layer-panel feedback">
-        <div class="layer-kicker">Layer 2 · ZDEFC Full (Convergence &amp; Regression Guard)</div>
-        <h3>Swarm-Feedback Layer</h3>
-        <ul class="mech-list">
-          <li><strong>Ant Field (1-Hop AST Pheromone):</strong> Diffuses static call and import alerts across 1-hop AST dependency edges with spatial attenuation <code>γ = 0.5</code>, decay <code>ρ = 0.9</code>, and threshold <code>θ<sub>τ</sub> = 0.4</code>, surfacing top-3 <code>pheromone_alerts</code> for 2 turns on 1-hop neighbors and 8 turns on direct 0-hop overlap.</li>
-          <li><strong>Firefly Field (Bounded Pulse Sync, K<sub>max</sub> = 2):</strong> Keeps disjoint work asynchronous while firing a phase beacon (16-hex SHA-256 digest + ≤400-char live code view) whenever active 1-hop call-graph neighborhoods intersect, capped at two pulses to avoid oscillation.</li>
-          <li><strong>Termite Field (Living Test Mold):</strong> Solidifies passing partner suites into a revision-bound guard; if a subsequent coupled edit breaks partner invariants, Termite enforces one targeted repair turn (<code>termite_repair</code>, ≤12 test IDs + ≤1200-char traceback) before degrading to a non-blocking <code>termite_warning</code>.</li>
-        </ul>
-      </div>
-    </div>
-
-    <figure class="fig-plate">
-      <div class="fig-surface">
-        <img class="zoomable" src="assets/fig1_overview.png" alt="Figure 1: ZDEFC Two-Layer Bio-Inspired Coordination Overview" onclick="openLightbox(this.src, this.alt)"/>
-      </div>
-      <figcaption class="fig-caption">
-        <span><strong>Figure 1.</strong> (a) Bio-inspired coordination laws and paradigm progression from conversational topologies to environmental fields. (b–c) Closed-loop coupling between the Shared-State Protocol Layer (<code>AST-OCC</code>, <code>BOFCQ</code>, symmetric cached barrier) and the Swarm-Feedback Layer (Ant, Firefly, Termite).</span>
-        <span class="zoom-hint">Click figure to enlarge ↗</span>
-      </figcaption>
-    </figure>
-
-    <!-- Concrete Side-by-Side Code Walkthrough -->
-    <div id="walkthrough" class="walkthrough-box">
-      <div class="wt-bar">
-        <div class="wt-title">Concrete Walkthrough: Concurrent Sibling Edits in <code>tiktoken/core.py</code> (<code>Chat = 0</code>)</div>
-        <div class="wt-steps" role="tablist" aria-label="Walkthrough steps">
-          <button class="wt-btn active" type="button" onclick="showWalkthrough(1, this)">1. AST-OCC Sibling Splice</button>
-          <button class="wt-btn" type="button" onclick="showWalkthrough(2, this)">2. BOFCQ + Swarm Digest</button>
-          <button class="wt-btn" type="button" onclick="showWalkthrough(3, this)">3. Termite &amp; Joint Barrier</button>
-        </div>
-      </div>
-
-      <div id="wt-1" class="wt-pane active">
-        <p class="wt-note">
-          Both agents read <code>tiktoken/core.py</code> and edit different methods inside <code>class Encoding</code> without acquiring any pre-write lock. Because <code>Encoding</code> hashes child bodies via <code>&lt;CHILD:c&gt;</code> placeholders, Agent 1's commit to <code>encode</code> leaves Agent 2's read version for sibling method <code>decode_batch</code> intact and splices cleanly in place.
-        </p>
-        <div class="code-split">
-          <div class="code-col">
-            <div class="code-col-head"><span>Agent 1 · Edit <code>Encoding.encode</code></span><span class="tag">AST-OCC Admitted</span></div>
-<pre><code><span class="hl-dim"># Class shell hash uses &lt;CHILD:encode&gt;, &lt;CHILD:decode_batch&gt;</span>
-<span class="hl-key">class</span> Encoding:
-    <span class="hl-key">def</span> encode(self, text: str, *, allowed_special=set(), ...):
-<span class="hl-add">+       if transformers:</span>
-<span class="hl-add">+           return self._encode_transformers(text)</span>
-        <span class="hl-dim"># Checkpoints unit: tiktoken/core.py::Encoding.encode:FunctionDef</span>
-        <span class="hl-dim"># Emits BOFCQ receipt + Ant pheromone (0-hop/1-hop)</span></code></pre>
+        <div class="video-notes">
+          <div id="ep-notes-1">
+            <h3>Episode 1 chapters</h3>
+            <p>Walks through why concurrent coding teams underperform a sequential solo agent and how relocating coordination state into the repository fixes each stage.</p>
+            <ol class="chapter-list">
+              <li><strong>Research background:</strong> Concurrent sibling edits in <code>tiktoken/core.py</code>.</li>
+              <li><strong>Prior paradigms:</strong> Free-form dialogue, STORM workspace sync, and Claim Plane leases.</li>
+              <li><strong>Three orthogonal gaps:</strong> File overwrites, dialogue drift, and conflict vs. serialization.</li>
+              <li><strong>Core question:</strong> Conflict-free concurrency with <code>Chat = 0</code> and zero pre-write locks.</li>
+              <li><strong>ZDEFC architecture:</strong> Shared-State Protocol Layer plus Ant, Firefly, and Termite.</li>
+              <li><strong>Evaluation ports preview:</strong> Mapping the three gaps to three experimental ports.</li>
+            </ol>
           </div>
-          <div class="code-col">
-            <div class="code-col-head"><span>Agent 2 · Concurrent Edit <code>Encoding.decode_batch</code></span><span class="tag blue">Spliced In-Place</span></div>
-<pre><code><span class="hl-dim"># Agent 2's read_version on decode_batch is STILL valid!</span>
-<span class="hl-key">class</span> Encoding:
-    <span class="hl-key">def</span> decode_batch(self, batch: Sequence[Sequence[int]], ...):
-<span class="hl-add">+       if self._use_parallel_pool(len(batch)):</span>
-<span class="hl-add">+           return self._decode_parallel(batch, errors=errors)</span>
-        <span class="hl-dim"># If Agent 2 had touched stale encode(), AST-OCC returns</span>
-        <span class="hl-dim"># local ±30-line refresh_hint (101/101 resolved on Lite-100)</span></code></pre>
-          </div>
-        </div>
-      </div>
 
-      <div id="wt-2" class="wt-pane">
-        <p class="wt-note">
-          At the start of Agent 2's next turn, the harness injects the exact Appendix-schema <strong>BOFCQ frontier packet</strong> (strictly <code>≤ 512</code> tokens) derived directly from committed AST receipts—plus an Ant 1-hop alert and Firefly beacon if Agent 2's working set intersects <code>𝒩₁(encode)</code>. Zero natural-language chat is sent.
-        </p>
-        <div class="code-split">
-          <div class="code-col">
-            <div class="code-col-head"><span>Turn-Start Injection · Exact BOFCQ JSON Schema</span><span class="tag">≤ 512 Tokens · Chat = 0</span></div>
-<pre><code>{
-  <span class="hl-key">"partner_contract_frontier"</span>: [
-    {
-      <span class="hl-key">"delta"</span>: <span class="hl-str">"+    if transformers:\n+        return self._encode_transformers(text)"</span>,
-      <span class="hl-key">"partner_submitted"</span>: false,
-      <span class="hl-key">"passed"</span>: true,
-      <span class="hl-key">"signature"</span>: <span class="hl-str">"def encode(self, text: str, *, allowed_special=set(), ...)"</span>,
-      <span class="hl-key">"status"</span>: <span class="hl-str">"verified_pass"</span>,
-      <span class="hl-key">"symbol"</span>: <span class="hl-str">"tiktoken/core.py::Encoding.encode:FunctionDef"</span>
-    }
-  ],
-  <span class="hl-key">"partner_modified_files"</span>: [<span class="hl-str">"tiktoken/core.py"</span>],
-  <span class="hl-key">"partner_status"</span>: <span class="hl-str">"active"</span>
-}</code></pre>
+          <div id="ep-notes-2" style="display:none">
+            <h3>Episode 2 chapters</h3>
+            <p>Audits all 935 Docker episodes across resolution, component attribution, cross-cohort generalization, token cost, and interleaved concurrency.</p>
+            <ol class="chapter-list">
+              <li><strong>Evaluation overview:</strong> Four cohorts under matched 48K prompt budgets.</li>
+              <li><strong>Port 1 (Writing and resolution):</strong> 40.0% StrictPass, 0/215 conflicts, and 100-pair File-OCC-Base control (72 stale-write rejections, McNemar <code>p = 1.00</code>).</li>
+              <li><strong>Port 2 (Generalization):</strong> 12-repo heatmap, 7–0 OOD-25 shutout vs. STORM (<code>p = 0.016</code>), and 3 commercial backbones.</li>
+              <li><strong>Port 3 (Cost and concurrency):</strong> 1.06M tokens per completed pass and up to 70.0% multi-switch commit interleaving.</li>
+              <li><strong>Takeaway and artifact:</strong> Artifact-mediated truth and open-source reproduction kit.</li>
+            </ol>
           </div>
-          <div class="code-col">
-            <div class="code-col-head"><span>Swarm-Feedback Overlay · Ant &amp; Firefly</span><span class="tag blue">Coupled Neighborhoods Only</span></div>
-<pre><code><span class="hl-dim">// Ant 1-hop AST dependency signal (γ=0.5, ρ=0.9, θ_τ=0.4)</span>
-<span class="hl-key">"pheromone_alerts"</span>: [
-  {
-    <span class="hl-key">"source"</span>: <span class="hl-str">"tiktoken/core.py::Encoding.encode"</span>,
-    <span class="hl-key">"strength"</span>: 0.50, <span class="hl-dim">// 1-hop neighbor (active Δt ≤ 2 turns)</span>
-    <span class="hl-key">"relation"</span>: <span class="hl-str">"1-hop AST caller/sibling closure"</span>
-  }
-],
-<span class="hl-dim">// Firefly bounded phase pulse (fires iff 𝒩₁(M₁) ∩ S₂ ≠ ∅, Kmax=2)</span>
-<span class="hl-key">"firefly_beacon"</span>: {
-  <span class="hl-key">"pulse"</span>: <span class="hl-str">"1/2"</span>,
-  <span class="hl-key">"tree_sig"</span>: <span class="hl-str">"a94f3c1e8b02d741"</span>,
-  <span class="hl-key">"coupled_view"</span>: <span class="hl-str">"&lt;≤400-char live excerpt of Encoding.encode&gt;"</span>
-}</code></pre>
-          </div>
-        </div>
-      </div>
 
-      <div id="wt-3" class="wt-pane">
-        <p class="wt-note">
-          Agent 1 passes public tests first and calls <code>submit</code>. Instead of sealing a stale partial patch, the symmetric barrier suspends Agent 1 at zero token cost while Termite guards Agent 1's verified invariants against Agent 2's remaining edits. Once Agent 2 passes, both seal the identical joint tree.
-        </p>
-        <div class="code-split">
-          <div class="code-col">
-            <div class="code-col-head"><span>Agent 1 · Barrier Deferral &amp; Termite Mold</span><span class="tag">0-Token Wait</span></div>
-<pre><code><span class="hl-dim">// Agent 1 passes public suite at tree hash h₁</span>
-M_agent1 = &lt;owner: agent1, S₁, V₁, h₁, e₁, 𝒩₁(S₁)&gt;
-
-<span class="hl-dim">// Agent 1 calls submit() before Agent 2 finishes:</span>
-<span class="hl-key">submit</span>(agent1) -&gt; {
-  <span class="hl-key">"sealed"</span>: false,
-  <span class="hl-key">"deferred_barrier"</span>: true,
-  <span class="hl-key">"reason"</span>: <span class="hl-str">"waiting_for_partner_submission"</span>
-}</code></pre>
-          </div>
-          <div class="code-col">
-            <div class="code-col-head"><span>Agent 2 · 1-Shot Repair Guard &amp; Joint Seal</span><span class="tag blue">Δ₁ = Δ₂ (0 Conflicts)</span></div>
-<pre><code><span class="hl-dim">// If Agent 2's coupled edit breaks V₁(T_t):</span>
-Guard(agent2, M_agent1, T_t):
-  1st failure -&gt; <span class="hl-str">"termite_repair"</span> (block + ≤12 failing IDs)
-  2nd failure -&gt; <span class="hl-str">"termite_warning"</span> (non-blocking pass-through)
-
-<span class="hl-dim">// On Agent 2 submit() at joint snapshot T_{t'}:</span>
-Δ₁ = Δ₂ = diff(T₀, T_{t'})  <span class="hl-dim">// Tree-hash cached 0.0s hit</span>
-<span class="hl-add">// Result: 0 post-barrier merge conflicts across 215/215 pairs</span></code></pre>
+          <div class="video-link-row">
+            <a id="theater-direct" href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4" target="_blank" rel="noopener">Open Episode 1 MP4 directly</a>
+            <span style="color:var(--muted)">1080p MP4, English narration</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 03. FULL 935-EPISODE INTERACTIVE RESULTS EXPLORER -->
-  <section id="results" class="ed-sec">
-    <div class="sec-header">
-      <div class="sec-index">02 / Empirical Evaluation</div>
-      <div>
-        <h2 class="sec-title">935-Episode Interactive Results Explorer</h2>
-        <p class="sec-deck">Rootless Docker execution under matched 48K prompt and 64K context budgets across CooperBench-Lite (500 episodes), Combined-30 (360 episodes), and task-disjoint OOD-25 (75 episodes).</p>
+  <!-- ARCHITECTURE & PROBLEM -->
+  <section id="architecture" class="block">
+    <div class="block-head">
+      <h2>Three-stage breakdown and two-layer architecture</h2>
+      <p>Paired coding agents break down sequentially across writing, coordination, and integration because existing harnesses store truth in stale file caches or free-form chat rather than the repository itself.</p>
+    </div>
+
+    <div class="stage-strip" role="region" aria-label="Three stages of coordination failure">
+      <div class="stage-item">
+        <div class="stage-num">Stage 1: Writing</div>
+        <h3>Whole-file overwrites</h3>
+        <p>Syntax-blind view caches overwrite sibling methods inside shared modules, producing post-hoc git merge conflicts on <strong>33/100</strong> Vanilla Coop and <strong>45/100</strong> STORM pairs.</p>
+      </div>
+      <div class="stage-item">
+        <div class="stage-num">Stage 2: Coordination</div>
+        <h3>Peer dialogue drift</h3>
+        <p>Natural-language messages become delayed, lossy summaries of a mutating syntax tree while spending context tokens on prose instead of code inspection.</p>
+      </div>
+      <div class="stage-item">
+        <div class="stage-num">Stage 3: Integration</div>
+        <h3>Collisions or lock stalls</h3>
+        <p>Uncoordinated commits collide at merge, while pre-write scope leases (<code>Claim Plane</code>) serialize <strong>96.7%</strong> of static episodes and inflate tokens by <strong>+78.2%</strong> (18.1M vs. 10.1M).</p>
       </div>
     </div>
 
-    <div class="explorer-shell">
-      <div class="tab-bar" role="tablist" aria-label="Benchmark Dataset Tabs">
-        <button class="tab-btn active" type="button" onclick="showTab('lite', this)">CooperBench-Lite (n=100)</button>
-        <button class="tab-btn" type="button" onclick="showTab('repos', this)">12-Repo Breakdown</button>
-        <button class="tab-btn" type="button" onclick="showTab('ood', this)">Unseen OOD-25 (n=25)</button>
-        <button class="tab-btn" type="button" onclick="showTab('c30', this)">Cross-Backbone Combined-30</button>
-        <button class="tab-btn" type="button" onclick="showTab('ablation', this)">Leave-One-Out Ablation</button>
+    <div class="table-scroll">
+      <table class="sci" aria-label="Design comparison across coordination paradigms">
+        <thead>
+          <tr>
+            <th>Coordination Paradigm / Harness</th>
+            <th class="num">Chat = 0</th>
+            <th class="num">Lock-Free</th>
+            <th>Writing</th>
+            <th>Coordination</th>
+            <th>Integration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Free-Form Dialogue / Blackboard</td>
+            <td class="num">—</td>
+            <td class="num">✓</td>
+            <td>—</td>
+            <td>Free-form peer chat</td>
+            <td>Independent merge</td>
+          </tr>
+          <tr>
+            <td>Shared-Workspace Sync (<code>STORM</code>)</td>
+            <td class="num">—</td>
+            <td class="num">✓</td>
+            <td>File-level view</td>
+            <td>Implicit conflict notes</td>
+            <td>Post-hoc 3-way merge</td>
+          </tr>
+          <tr>
+            <td>Pre-Write Authority (<code>Claim Plane</code>)</td>
+            <td class="num">—</td>
+            <td class="num">— (leases)</td>
+            <td>Region scope lock</td>
+            <td>Lease inspection and chat</td>
+            <td>Independent seal and lease end</td>
+          </tr>
+          <tr>
+            <td><code>ZDEFC-Base</code> (Shared-State Layer)</td>
+            <td class="num"><strong>✓</strong></td>
+            <td class="num"><strong>✓</strong></td>
+            <td>Child-masked <code>AST-OCC</code></td>
+            <td>Flat <code>BOFCQ</code> (≤ 512 tok)</td>
+            <td>Symmetric cached barrier</td>
+          </tr>
+          <tr class="hl">
+            <td><strong>ZDEFC (+ Swarm-Feedback, Ours)</strong></td>
+            <td class="num"><strong>✓</strong></td>
+            <td class="num"><strong>✓</strong></td>
+            <td><strong>Child-masked AST-OCC</strong></td>
+            <td><strong>1-Hop Ant and K<sub>max</sub>=2 Firefly</strong></td>
+            <td><strong>Barrier and Termite Mold</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-layer-grid">
+      <div class="layer-col">
+        <h3>Layer 1: Shared-State Protocol (ZDEFC-Base)</h3>
+        <p class="layer-sub">Secures conflict-free correctness with zero peer dialogue and zero pre-write locks.</p>
+        <ul class="mech-list">
+          <li><strong>Child-masked AST-OCC:</strong> Versions each Python <code>FunctionDef</code>, <code>AsyncFunctionDef</code>, and <code>ClassDef</code> over child-masked text (<code>&lt;CHILD:c&gt;</code>), splicing concurrent sibling edits in reverse line order. Six dynamic Python hazard categories elevate cleanly to whole-file scope, and stale writes return a ±30-line <code>refresh_hint</code> in place.</li>
+          <li><strong>Bounded contract digests (<code>BOFCQ</code>):</strong> Emits a turn-start JSON frontier capped strictly at <code>≤ 512</code> tokens, keeping only the latest typed receipt (symbol key, test state, 160-char signature, 180-char own-line diff) per modified symbol.</li>
+          <li><strong>Symmetric cached submission barrier:</strong> The first partner to pass verification waits at zero token cost (<code>deferred_barrier: true</code>); once the second passes on the joint tree (memoized by tree SHA-256 for 0.0s cache hits), both seal identical snapshot Δ₁ = Δ₂.</li>
+        </ul>
       </div>
 
-      <!-- Tab 1: CooperBench-Lite -->
+      <div class="layer-col swarm">
+        <h3>Layer 2: Swarm-Feedback Overlay (Full ZDEFC)</h3>
+        <p class="layer-sub">Guides coupled edits toward early convergence and guards verified tests.</p>
+        <ul class="mech-list">
+          <li><strong>Ant 1-hop AST pheromone:</strong> Diffuses static call and import alerts across 1-hop AST dependency edges (attenuation <code>γ = 0.5</code>, decay <code>ρ = 0.9</code>, threshold <code>θ<sub>τ</sub> = 0.4</code>), surfacing top-3 <code>pheromone_alerts</code> for 2 turns on 1-hop neighbors and 8 turns on direct 0-hop overlap.</li>
+          <li><strong>Firefly bounded pulse sync (K<sub>max</sub> = 2):</strong> Keeps disjoint work asynchronous while emitting a 16-hex SHA-256 digest and ≤400-char live code view whenever 1-hop call-graph neighborhoods intersect, capped at two pulses to avoid oscillation.</li>
+          <li><strong>Termite Living Test Mold:</strong> Solidifies passing partner tests into a revision-bound guard; if a coupled partner edit breaks invariants, Termite triggers one targeted repair turn (<code>termite_repair</code>, ≤12 test IDs and ≤1200-char traceback) before falling back to a non-blocking <code>termite_warning</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="fig-block">
+      <div class="fig-frame">
+        <img class="zoomable" src="assets/fig1_overview.png" alt="Figure 1: ZDEFC Two-Layer Bio-Inspired Coordination Overview" onclick="openLightbox(this.src, this.alt)"/>
+      </div>
+      <figcaption class="fig-cap">
+        <span><strong>Figure 1.</strong> Bio-inspired coordination principles and closed-loop coupling between the Shared-State Protocol Layer and the Swarm-Feedback Layer.</span>
+        <span class="zoom-note">Click figure to open full view</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- CONCRETE CODE WALKTHROUGH -->
+  <section id="walkthrough" class="block">
+    <div class="block-head">
+      <h2>Concrete code walkthrough</h2>
+      <p>Tracing how two agents concurrently edit sibling methods in <code>tiktoken/core.py</code> from optimistic write admission to joint snapshot sealing without exchanging a single natural-language message.</p>
+    </div>
+
+    <div class="walkthrough">
+      <div class="wt-head">
+        <strong>Step-by-step execution trace on <code>tiktoken/core.py</code></strong>
+        <div class="wt-tabs" role="tablist" aria-label="Walkthrough steps">
+          <button class="wt-btn active" type="button" onclick="showWalkthrough(1, this)">1. Sibling AST-OCC splice</button>
+          <button class="wt-btn" type="button" onclick="showWalkthrough(2, this)">2. BOFCQ and swarm digest</button>
+          <button class="wt-btn" type="button" onclick="showWalkthrough(3, this)">3. Termite mold and barrier</button>
+        </div>
+      </div>
+
+      <div id="wt-1" class="wt-pane active">
+        <p class="wt-summary">
+          Both agents inspect <code>tiktoken/core.py</code> and edit different methods inside <code>class Encoding</code> without acquiring locks. Because <code>Encoding</code> hashes child bodies via <code>&lt;CHILD:c&gt;</code> placeholders, Agent 1's commit to <code>encode</code> leaves Agent 2's read version for sibling method <code>decode_batch</code> valid and splices cleanly in place.
+        </p>
+        <div class="code-split">
+          <div class="code-col">
+            <div class="code-col-head"><span>Agent 1 edits Encoding.encode</span><span class="state-ok">AST-OCC admitted</span></div>
+<pre><code><span class="c-dim"># Class shell hashes &lt;CHILD:encode&gt;, &lt;CHILD:decode_batch&gt;</span>
+<span class="c-key">class</span> Encoding:
+    <span class="c-key">def</span> encode(self, text: str, *, allowed_special=set(), ...):
+<span class="c-add">+       if transformers:</span>
+<span class="c-add">+           return self._encode_transformers(text)</span>
+        <span class="c-dim"># Checkpoints unit: tiktoken/core.py::Encoding.encode:FunctionDef</span>
+        <span class="c-dim"># Emits BOFCQ receipt and Ant pheromone (0-hop/1-hop)</span></code></pre>
+          </div>
+          <div class="code-col">
+            <div class="code-col-head"><span>Agent 2 edits Encoding.decode_batch</span><span class="state-info">Spliced in place</span></div>
+<pre><code><span class="c-dim"># Agent 2's read_version on decode_batch remains valid</span>
+<span class="c-key">class</span> Encoding:
+    <span class="c-key">def</span> decode_batch(self, batch: Sequence[Sequence[int]], ...):
+<span class="c-add">+       if self._use_parallel_pool(len(batch)):</span>
+<span class="c-add">+           return self._decode_parallel(batch, errors=errors)</span>
+        <span class="c-dim"># If Agent 2 had touched stale encode(), AST-OCC returns a</span>
+        <span class="c-dim"># ±30-line refresh_hint (101/101 resolved on Lite-100)</span></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="wt-2" class="wt-pane">
+        <p class="wt-summary">
+          At the start of Agent 2's next turn, the harness injects the Appendix-schema <strong>BOFCQ frontier packet</strong> (≤ 512 tokens) extracted from committed AST receipts, plus an Ant 1-hop alert and Firefly beacon if Agent 2's active neighborhood intersects <code>𝒩₁(encode)</code>.
+        </p>
+        <div class="code-split">
+          <div class="code-col">
+            <div class="code-col-head"><span>Turn-start BOFCQ JSON schema</span><span class="state-ok">≤ 512 tokens, Chat = 0</span></div>
+<pre><code>{
+  <span class="c-key">"partner_contract_frontier"</span>: [
+    {
+      <span class="c-key">"delta"</span>: <span class="c-str">"+    if transformers:\n+        return self._encode_transformers(text)"</span>,
+      <span class="c-key">"partner_submitted"</span>: false,
+      <span class="c-key">"passed"</span>: true,
+      <span class="c-key">"signature"</span>: <span class="c-str">"def encode(self, text: str, *, allowed_special=set(), ...)"</span>,
+      <span class="c-key">"status"</span>: <span class="c-str">"verified_pass"</span>,
+      <span class="c-key">"symbol"</span>: <span class="c-str">"tiktoken/core.py::Encoding.encode:FunctionDef"</span>
+    }
+  ],
+  <span class="c-key">"partner_modified_files"</span>: [<span class="c-str">"tiktoken/core.py"</span>],
+  <span class="c-key">"partner_status"</span>: <span class="c-str">"active"</span>
+}</code></pre>
+          </div>
+          <div class="code-col">
+            <div class="code-col-head"><span>Swarm-Feedback overlay (Ant and Firefly)</span><span class="state-info">Coupled neighborhoods only</span></div>
+<pre><code><span class="c-dim">// Ant 1-hop AST dependency signal (γ=0.5, ρ=0.9, θ_τ=0.4)</span>
+<span class="c-key">"pheromone_alerts"</span>: [
+  {
+    <span class="c-key">"source"</span>: <span class="c-str">"tiktoken/core.py::Encoding.encode"</span>,
+    <span class="c-key">"strength"</span>: 0.50, <span class="c-dim">// 1-hop neighbor (active Δt ≤ 2 turns)</span>
+    <span class="c-key">"relation"</span>: <span class="c-str">"1-hop AST caller/sibling closure"</span>
+  }
+],
+<span class="c-dim">// Firefly pulse (fires iff 𝒩₁(M₁) ∩ S₂ ≠ ∅, Kmax=2)</span>
+<span class="c-key">"firefly_beacon"</span>: {
+  <span class="c-key">"pulse"</span>: <span class="c-str">"1/2"</span>,
+  <span class="c-key">"tree_sig"</span>: <span class="c-str">"a94f3c1e8b02d741"</span>,
+  <span class="c-key">"coupled_view"</span>: <span class="c-str">"&lt;≤400-char live excerpt of Encoding.encode&gt;"</span>
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="wt-3" class="wt-pane">
+        <p class="wt-summary">
+          Agent 1 passes public tests first and calls <code>submit</code>. Instead of sealing an early partial patch, the symmetric barrier suspends Agent 1 at zero token cost while Termite guards Agent 1's verified invariants against Agent 2's remaining edits. Once Agent 2 passes, both seal the identical joint tree.
+        </p>
+        <div class="code-split">
+          <div class="code-col">
+            <div class="code-col-head"><span>Agent 1 barrier deferral and Termite mold</span><span class="state-ok">0-token wait</span></div>
+<pre><code><span class="c-dim">// Agent 1 passes public suite at tree hash h₁</span>
+M_agent1 = &lt;owner: agent1, S₁, V₁, h₁, e₁, 𝒩₁(S₁)&gt;
+
+<span class="c-dim">// Agent 1 calls submit() before Agent 2 finishes:</span>
+<span class="c-key">submit</span>(agent1) -&gt; {
+  <span class="c-key">"sealed"</span>: false,
+  <span class="c-key">"deferred_barrier"</span>: true,
+  <span class="c-key">"reason"</span>: <span class="c-str">"waiting_for_partner_submission"</span>
+}</code></pre>
+          </div>
+          <div class="code-col">
+            <div class="code-col-head"><span>Agent 2 one-shot guard and joint seal</span><span class="state-info">Δ₁ = Δ₂ (0 conflicts)</span></div>
+<pre><code><span class="c-dim">// If Agent 2's coupled edit breaks V₁(T_t):</span>
+Guard(agent2, M_agent1, T_t):
+  1st failure -&gt; <span class="c-str">"termite_repair"</span> (block + ≤12 failing IDs)
+  2nd failure -&gt; <span class="c-str">"termite_warning"</span> (non-blocking pass-through)
+
+<span class="c-dim">// On Agent 2 submit() at joint snapshot T_{t'}:</span>
+Δ₁ = Δ₂ = diff(T₀, T_{t'})  <span class="c-dim">// Tree-hash cached 0.0s hit</span>
+<span class="c-add">// Result: 0 post-barrier merge conflicts across 215/215 pairs</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 935-EPISODE RESULTS EXPLORER -->
+  <section id="results" class="block">
+    <div class="block-head">
+      <h2>Empirical evaluation across 935 episodes</h2>
+      <p>All multi-agent runs execute inside rootless Docker sandboxes under matched 48K prompt and 64K context budgets across CooperBench-Lite (500 episodes), Combined-30 (360 episodes), and task-disjoint OOD-25 (75 episodes).</p>
+    </div>
+
+    <div class="explorer">
+      <div class="tab-bar" role="tablist" aria-label="Benchmark datasets">
+        <button class="tab-btn active" type="button" onclick="showTab('lite', this)">CooperBench-Lite (n=100)</button>
+        <button class="tab-btn" type="button" onclick="showTab('repos', this)">12-Repo breakdown</button>
+        <button class="tab-btn" type="button" onclick="showTab('ood', this)">Unseen OOD-25 (n=25)</button>
+        <button class="tab-btn" type="button" onclick="showTab('c30', this)">Combined-30 and backbones</button>
+        <button class="tab-btn" type="button" onclick="showTab('ablation', this)">Leave-one-out ablation</button>
+      </div>
+
+      <!-- Tab 1 -->
       <div id="tab-lite" class="tab-panel active">
-        <p class="tab-caption"><strong>Table 2 &amp; Paired McNemar Tests (n = 100 feature pairs, 500 episodes on DeepSeek Flash).</strong> <em>StrictPass</em> requires conflict-free three-way git merge and both sealed suites passing without single-agent fallback; <em>Strict + Sub.</em> additionally requires normal <code>submit</code> termination; <em>Tok / Sub. Pass</em> divides total provider tokens by <em>Strict + Sub.</em></p>
+        <p class="tab-desc">
+          <strong>CooperBench-Lite outcomes (n = 100 feature pairs, 500 episodes on DeepSeek Flash).</strong> <code>File-OCC-Base</code> isolates the shared-state protocol at whole-file granularity, matching <code>40/100</code> strict resolution with <code>0/100</code> post-barrier conflicts and 72 local stale-write rejections (paired McNemar <code>p = 1.00</code> vs. full ZDEFC), while full ZDEFC raises normal submissions from 32 to 35 and lowers tokens per submitted pass to 1.06M (0.93M per strict pass).
+        </p>
         <div class="table-scroll">
           <table class="sci">
             <thead>
@@ -1368,7 +1487,7 @@ Guard(agent2, M_agent1, T_t):
                 <td class="num">12.5–27.8%</td>
                 <td class="num">26/100</td>
                 <td class="num">17/100</td>
-                <td class="num"><span class="badge-conf">33</span></td>
+                <td class="num"><span class="has-conf">33</span></td>
                 <td class="num">38.4M</td>
                 <td class="num">2.26M</td>
                 <td class="num">105.6</td>
@@ -1379,7 +1498,7 @@ Guard(agent2, M_agent1, T_t):
                 <td class="num">15.8–32.2%</td>
                 <td class="num">30/100</td>
                 <td class="num">21/100</td>
-                <td class="num"><span class="badge-conf">45</span></td>
+                <td class="num"><span class="has-conf">45</span></td>
                 <td class="num">35.9M</td>
                 <td class="num">1.71M</td>
                 <td class="num">122.1</td>
@@ -1390,7 +1509,7 @@ Guard(agent2, M_agent1, T_t):
                 <td class="num">27.3–45.8%</td>
                 <td class="num">36/100</td>
                 <td class="num">28/100</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">36.2M</td>
                 <td class="num">1.29M</td>
                 <td class="num">149.9</td>
@@ -1401,7 +1520,7 @@ Guard(agent2, M_agent1, T_t):
                 <td class="num">30.9–49.8%</td>
                 <td class="num">40/100</td>
                 <td class="num">32/100</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">36.8M</td>
                 <td class="num">1.15M</td>
                 <td class="num">145.1</td>
@@ -1412,7 +1531,7 @@ Guard(agent2, M_agent1, T_t):
                 <td class="num">30.9–49.8%</td>
                 <td class="num">40/100</td>
                 <td class="num">35/100</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">37.1M</td>
                 <td class="num">1.06M</td>
                 <td class="num">144.5</td>
@@ -1421,7 +1540,7 @@ Guard(agent2, M_agent1, T_t):
           </table>
         </div>
 
-        <h4 class="sub-head">Exact Two-Sided McNemar Paired Outcomes vs. ZDEFC (Full)</h4>
+        <h3 class="sub-title">Exact two-sided McNemar paired tests vs. ZDEFC (Full)</h3>
         <div class="table-scroll">
           <table class="sci">
             <thead>
@@ -1448,18 +1567,20 @@ Guard(agent2, M_agent1, T_t):
         </div>
       </div>
 
-      <!-- Tab 2: 12-Repo Breakdown -->
+      <!-- Tab 2 -->
       <div id="tab-repos" class="tab-panel">
-        <p class="tab-caption"><strong>Per-Repository StrictPass Breakdown (12 Repositories, 100 Pairs).</strong> Loaded dynamically from <code>assets/figure_data.json</code> with offline inline JSON fallback. Across 26 repository-task clusters, gains remain highly significant vs. Vanilla Coop (<code>p &lt; 0.001</code>).</p>
+        <p class="tab-desc">
+          <strong>Per-repository StrictPass breakdown (12 repositories, 100 pairs).</strong> Rendered dynamically from <code>assets/figure_data.json</code> with offline inline fallback. Across all 26 repository-task clusters, strict gains over Vanilla Coop remain highly significant (<code>p &lt; 0.001</code>).
+        </p>
         <div class="filter-bar">
-          <div class="pill-group" role="group" aria-label="Filter repositories by delta against File-OCC-Base">
-            <span class="pill-label">Filter Δ vs File-OCC:</span>
+          <div class="pill-group" role="group" aria-label="Filter repositories by delta vs File-OCC-Base">
+            <span class="pill-hint">Filter Δ vs File-OCC-Base:</span>
             <button class="pill active" type="button" onclick="filterRepos('all', this)">All (12)</button>
-            <button class="pill" type="button" onclick="filterRepos('win', this)">ZDEFC Wins (2)</button>
+            <button class="pill" type="button" onclick="filterRepos('win', this)">ZDEFC wins (2)</button>
             <button class="pill" type="button" onclick="filterRepos('tie', this)">Ties (7)</button>
             <button class="pill" type="button" onclick="filterRepos('loss', this)">Losses (3)</button>
           </div>
-          <span class="pill-label">Click any column header to sort</span>
+          <span class="pill-hint">Click any column header to sort</span>
         </div>
         <div class="table-scroll">
           <table class="sci" id="repo-table">
@@ -1481,9 +1602,11 @@ Guard(agent2, M_agent1, T_t):
         </div>
       </div>
 
-      <!-- Tab 3: Unseen OOD-25 -->
+      <!-- Tab 3 -->
       <div id="tab-ood" class="tab-panel">
-        <p class="tab-caption"><strong>Task-Disjoint Unseen Holdout OOD-25 (n = 25 pairs, 75 episodes on DeepSeek Flash).</strong> Evaluates four repository cohorts absent from CooperBench-Lite and Combined-30: <code>Outlines-1371</code>, <code>DSPy-8563</code>, <code>Datasets-7309</code>, and <code>LlamaIndex-17070</code>.</p>
+        <p class="tab-desc">
+          <strong>Task-disjoint unseen holdout OOD-25 (n = 25 pairs, 75 episodes on DeepSeek Flash).</strong> Evaluates four repository cohorts absent from CooperBench-Lite and Combined-30: <code>Outlines-1371</code>, <code>DSPy-8563</code>, <code>Datasets-7309</code>, and <code>LlamaIndex-17070</code>.
+        </p>
         <div class="table-scroll">
           <table class="sci">
             <thead>
@@ -1504,7 +1627,7 @@ Guard(agent2, M_agent1, T_t):
                 <td class="num">3/25 (12.0%, 4.2–30.0%)</td>
                 <td class="num">5/25</td>
                 <td class="num">3/25</td>
-                <td class="num"><span class="badge-conf">15</span></td>
+                <td class="num"><span class="has-conf">15</span></td>
                 <td class="num">7 / 0 (<em>p</em> = 0.016)</td>
                 <td class="num">9.6M (382K/ep)</td>
                 <td class="num">160.7</td>
@@ -1514,7 +1637,7 @@ Guard(agent2, M_agent1, T_t):
                 <td class="num">7/25 (28.0%, 14.3–47.6%)</td>
                 <td class="num">8/25</td>
                 <td class="num">6/25</td>
-                <td class="num"><span class="badge-conf">5</span></td>
+                <td class="num"><span class="has-conf">5</span></td>
                 <td class="num">4 / 1 (<em>p</em> = 0.38)</td>
                 <td class="num">11.5M (459K/ep)</td>
                 <td class="num">162.2</td>
@@ -1524,7 +1647,7 @@ Guard(agent2, M_agent1, T_t):
                 <td class="num">10/25 (40.0%, 23.4–59.3%)</td>
                 <td class="num">10/25</td>
                 <td class="num">7/25</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">—</td>
                 <td class="num">10.4M (417K/ep)</td>
                 <td class="num">206.4</td>
@@ -1534,9 +1657,11 @@ Guard(agent2, M_agent1, T_t):
         </div>
       </div>
 
-      <!-- Tab 4: Cross-Backbone Combined-30 -->
+      <!-- Tab 4 -->
       <div id="tab-c30" class="tab-panel">
-        <p class="tab-caption"><strong>Multi-Baseline Progression &amp; Cross-Backbone Generalization on Combined-30 (n = 30 pairs).</strong> <code>Non-Rust-26</code> (n = 26) excludes the 4 <code>typst</code> Rust pairs affected by an upstream <code>tree-sitter-rust</code> parser failure on unmodified HEAD, with Python pairs using fine-grained AST splicing and Go falling back to whole-file versioning.</p>
+        <p class="tab-desc">
+          <strong>Multi-baseline progression and cross-backbone generalization on Combined-30 (n = 30 pairs).</strong> <code>Non-Rust-26</code> (n = 26) excludes the 4 <code>typst</code> Rust pairs affected by an upstream <code>tree-sitter-rust</code> parser failure on unmodified HEAD, with Python pairs using fine-grained AST splicing and Go falling back to whole-file versioning.
+        </p>
         <div class="table-scroll">
           <table class="sci">
             <thead>
@@ -1556,25 +1681,25 @@ Guard(agent2, M_agent1, T_t):
                 <td>Sequential Reference</td>
                 <td class="num">14/30 (46.7%, 30.2–63.9%)</td>
                 <td class="num">13/26 (50.0%)</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">6.4M</td>
                 <td class="num">51.8</td>
               </tr>
-              <tr class="group-sep">
+              <tr class="sep">
                 <td>DeepSeek Flash / Vanilla Coop</td>
                 <td>Unconstrained Peer</td>
                 <td class="num">13/30 (43.3%, 27.4–60.8%)</td>
                 <td class="num">12/26 (46.2%)</td>
-                <td class="num"><span class="badge-conf">8</span></td>
+                <td class="num"><span class="has-conf">8</span></td>
                 <td class="num">12.1M</td>
                 <td class="num">116.4</td>
               </tr>
               <tr>
                 <td>DeepSeek Flash / STORM</td>
-                <td>Workspace Sync + Notes</td>
+                <td>Workspace Sync and Notes</td>
                 <td class="num">10/30 (33.3%, 19.2–51.2%)</td>
                 <td class="num">9/26 (34.6%)</td>
-                <td class="num"><span class="badge-conf">11</span></td>
+                <td class="num"><span class="has-conf">11</span></td>
                 <td class="num">13.3M</td>
                 <td class="num">148.2</td>
               </tr>
@@ -1583,7 +1708,7 @@ Guard(agent2, M_agent1, T_t):
                 <td>Pre-Write Scope Leases</td>
                 <td class="num">10/30 (33.3%, 19.2–51.2%)</td>
                 <td class="num">9/26 (34.6%)</td>
-                <td class="num"><span class="badge-conf">1</span></td>
+                <td class="num"><span class="has-conf">1</span></td>
                 <td class="num">18.1M</td>
                 <td class="num">157.3</td>
               </tr>
@@ -1592,7 +1717,7 @@ Guard(agent2, M_agent1, T_t):
                 <td>Static Contract Broadcast</td>
                 <td class="num">11/30 (36.7%, 21.9–54.5%)</td>
                 <td class="num">11/26 (42.3%)</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">8.9M</td>
                 <td class="num">176.3</td>
               </tr>
@@ -1601,16 +1726,16 @@ Guard(agent2, M_agent1, T_t):
                 <td>Two-Layer Environmental</td>
                 <td class="num">15/30 (50.0%, 33.2–66.8%)</td>
                 <td class="num">14/26 (53.8%)</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">10.1M</td>
                 <td class="num">180.6</td>
               </tr>
-              <tr class="group-sep">
+              <tr class="sep">
                 <td>Claude Sonnet 4.5 / Vanilla Coop</td>
                 <td>Unconstrained Peer</td>
                 <td class="num">12/30 (40.0%)</td>
                 <td class="num">10/26 (38.5%)</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">18.7M</td>
                 <td class="num">376.6</td>
               </tr>
@@ -1619,16 +1744,16 @@ Guard(agent2, M_agent1, T_t):
                 <td>Two-Layer Environmental</td>
                 <td class="num">13/30 (43.3%)</td>
                 <td class="num">12/26 (46.2%)</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">18.0M</td>
                 <td class="num">450.5</td>
               </tr>
-              <tr class="hl group-sep">
+              <tr class="hl sep">
                 <td>Gemini 3 Flash / ZDEFC</td>
                 <td>Two-Layer Environmental</td>
                 <td class="num">14/30 (46.7%)</td>
                 <td class="num">14/26 (53.8%)</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">16.6M</td>
                 <td class="num">543.0</td>
               </tr>
@@ -1636,7 +1761,7 @@ Guard(agent2, M_agent1, T_t):
           </table>
         </div>
 
-        <h4 class="sub-head">Concurrent Edit-Interleaving Audit in Full ZDEFC (n = 30 Pairs per Backbone)</h4>
+        <h3 class="sub-title">Concurrent edit-interleaving audit in full ZDEFC (n = 30 pairs per backbone)</h3>
         <div class="table-scroll">
           <table class="sci">
             <thead>
@@ -1654,30 +1779,32 @@ Guard(agent2, M_agent1, T_t):
                 <td class="num">0.0% (serial driver)</td>
                 <td class="num"><strong>76.6%</strong></td>
                 <td class="num">7/30 (23.3%)</td>
-                <td class="num"><span class="badge-zero-conf">0/30 (0.0%)</span></td>
+                <td class="num"><span class="zero-conf">0/30 (0.0%)</span></td>
               </tr>
               <tr>
                 <td>Gemini 3 Flash</td>
                 <td class="num">0.0% (serial driver)</td>
                 <td class="num"><strong>84.7%</strong></td>
                 <td class="num">21/30 (70.0%)</td>
-                <td class="num"><span class="badge-zero-conf">0/30 (0.0%)</span></td>
+                <td class="num"><span class="zero-conf">0/30 (0.0%)</span></td>
               </tr>
               <tr>
                 <td>Claude Sonnet 4.5</td>
                 <td class="num">0.0% (serial driver)</td>
                 <td class="num"><strong>92.3%</strong></td>
                 <td class="num">21/30 (70.0%)</td>
-                <td class="num"><span class="badge-zero-conf">0/30 (0.0%)</span></td>
+                <td class="num"><span class="zero-conf">0/30 (0.0%)</span></td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Tab 5: Leave-One-Out Ablation -->
+      <!-- Tab 5 -->
       <div id="tab-ablation" class="tab-panel">
-        <p class="tab-caption"><strong>Leave-One-Out Swarm-Feedback Layer Ablations on Combined-30 (n = 30, DeepSeek Flash).</strong> Every variant retains the Shared-State Protocol Layer (<code>ZDEFC-Base</code>) and records <code>0/30</code> post-barrier merge conflicts.</p>
+        <p class="tab-desc">
+          <strong>Leave-one-out Swarm-Feedback ablations on Combined-30 (n = 30, DeepSeek Flash).</strong> Every variant retains the Shared-State Protocol Layer (<code>ZDEFC-Base</code>) and records <code>0/30</code> post-barrier merge conflicts.
+        </p>
         <div class="table-scroll">
           <table class="sci">
             <thead>
@@ -1697,7 +1824,7 @@ Guard(agent2, M_agent1, T_t):
                 <td>ZDEFC (Full Two-Layer)</td>
                 <td>None</td>
                 <td class="num">15/30 (50.0%, 33.2–66.8%)</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">—</td>
                 <td class="num">—</td>
                 <td class="num">10.1M (−16.1%)</td>
@@ -1707,7 +1834,7 @@ Guard(agent2, M_agent1, T_t):
                 <td>ZDEFC w/o Termite</td>
                 <td>Living Mold (Integration)</td>
                 <td class="num">13/30 (43.3%, 27.4–60.8%)</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">11 / 13</td>
                 <td class="num">4 / 2 (0.69)</td>
                 <td class="num">10.5M (−13.3%)</td>
@@ -1717,7 +1844,7 @@ Guard(agent2, M_agent1, T_t):
                 <td>ZDEFC w/o Ant</td>
                 <td>1-Hop Pheromone (Coord.)</td>
                 <td class="num">11/30 (36.7%, 21.9–54.5%)</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">11 / 15</td>
                 <td class="num">4 / 0 (0.13)</td>
                 <td class="num">11.0M (−8.5%)</td>
@@ -1727,7 +1854,7 @@ Guard(agent2, M_agent1, T_t):
                 <td>ZDEFC w/o Firefly</td>
                 <td>K<sub>max</sub>=2 Sync (Coord.)</td>
                 <td class="num">11/30 (36.7%, 21.9–54.5%)</td>
-                <td class="num"><span class="badge-zero-conf">0</span></td>
+                <td class="num"><span class="zero-conf">0</span></td>
                 <td class="num">9 / 13</td>
                 <td class="num">6 / 2 (0.29)</td>
                 <td class="num">9.9M (−17.8%)</td>
@@ -1737,136 +1864,122 @@ Guard(agent2, M_agent1, T_t):
           </table>
         </div>
 
-        <div class="telemetry-strip" aria-label="Runtime Event Telemetry">
-          <div class="tel-item">
-            <strong>200 Firefly · 55 Termite</strong>
-            Events triggered on CooperBench-Lite; only <code>3/55</code> Termite inspections escalated to a 1-shot repair prompt (<code>60</code> &amp; <code>22</code> on Combined-30).
+        <div class="telemetry-row" aria-label="Runtime event telemetry">
+          <div>
+            <strong>200 Firefly and 55 Termite events</strong>
+            Triggered on CooperBench-Lite; only <code>3/55</code> Termite checks escalated to a 1-shot repair prompt (60 and 22 on Combined-30).
           </div>
-          <div class="tel-item">
-            <strong>101 / 101 Local AST-OCC</strong>
-            All in-episode stale-write rejections on Lite-100 resolved locally via automatic ±30-line <code>refresh_hint</code> updates (<code>27/27</code> on Combined-30).
+          <div>
+            <strong>101 / 101 local AST-OCC recoveries</strong>
+            Every in-episode stale-write rejection on Lite-100 resolved locally via ±30-line <code>refresh_hint</code> updates (27/27 on Combined-30; 72 on File-OCC-Base).
           </div>
-          <div class="tel-item">
-            <strong>−43.9% Raw Token Bill</strong>
-            ZDEFC cuts Combined-30 tokens vs. Claim Plane (<code>10.1M</code> vs. <code>18.1M</code>); removing Ant inflates token use by <code>+9.0%</code> due to blind re-reads.
+          <div>
+            <strong>43.9% lower token bill vs. Claim Plane</strong>
+            ZDEFC reduces Combined-30 consumption from 18.1M to 10.1M tokens; ablating Ant increases mean token use by +9.0% via repeated re-reads.
           </div>
         </div>
       </div>
     </div>
 
     <div class="fig-stack">
-      <figure class="fig-plate">
-        <div class="fig-surface">
+      <figure class="fig-block">
+        <div class="fig-frame">
           <img class="zoomable" src="assets/fig2_main_benchmark.png" alt="Figure 2: CooperBench-Lite Outcomes, Pareto Frontier, and Episode Composition" onclick="openLightbox(this.src, this.alt)"/>
         </div>
-        <figcaption class="fig-caption">
-          <span><strong>Figure 2.</strong> CooperBench-Lite (n = 100 pairs, DeepSeek Flash): (a) forest-dumbbell plot of StrictPass (95% Wilson CI) and Strict+Submitted; (b) tokens per completed pass vs. normal submission frontier placing ZDEFC at top-left (<code>1.06M</code> tokens, <code>35%</code>); (c) 100-pair outcome composition showing merge conflicts dropping from <code>33%</code>/<code>45%</code> to <code>0%</code>.</span>
-          <span class="zoom-hint">Click figure to enlarge ↗</span>
+        <figcaption class="fig-cap">
+          <span><strong>Figure 2.</strong> CooperBench-Lite (n = 100 pairs, DeepSeek Flash): forest-dumbbell plot of StrictPass (95% Wilson CI) and Strict+Submitted, cost–delivery frontier at 1.06M tokens per submitted pass (35% normal submit), and 100-pair outcome composition.</span>
+          <span class="zoom-note">Click figure to open full view</span>
         </figcaption>
       </figure>
 
-      <figure class="fig-plate">
-        <div class="fig-surface">
+      <figure class="fig-block">
+        <div class="fig-frame">
           <img class="zoomable" src="assets/fig3_generalization_and_interleaving.png" alt="Figure 3: 12-Repository StrictPass Heatmap and Cross-Backbone Edit-Interleaving Audit" onclick="openLightbox(this.src, this.alt)"/>
         </div>
-        <figcaption class="fig-caption">
-          <span><strong>Figure 3.</strong> (a) Per-repository StrictPass heatmap across all 12 CooperBench-Lite codebases alongside net pair differences (<code>Δ</code> vs. File-OCC-Base). (b) Logical turn overlap (<code>76.6%–92.3%</code>) and multi-switch interleaved commits (<code>23.3%–70.0%</code>) across three commercial backbones with <code>0%</code> merge conflicts.</span>
-          <span class="zoom-hint">Click figure to enlarge ↗</span>
+        <figcaption class="fig-cap">
+          <span><strong>Figure 3.</strong> Per-repository StrictPass heatmap across all 12 CooperBench-Lite codebases alongside net pair differences (Δ vs. File-OCC-Base), and logical turn overlap (76.6%–92.3%) vs. multi-switch interleaved commits (23.3%–70.0%) across three commercial backbones.</span>
+          <span class="zoom-note">Click figure to open full view</span>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 04. WHY IT WORKS: THEORETICAL & PRACTICAL TAKEAWAYS -->
-  <section id="takeaways" class="ed-sec">
-    <div class="sec-header">
-      <div class="sec-index">03 / Theory &amp; Lessons</div>
-      <div>
-        <h2 class="sec-title">Why Shared State Beats Peer Dialogue</h2>
-        <p class="sec-deck">The curse of coordination is less a limitation of individual coding models than a mismatch in the medium through which teams keep their truth.</p>
+  <!-- WHY IT WORKS -->
+  <section id="theory" class="block">
+    <div class="block-head">
+      <h2>Why shared state beats peer dialogue</h2>
+      <p>The curse of coordination is less a limit of individual coding models than a mismatch in where the team stores and reads its truth.</p>
+    </div>
+
+    <div class="contrast-split" role="region" aria-label="Instruction-Mediated vs Artifact-Mediated Conditioning">
+      <div class="contrast-half">
+        <h3>Instruction-mediated conditioning (chat)</h3>
+        <p>Conversational harnesses pass partner updates as delayed prose summaries or chat requests. Acting on prose forces an agent to translate loose descriptions back into exact file paths, symbol signatures, and call-graph invariants.</p>
+        <p>That indirect translation suffers from paraphrasing drift and weak structural binding whenever the underlying syntax tree keeps mutating.</p>
+      </div>
+      <div class="contrast-half">
+        <h3>Artifact-mediated conditioning (ZDEFC)</h3>
+        <p>Every signal—<code>BOFCQ</code> receipts, Ant dependency alerts, Firefly code beacons, and Termite test tracebacks—is computed directly from committed repository state and executable test outcomes.</p>
+        <p>Coding models are pretrained and reinforced on source diffs, repository trees, and test outputs rather than multi-party engineering chat, so artifact-mediated traces match the representation space in which they reason reliably.</p>
       </div>
     </div>
 
-    <div class="contrast-grid" role="region" aria-label="Instruction-Mediated vs Artifact-Mediated Conditioning">
-      <div class="contrast-col">
-        <div class="contrast-label">Conversational Harnesses</div>
-        <h3>Instruction-Mediated Conditioning</h3>
-        <p>Partner updates arrive as free-form prose summaries or imperative chat requests. Each message is a delayed, lossy snapshot of a mutating tree.</p>
-        <p>Acting on prose requires an agent to translate natural language back into exact file paths, symbol signatures, and call-graph invariants, creating an indirect mapping vulnerable to paraphrasing drift and weak structural binding.</p>
+    <div class="lessons">
+      <div class="lesson-item">
+        <div class="lesson-tag">Lesson 1: Single source of truth</div>
+        <p>Derive bounded, verifiable coordination digests from committed syntax units, test outcomes, and static dependencies rather than agent-authored prose. Derived signals cannot drift from live code.</p>
       </div>
-      <div class="contrast-col">
-        <div class="contrast-label">ZDEFC Environmental Fields</div>
-        <h3>Artifact-Mediated Conditioning</h3>
-        <p>Every signal (<code>BOFCQ</code> receipts, Ant dependency alerts, Firefly code beacons, and Termite test tracebacks) is computed directly from committed repository state and executable checks.</p>
-        <p>Coding models are pretrained and reinforced on source diffs, repository trees, and test outputs rather than multi-party engineering chat; artifact-mediated traces match the representation space in which they reason reliably.</p>
+      <div class="lesson-item">
+        <div class="lesson-tag">Lesson 2: Decouple safety from feedback</div>
+        <p>Optimistic write validation and a symmetric submission seal form a language-agnostic core that secures conflict-free composition immediately (as shown by <code>File-OCC-Base</code> matching 40.0% StrictPass). Structural swarm alerts act as tunable accelerators on top.</p>
       </div>
-    </div>
-
-    <div class="ed-split">
-      <aside class="ed-rail">
-        <h4>Simplicity vs. Specialization</h4>
-        <p><code>File-OCC-Base</code> matches full <code>ZDEFC</code> at <code>40.0%</code> StrictPass (<code>11–11</code> McNemar symmetry, <code>p = 1.00</code>). Simplicity secures correctness; swarm specialization improves delivery flow (<code>35%</code> vs. <code>32%</code> normal submit, <code>1.06M</code> vs. <code>1.15M</code> tok/pass).</p>
-      </aside>
-      <div class="ed-main">
-        <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin:0 0 0.4rem;">Three Practical Design Lessons (Section 5.2)</h3>
-        <div class="lessons-list">
-          <div class="lesson-row">
-            <div class="lesson-num">Lesson 01</div>
-            <div class="lesson-body">
-              <h4>Make the Repository the Single Source of Truth</h4>
-              <p>Derive coordination digests from committed syntax units, test outcomes, and static dependencies rather than agent-authored prose. Derived digests are bounded, verifiable, and incapable of drifting from live code.</p>
-            </div>
-          </div>
-          <div class="lesson-row">
-            <div class="lesson-num">Lesson 02</div>
-            <div class="lesson-body">
-              <h4>Separate Write Safety from Convergence Feedback</h4>
-              <p>Optimistic write validation and a symmetric submission barrier form a language-agnostic core that guarantees conflict-free composition immediately (even at whole-file granularity). Dependency alerts and regression molds act as tunable accelerators.</p>
-            </div>
-          </div>
-          <div class="lesson-row">
-            <div class="lesson-num">Lesson 03</div>
-            <div class="lesson-body">
-              <h4>Scale the Shared Environment, Not the Conversation Graph</h4>
-              <p>Every worker reads the same bounded turn-start digest regardless of team size, avoiding combinatorial peer-dialogue blowup. Future bottlenecks shift to environmental primitives: barriers for <code>N ≥ 3</code> asynchronous workers, polyglot AST versioning, and type/coverage fields.</p>
-            </div>
-          </div>
-        </div>
+      <div class="lesson-item">
+        <div class="lesson-tag">Lesson 3: Scale the environment</div>
+        <p>Every worker reads the same bounded turn-start digest regardless of team size, avoiding combinatorial chat-graph blowup. Future bottlenecks shift to environmental primitives: barriers for <code>N ≥ 3</code> asynchronous workers, polyglot AST versioning, and type or coverage fields.</p>
       </div>
     </div>
   </section>
 
-  <!-- 05. REPRODUCTION & BIBTEX -->
-  <section id="reproduce" class="ed-sec">
-    <div class="sec-header">
-      <div class="sec-index">04 / Artifact &amp; Citation</div>
-      <div>
-        <h2 class="sec-title">One-Command Reproduction &amp; BibTeX</h2>
-        <p class="sec-deck">Deterministic verification of asset synchronization, all 12 CooperBench-Lite repository counts (100 pairs), and Table 2 summary invariants from frozen release data.</p>
-      </div>
+  <!-- REPRODUCTION & BIBTEX -->
+  <section id="reproduce" class="block">
+    <div class="block-head">
+      <h2>One-command reproduction and BibTeX</h2>
+      <p>Deterministic verification of asset synchronization, all 12 CooperBench-Lite repository counts (100 pairs), and Table 2 summary invariants from frozen release snapshots.</p>
     </div>
 
-    <div class="ed-split">
-      <aside class="ed-rail">
-        <h4>Artifact Contents</h4>
-        <p><code>assets/overview.svg</code><br><code>assets/walkthrough.svg</code><br><code>assets/results_frontier.svg</code><br><code>data/figure_data.json</code><br><code>docs/index.html</code><br><code>docs/assets/*.png</code><br><code>docs/assets/ZDEFC_TOSEM_Manuscript.pdf</code><br><code>Dockerfile</code> · <code>LICENSE</code><br><code>reproduce_tables_and_figs.sh</code></p>
+    <div class="section-grid">
+      <aside class="artifact-index">
+        <h3>Release artifact contents</h3>
+        <ul>
+          <li><code>assets/overview.svg</code></li>
+          <li><code>assets/walkthrough.svg</code></li>
+          <li><code>assets/results_frontier.svg</code></li>
+          <li><code>data/figure_data.json</code></li>
+          <li><code>docs/index.html</code></li>
+          <li><code>docs/assets/*.png</code></li>
+          <li><code>docs/assets/ZDEFC_TOSEM_Manuscript.pdf</code></li>
+          <li><code>Dockerfile</code></li>
+          <li><code>reproduce_tables_and_figs.sh</code></li>
+          <li><code>LICENSE</code></li>
+        </ul>
       </aside>
+
       <div>
-        <div class="code-block-wrap">
-          <div class="code-bar">
-            <span>bash · Build &amp; Verify Artifact Invariants</span>
+        <div class="snippet-wrap">
+          <div class="snippet-bar">
+            <span>Build Docker container and verify artifact invariants</span>
             <button class="copy-btn" type="button" onclick="copyCode('repro-code', this)">Copy</button>
           </div>
-          <pre id="repro-code"><code># 1. Build deterministic reproduction container (Python 3.11 + verification &amp; plotting)
+          <pre id="repro-code"><code># 1. Build deterministic reproduction container (Python 3.11 + matplotlib/numpy/pillow)
 docker build -t zdefc-artifact .
 
 # 2. Verify data/doc asset sync, 12-repo 100-pair sums, and Table 2 invariants
 docker run --rm zdefc-artifact   # or run directly on host: bash reproduce_tables_and_figs.sh</code></pre>
         </div>
 
-        <div id="bibtex" class="code-block-wrap" style="scroll-margin-top:4.5rem;">
-          <div class="code-bar">
-            <span>bibtex · ACM TOSEM Anonymous Citation</span>
+        <div id="bibtex" class="snippet-wrap" style="scroll-margin-top:4.5rem;">
+          <div class="snippet-bar">
+            <span>BibTeX citation (ACM TOSEM anonymous review)</span>
             <button class="copy-btn" type="button" onclick="copyCode('bib-code', this)">Copy</button>
           </div>
           <pre id="bib-code"><code>@article{anonymous2026zdefc,
@@ -1881,9 +1994,9 @@ docker run --rm zdefc-artifact   # or run directly on host: bash reproduce_table
     </div>
   </section>
 
-  <footer class="ed-footer">
-    <span>ZDEFC · Double-Anonymous Review Artifact for ACM TOSEM</span>
-    <span>100% standalone static HTML · Verified against <code>main.tex</code> &amp; <code>data/figure_data.json</code></span>
+  <footer class="page-foot">
+    <span>ZDEFC Double-Anonymous Review Artifact for ACM TOSEM</span>
+    <span>Standalone static site verified against <code>main.tex</code> and <code>data/figure_data.json</code></span>
   </footer>
 </main>
 
@@ -1892,7 +2005,7 @@ docker run --rm zdefc-artifact   # or run directly on host: bash reproduce_table
     <span class="lb-title" id="lb-title">Figure Preview</span>
     <button class="lb-close" type="button" onclick="document.getElementById('fig-lightbox').close()">Close (Esc)</button>
   </div>
-  <div class="lb-img-wrap">
+  <div class="lb-wrap">
     <img id="lb-img" src="" alt=""/>
   </div>
 </dialog>
@@ -1935,6 +2048,46 @@ if (window.location.protocol !== 'file:') {
       }
     })
     .catch(() => {});
+}
+
+function setHeroMode(mode, btn) {
+  ['zdefc', 'file'].forEach(m => {
+    const el = document.getElementById('hero-mode-' + m);
+    if (el) el.classList.toggle('active', m === mode);
+  });
+  document.querySelectorAll('.insp-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+const EPISODES = {
+  1: {
+    url: 'https://st.yongan.site/share-bj/zdefc-ep1-en.mp4',
+    poster: 'assets/poster_ep1.jpg',
+    linkText: 'Open Episode 1 MP4 directly'
+  },
+  2: {
+    url: 'https://st.yongan.site/share-bj/zdefc-ep2-en.mp4',
+    poster: 'assets/poster_ep2.jpg',
+    linkText: 'Open Episode 2 MP4 directly'
+  }
+};
+
+function selectEpisode(ep, btn) {
+  document.querySelectorAll('.vt-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('ep-notes-1').style.display = (ep === 1 ? 'block' : 'none');
+  document.getElementById('ep-notes-2').style.display = (ep === 2 ? 'block' : 'none');
+  const video = document.getElementById('theater-video');
+  const src = document.getElementById('theater-source');
+  const link = document.getElementById('theater-direct');
+  if (src.getAttribute('src') !== EPISODES[ep].url) {
+    video.pause();
+    video.setAttribute('poster', EPISODES[ep].poster);
+    src.setAttribute('src', EPISODES[ep].url);
+    video.load();
+  }
+  link.setAttribute('href', EPISODES[ep].url);
+  link.textContent = EPISODES[ep].linkText;
 }
 
 function showTab(id, btn) {
@@ -2010,7 +2163,7 @@ function renderRepos() {
 
   const dStr = sum.delta > 0 ? `+${sum.delta}` : `${sum.delta}`;
   tfoot.innerHTML = `<tr>
-    <td>Shown Total (${rows.length} repos)</td>
+    <td>Shown total (${rows.length} repos)</td>
     <td class="num">${sum.n}</td>
     <td class="num">${fmtCell(sum.Vanilla, sum.n || 1)}</td>
     <td class="num">${fmtCell(sum.STORM, sum.n || 1)}</td>
@@ -2045,7 +2198,6 @@ function copyCode(id, btn) {
       btn.classList.remove('copied');
     }, 1800);
   };
-
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
   } else {
