@@ -599,75 +599,315 @@
   }
   .mech-list li strong { color: var(--ink); }
 
-  /* Walkthrough Box */
-  .walkthrough {
+  /* Popular-Science Intro & 3-Scenario Comparison Studio */
+  .popsci-intro {
+    background: var(--sheet);
+    border: 1px solid var(--rule-strong);
+    border-left: 4px solid var(--accent);
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .popsci-intro p {
+    margin: 0;
+    font-size: 0.99rem;
+    line-height: 1.68;
+    color: var(--ink-soft);
+    max-width: 78ch;
+  }
+  .popsci-intro strong { color: var(--ink); }
+
+  .ladder-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border: 1px solid var(--rule-strong);
     background: var(--sheet);
-    margin: 2rem 0;
+    margin-bottom: 1.6rem;
   }
-  .wt-head {
+  .ladder-rung {
+    text-align: left;
+    padding: 0.9rem 1.05rem;
+    border: 0;
+    border-right: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.14s ease;
+  }
+  .ladder-rung:last-child { border-right: 0; }
+  .ladder-rung:hover { background: var(--surface); }
+  .ladder-rung.active {
+    background: var(--accent-tint);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .ladder-rung .rung-k {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.18rem;
+  }
+  .ladder-rung strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 0.16rem;
+  }
+  .ladder-rung span {
+    display: block;
+    font-size: 0.81rem;
+    color: var(--muted);
+  }
+
+  .studio {
+    border: 1px solid var(--rule-strong);
+    background: var(--sheet);
+  }
+  .studio-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.75rem;
-    padding: 0.8rem 1.15rem;
+    padding: 0.75rem 1.1rem;
     background: var(--surface);
     border-bottom: 1px solid var(--rule);
   }
-  .wt-head strong { font-size: 0.98rem; color: var(--ink); }
-  .wt-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-  .wt-btn {
-    font-size: 0.81rem;
-    font-weight: 600;
-    padding: 0.34rem 0.72rem;
-    border-radius: 3px;
+  .studio-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.83rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .studio-badge {
+    padding: 0.18rem 0.5rem;
     border: 1px solid var(--rule-strong);
     background: var(--sheet);
     color: var(--ink-soft);
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 2px;
+  }
+
+  .studio-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    padding: 0.8rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--sheet);
+  }
+  .stepper-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .step-pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.62rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: var(--surface);
+    color: var(--ink-soft);
     cursor: pointer;
   }
-  .wt-btn.active {
+  .step-pill.active {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-fg);
   }
-  .wt-pane { display: none; padding: 1.15rem; }
-  .wt-pane.active { display: block; }
-  .wt-summary {
-    margin: 0 0 0.95rem;
-    font-size: 0.9rem;
+  .nav-ctrl-btn {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.68rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    background: var(--sheet);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .nav-ctrl-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .nav-ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .scenario-opts {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    font-size: 0.84rem;
+  }
+  .ctrl-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+  }
+  .ctrl-check input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+  .ctrl-btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn-group > span { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+  .choice-btn {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.28rem 0.62rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .choice-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .rule-banner {
+    padding: 0.62rem 1.1rem;
+    background: var(--accent-tint);
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.87rem;
+    color: var(--ink);
+  }
+  .rule-banner strong { color: var(--accent); }
+
+  .mobile-col-tabs {
+    display: none;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .mob-col-btn {
+    flex: 1 1 0;
+    padding: 0.55rem 0.5rem;
+    border: 0;
+    border-right: 1px solid var(--rule);
+    background: transparent;
+    font-size: 0.8rem;
+    font-weight: 600;
     color: var(--ink-soft);
-    max-width: 74ch;
+    cursor: pointer;
   }
-  .code-split {
+  .mob-col-btn:last-child { border-right: 0; }
+  .mob-col-btn.active { background: var(--sheet); color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+
+  .studio-columns {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .code-col-head {
+  .studio-col {
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .studio-col:last-child { border-right: 0; }
+  .col-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.44rem 0.8rem;
-    background: var(--code-bar);
-    color: #E2E8F0;
-    font-size: 0.8rem;
-    font-weight: 600;
-    border: 1px solid var(--code-border);
-    border-bottom: 0;
+    padding: 0.62rem 0.9rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--rule);
+    gap: 0.5rem;
   }
-  .code-col-head .state-ok { color: #6EE7B7; }
-  .code-col-head .state-info { color: #93C5FD; }
-  .code-col pre {
+  .col-head strong { font-size: 0.9rem; color: var(--ink); }
+  .col-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.14rem 0.45rem;
+    border-radius: 2px;
+  }
+  .col-tag.bad { background: var(--conflict-bg); color: var(--conflict); }
+  .col-tag.warn { background: #FEF3C7; color: #92400E; }
+  .col-tag.good { background: var(--diff-add-bg); color: var(--diff-add); }
+  .col-tag.info { background: var(--accent-tint); color: var(--accent); }
+  :root[data-theme="dark"] .col-tag.warn { background: #3B2B12; color: #FCD34D; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .col-tag.warn { background: #3B2B12; color: #FCD34D; }
+  }
+
+  .col-status {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--rule);
+    min-height: 2.65rem;
+  }
+  .col-status.bad { background: var(--conflict-bg); color: var(--conflict); }
+  .col-status.warn { background: #FEF3C7; color: #92400E; }
+  .col-status.good { background: var(--diff-add-bg); color: var(--diff-add); }
+  .col-status.info { background: var(--accent-tint); color: var(--accent); }
+  :root[data-theme="dark"] .col-status.warn { background: #3B2B12; color: #FCD34D; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .col-status.warn { background: #3B2B12; color: #FCD34D; }
+  }
+
+  .studio-col pre {
     margin: 0;
-    padding: 0.95rem 1rem;
+    padding: 0.85rem 0.95rem;
     background: var(--code-bg);
     color: var(--code-ink);
-    border: 1px solid var(--code-border);
+    font-size: 0.76rem;
+    line-height: 1.52;
     overflow-x: auto;
+    flex: 1 1 auto;
+    min-height: 218px;
+  }
+  .col-action {
+    padding: 0.55rem 0.9rem;
+    background: var(--surface);
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .inline-action-btn {
     font-size: 0.79rem;
-    line-height: 1.54;
+    font-weight: 600;
+    padding: 0.28rem 0.65rem;
+    border-radius: 2px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-fg);
+    cursor: pointer;
+  }
+  .inline-action-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .col-metrics {
+    padding: 0.65rem 0.9rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    background: var(--sheet);
+  }
+  .col-metrics div { margin-bottom: 0.2rem; }
+  .col-metrics div:last-child { margin-bottom: 0; }
+  .col-metrics strong { color: var(--ink); }
+
+  @media (max-width: 980px) {
+    .ladder-strip { grid-template-columns: 1fr; }
+    .ladder-rung { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .ladder-rung:last-child { border-bottom: 0; }
+    .mobile-col-tabs { display: flex; }
+    .studio-columns { grid-template-columns: 1fr; }
+    .studio-col { display: none; border-right: 0; }
+    .studio-col.mob-active { display: flex; }
   }
 
   /* Scientific Tables & Results Explorer */
@@ -1094,7 +1334,7 @@
   <span class="c-key">"symbol"</span>: <span class="c-str">"tiktoken/core.py::Encoding.encode:FunctionDef"</span>,
   <span class="c-key">"status"</span>: <span class="c-str">"verified_pass"</span>
 }</code></pre>
-          <div class="insp-foot">Both agents seal identical snapshot Δ₁ = Δ₂ at the symmetric barrier (0/215 post-barrier conflicts).</div>
+          <div class="insp-foot">Both agents seal identical snapshot Δ₁ = Δ₂ at the symmetric barrier (0/215 post-barrier conflicts). <a href="#walkthrough">Try all 3 interactive experiments</a>.</div>
         </div>
 
         <div id="hero-mode-file" class="insp-pane">
@@ -1109,7 +1349,7 @@
 
 <span class="c-dim">// Free-form peer chat diverges from live AST state</span>
 <span class="c-del">"I finished core.py, please rebase" (stale prose note)</span></code></pre>
-          <div class="insp-foot">Vanilla Coop (33/100 conflicts) and STORM (45/100 conflicts) lose completed work at three-way git merge.</div>
+          <div class="insp-foot">Vanilla Coop (33/100 conflicts) and STORM (45/100 conflicts) lose completed work at three-way git merge. <a href="#walkthrough">Try all 3 interactive experiments</a>.</div>
         </div>
       </div>
     </div>
@@ -1324,122 +1564,68 @@
     </figure>
   </section>
 
-  <!-- CONCRETE CODE WALKTHROUGH -->
+  <!-- PROGRESSIVE WALKTHROUGH & INTERACTIVE 3-SCENARIO STUDIO -->
   <section id="walkthrough" class="block">
     <div class="block-head">
-      <h2>Concrete code walkthrough</h2>
-      <p>Tracing how two agents concurrently edit sibling methods in <code>tiktoken/core.py</code> from optimistic write admission to joint snapshot sealing without exchanging a single natural-language message.</p>
+      <h2>How agents stop stepping on each other</h2>
+      <p>Start with the core intuition in thirty seconds, then step through three everyday coding scenarios side by side across Vanilla Chat, Pre-Write Lock, and ZDEFC.</p>
     </div>
 
-    <div class="walkthrough">
-      <div class="wt-head">
-        <strong>Step-by-step execution trace on <code>tiktoken/core.py</code></strong>
-        <div class="wt-tabs" role="tablist" aria-label="Walkthrough steps">
-          <button class="wt-btn active" type="button" onclick="showWalkthrough(1, this)">1. Sibling AST-OCC splice</button>
-          <button class="wt-btn" type="button" onclick="showWalkthrough(2, this)">2. BOFCQ and swarm digest</button>
-          <button class="wt-btn" type="button" onclick="showWalkthrough(3, this)">3. Termite mold and barrier</button>
+    <div class="popsci-intro" role="region" aria-label="Plain-English intuition">
+      <p>
+        How do two AI teammates edit the same codebase without stepping on each other? Today's harnesses try two human habits: <strong>chatting nonstop</strong> (which drifts out of sync with the actual files) or <strong>locking the door</strong> (which leaves the second teammate waiting outside 97% of the time). Social insects (ants, fireflies, termites) never chat or lock doors; they coordinate solely by reading and updating the shared structure itself (<em>stigmergy</em>). ZDEFC brings that exact principle to code: the repository itself becomes the single source of truth.
+      </p>
+    </div>
+
+    <div class="ladder-strip" role="tablist" aria-label="Progressive walkthrough levels">
+      <button class="ladder-rung active" type="button" onclick="setStudioLevel(1)">
+        <span class="rung-k">Level 1: Same-file writing</span>
+        <strong>Which edit survives?</strong>
+        <span>Two methods in tiktoken/core.py, plus same-method guard</span>
+      </button>
+      <button class="ladder-rung" type="button" onclick="setStudioLevel(2)">
+        <span class="rung-k">Level 2: Cross-file awareness</span>
+        <strong>Which argument should I use?</strong>
+        <span>Renamed parameter across files and 1-hop dependency alerts</span>
+      </button>
+      <button class="ladder-rung" type="button" onclick="setStudioLevel(3)">
+        <span class="rung-k">Level 3: Joint submission and regression guard</span>
+        <strong>Are we submitting the same tree?</strong>
+        <span>$50 free shipping plus coupon regression caught before sealing</span>
+      </button>
+    </div>
+
+    <div class="studio" id="studio-root" role="region" aria-label="Interactive 3-Scenario Comparison Studio">
+      <div class="studio-top">
+        <strong id="studio-title" style="font-size:0.96rem;color:var(--ink);">Level 1: Which edit survives? (tiktoken/core.py)</strong>
+        <div class="studio-meta">
+          <span class="studio-badge">Illustrative replay</span>
+          <a href="#results">See real 935-episode results</a>
         </div>
       </div>
 
-      <div id="wt-1" class="wt-pane active">
-        <p class="wt-summary">
-          Both agents inspect <code>tiktoken/core.py</code> and edit different methods inside <code>class Encoding</code> without acquiring locks. Because <code>Encoding</code> hashes child bodies via <code>&lt;CHILD:c&gt;</code> placeholders, Agent 1's commit to <code>encode</code> leaves Agent 2's read version for sibling method <code>decode_batch</code> valid and splices cleanly in place.
-        </p>
-        <div class="code-split">
-          <div class="code-col">
-            <div class="code-col-head"><span>Agent 1 edits Encoding.encode</span><span class="state-ok">AST-OCC admitted</span></div>
-<pre><code><span class="c-dim"># Class shell hashes &lt;CHILD:encode&gt;, &lt;CHILD:decode_batch&gt;</span>
-<span class="c-key">class</span> Encoding:
-    <span class="c-key">def</span> encode(self, text: str, *, allowed_special=set(), ...):
-<span class="c-add">+       if transformers:</span>
-<span class="c-add">+           return self._encode_transformers(text)</span>
-        <span class="c-dim"># Checkpoints unit: tiktoken/core.py::Encoding.encode:FunctionDef</span>
-        <span class="c-dim"># Emits BOFCQ receipt and Ant pheromone (0-hop/1-hop)</span></code></pre>
-          </div>
-          <div class="code-col">
-            <div class="code-col-head"><span>Agent 2 edits Encoding.decode_batch</span><span class="state-info">Spliced in place</span></div>
-<pre><code><span class="c-dim"># Agent 2's read_version on decode_batch remains valid</span>
-<span class="c-key">class</span> Encoding:
-    <span class="c-key">def</span> decode_batch(self, batch: Sequence[Sequence[int]], ...):
-<span class="c-add">+       if self._use_parallel_pool(len(batch)):</span>
-<span class="c-add">+           return self._decode_parallel(batch, errors=errors)</span>
-        <span class="c-dim"># If Agent 2 had touched stale encode(), AST-OCC returns a</span>
-        <span class="c-dim"># ±30-line refresh_hint (101/101 resolved on Lite-100)</span></code></pre>
-          </div>
+      <div class="studio-controls">
+        <div class="stepper-group" aria-label="Turn controls">
+          <div id="studio-step-pills" style="display:flex;gap:0.35rem;flex-wrap:wrap;"></div>
+          <button class="nav-ctrl-btn" id="btn-prev" type="button" onclick="stepStudio(-1)">Previous</button>
+          <button class="nav-ctrl-btn" id="btn-next" type="button" onclick="stepStudio(1)">Next</button>
+          <button class="nav-ctrl-btn" id="btn-reset" type="button" onclick="resetStudio()">Reset</button>
         </div>
+        <div class="scenario-opts" id="studio-scenario-opts"></div>
       </div>
 
-      <div id="wt-2" class="wt-pane">
-        <p class="wt-summary">
-          At the start of Agent 2's next turn, the harness injects the Appendix-schema <strong>BOFCQ frontier packet</strong> (≤ 512 tokens) extracted from committed AST receipts, plus an Ant 1-hop alert and Firefly beacon if Agent 2's active neighborhood intersects <code>𝒩₁(encode)</code>.
-        </p>
-        <div class="code-split">
-          <div class="code-col">
-            <div class="code-col-head"><span>Turn-start BOFCQ JSON schema</span><span class="state-ok">≤ 512 tokens, Chat = 0</span></div>
-<pre><code>{
-  <span class="c-key">"partner_contract_frontier"</span>: [
-    {
-      <span class="c-key">"delta"</span>: <span class="c-str">"+    if transformers:\n+        return self._encode_transformers(text)"</span>,
-      <span class="c-key">"partner_submitted"</span>: false,
-      <span class="c-key">"passed"</span>: true,
-      <span class="c-key">"signature"</span>: <span class="c-str">"def encode(self, text: str, *, allowed_special=set(), ...)"</span>,
-      <span class="c-key">"status"</span>: <span class="c-str">"verified_pass"</span>,
-      <span class="c-key">"symbol"</span>: <span class="c-str">"tiktoken/core.py::Encoding.encode:FunctionDef"</span>
-    }
-  ],
-  <span class="c-key">"partner_modified_files"</span>: [<span class="c-str">"tiktoken/core.py"</span>],
-  <span class="c-key">"partner_status"</span>: <span class="c-str">"active"</span>
-}</code></pre>
-          </div>
-          <div class="code-col">
-            <div class="code-col-head"><span>Swarm-Feedback overlay (Ant and Firefly)</span><span class="state-info">Coupled neighborhoods only</span></div>
-<pre><code><span class="c-dim">// Ant 1-hop AST dependency signal (γ=0.5, ρ=0.9, θ_τ=0.4)</span>
-<span class="c-key">"pheromone_alerts"</span>: [
-  {
-    <span class="c-key">"source"</span>: <span class="c-str">"tiktoken/core.py::Encoding.encode"</span>,
-    <span class="c-key">"strength"</span>: 0.50, <span class="c-dim">// 1-hop neighbor (active Δt ≤ 2 turns)</span>
-    <span class="c-key">"relation"</span>: <span class="c-str">"1-hop AST caller/sibling closure"</span>
-  }
-],
-<span class="c-dim">// Firefly pulse (fires iff 𝒩₁(M₁) ∩ S₂ ≠ ∅, Kmax=2)</span>
-<span class="c-key">"firefly_beacon"</span>: {
-  <span class="c-key">"pulse"</span>: <span class="c-str">"1/2"</span>,
-  <span class="c-key">"tree_sig"</span>: <span class="c-str">"a94f3c1e8b02d741"</span>,
-  <span class="c-key">"coupled_view"</span>: <span class="c-str">"&lt;≤400-char live excerpt of Encoding.encode&gt;"</span>
-}</code></pre>
-          </div>
-        </div>
+      <div class="rule-banner" id="studio-rule-banner" style="display:none"></div>
+
+      <div class="mobile-col-tabs" role="tablist" aria-label="Switch harness column on mobile">
+        <button class="mob-col-btn active" type="button" onclick="setMobileCol('vanilla', this)">Vanilla Chat</button>
+        <button class="mob-col-btn" type="button" onclick="setMobileCol('lock', this)">Pre-Write Lock</button>
+        <button class="mob-col-btn" type="button" onclick="setMobileCol('zdefc', this)">ZDEFC</button>
       </div>
 
-      <div id="wt-3" class="wt-pane">
-        <p class="wt-summary">
-          Agent 1 passes public tests first and calls <code>submit</code>. Instead of sealing an early partial patch, the symmetric barrier suspends Agent 1 at zero token cost while Termite guards Agent 1's verified invariants against Agent 2's remaining edits. Once Agent 2 passes, both seal the identical joint tree.
-        </p>
-        <div class="code-split">
-          <div class="code-col">
-            <div class="code-col-head"><span>Agent 1 barrier deferral and Termite mold</span><span class="state-ok">0-token wait</span></div>
-<pre><code><span class="c-dim">// Agent 1 passes public suite at tree hash h₁</span>
-M_agent1 = &lt;owner: agent1, S₁, V₁, h₁, e₁, 𝒩₁(S₁)&gt;
-
-<span class="c-dim">// Agent 1 calls submit() before Agent 2 finishes:</span>
-<span class="c-key">submit</span>(agent1) -&gt; {
-  <span class="c-key">"sealed"</span>: false,
-  <span class="c-key">"deferred_barrier"</span>: true,
-  <span class="c-key">"reason"</span>: <span class="c-str">"waiting_for_partner_submission"</span>
-}</code></pre>
-          </div>
-          <div class="code-col">
-            <div class="code-col-head"><span>Agent 2 one-shot guard and joint seal</span><span class="state-info">Δ₁ = Δ₂ (0 conflicts)</span></div>
-<pre><code><span class="c-dim">// If Agent 2's coupled edit breaks V₁(T_t):</span>
-Guard(agent2, M_agent1, T_t):
-  1st failure -&gt; <span class="c-str">"termite_repair"</span> (block + ≤12 failing IDs)
-  2nd failure -&gt; <span class="c-str">"termite_warning"</span> (non-blocking pass-through)
-
-<span class="c-dim">// On Agent 2 submit() at joint snapshot T_{t'}:</span>
-Δ₁ = Δ₂ = diff(T₀, T_{t'})  <span class="c-dim">// Tree-hash cached 0.0s hit</span>
-<span class="c-add">// Result: 0 post-barrier merge conflicts across 215/215 pairs</span></code></pre>
-          </div>
-        </div>
+      <div class="studio-columns">
+        <div class="studio-col mob-active" id="col-vanilla"></div>
+        <div class="studio-col" id="col-lock"></div>
+        <div class="studio-col" id="col-zdefc"></div>
       </div>
     </div>
   </section>
@@ -2090,21 +2276,528 @@ function selectEpisode(ep, btn) {
   link.textContent = EPISODES[ep].linkText;
 }
 
+const studioState = {
+  level: 1,
+  step: 1,
+  mobileCol: 'vanilla',
+  sameMethod: false,
+  lockReleased: false,
+  unrelatedFile: false,
+  callArg: 'sep',
+  repairedSubtotal: false
+};
+
+const LEVEL_META = {
+  1: {
+    title: 'Level 1: Which edit survives? (tiktoken/core.py)',
+    steps: ['1. Read original', '2. Save A (encode)', '3. Save B']
+  },
+  2: {
+    title: 'Level 2: Which argument should I use? (format_row to export_csv)',
+    steps: ['1. Commit rename', "2. Start B's turn", "3. Run B's call"]
+  },
+  3: {
+    title: 'Level 3: Are we submitting the same tree? (cart checkout and shipping)',
+    steps: ['1. A passes and submits', '2. B adds coupon', '3. Integrate / repair']
+  }
+};
+
+function setStudioLevel(lv) {
+  studioState.level = lv;
+  studioState.step = 1;
+  studioState.lockReleased = false;
+  studioState.repairedSubtotal = false;
+  studioState.callArg = (lv === 2 ? 'sep' : 'sep');
+  document.querySelectorAll('.ladder-rung').forEach((el, idx) => {
+    el.classList.toggle('active', idx + 1 === lv);
+  });
+  renderStudio();
+}
+
+function setStudioStep(s) {
+  studioState.step = Math.max(1, Math.min(3, s));
+  renderStudio();
+}
+
+function stepStudio(delta) {
+  setStudioStep(studioState.step + delta);
+}
+
+function resetStudio() {
+  studioState.step = 1;
+  studioState.lockReleased = false;
+  studioState.sameMethod = false;
+  studioState.unrelatedFile = false;
+  studioState.callArg = 'sep';
+  studioState.repairedSubtotal = false;
+  renderStudio();
+}
+
+function setMobileCol(col, btn) {
+  studioState.mobileCol = col;
+  document.querySelectorAll('.mob-col-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['vanilla', 'lock', 'zdefc'].forEach(c => {
+    document.getElementById('col-' + c).classList.toggle('mob-active', c === col);
+  });
+}
+
+function toggleSameMethod(checked) {
+  studioState.sameMethod = checked;
+  renderStudio();
+}
+
+function releaseLockAndRetry() {
+  studioState.lockReleased = true;
+  studioState.step = 3;
+  renderStudio();
+}
+
+function toggleUnrelatedFile(checked) {
+  studioState.unrelatedFile = checked;
+  renderStudio();
+}
+
+function chooseCallArg(arg) {
+  studioState.callArg = arg;
+  if (studioState.step < 3) studioState.step = 3;
+  renderStudio();
+}
+
+function applySubtotalRepair() {
+  studioState.repairedSubtotal = true;
+  studioState.step = 3;
+  renderStudio();
+}
+
+function esc(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderColHTML(opts) {
+  const actHtml = opts.action ? `<div class="col-action"><span>${opts.actionNote || ''}</span>${opts.action}</div>` : '';
+  return `
+    <div class="col-head">
+      <strong>${opts.name}</strong>
+      <span class="col-tag ${opts.tagClass}">${opts.tag}</span>
+    </div>
+    <div class="col-status ${opts.statusClass}">${opts.status}</div>
+    <pre><code>${opts.code}</code></pre>
+    ${actHtml}
+    <div class="col-metrics">
+      <div><strong>${opts.m1Label}:</strong> ${opts.m1Val}</div>
+      <div><strong>${opts.m2Label}:</strong> ${opts.m2Val}</div>
+    </div>
+  `;
+}
+
+function buildLevel1Columns() {
+  const s = studioState.step;
+  const same = studioState.sameMethod;
+  const rel = studioState.lockReleased;
+  const targetB = same ? 'encode' : 'decode_batch';
+
+  // Vanilla Chat
+  let vCol;
+  if (s === 1) {
+    vCol = {
+      name: 'Vanilla Chat', tag: 'Cached copy', tagClass: 'info',
+      status: 'Both A and B read tiktoken/core.py at commit c0.', statusClass: 'info',
+      code: `# Snapshot c0 read by both A and B\nclass Encoding:\n    def encode(self, text):\n        return self._bpe(text)\n\n    def decode_batch(self, batch):\n        return [self.decode(x) for x in batch]`,
+      m1Label: 'Parallelism', m1Val: 'Both editing stale copies',
+      m2Label: 'Risk', m2Val: 'Whole-file write overwrites partner'
+    };
+  } else if (s === 2) {
+    vCol = {
+      name: 'Vanilla Chat', tag: 'A saves', tagClass: 'info',
+      status: 'A updates encode() and sends chat note; B still holds c0.', statusClass: 'info',
+      code: `<span class="c-dim"># Chat from A: "Updated core.py, please check"</span>\nclass Encoding:\n    def encode(self, text):\n<span class="c-add">+       if tr: return self._tr(text)</span>\n        return self._bpe(text)\n\n    def decode_batch(self, batch):  <span class="c-dim"># B still at c0</span>\n        return [self.decode(x) for x in batch]`,
+      m1Label: 'Chat sent', m1Val: '1 prose message (prose omits exact diff)',
+      m2Label: 'B view', m2Val: 'Still holding stale c0 whole-file buffer'
+    };
+  } else {
+    vCol = {
+      name: 'Vanilla Chat', tag: 'Lost edit', tagClass: 'bad',
+      status: `B saves ${targetB}() from c0 and wipes out A's new lines.`, statusClass: 'bad',
+      code: `class Encoding:\n    def encode(self, text):\n<span class="c-del">-       if tr: return self._tr(text)  # WIPED!</span>\n        return self._bpe(text)\n\n<span class="c-del">&lt;&lt;&lt;&lt;&lt; agent1 / ===== / &gt;&gt;&gt;&gt;&gt; agent2</span>\n    def ${targetB}(self, ...):\n<span class="c-add">+       # whole-file save drops partner edit</span>`,
+      m1Label: 'Outcome', m1Val: 'Merge conflict or silently dropped edit',
+      m2Label: 'Benchmark link', m2Val: '<a href="#results">33/100 Vanilla, 45/100 STORM conflicts</a>'
+    };
+  }
+
+  // Pre-Write Lock
+  let lCol;
+  if (s === 1) {
+    lCol = {
+      name: 'Pre-Write Lock', tag: 'A acquires lock', tagClass: 'warn',
+      status: 'A locks the entire tiktoken/core.py file before editing.', statusClass: 'warn',
+      code: `claim_intent(agent="A", file="tiktoken/core.py")\n-> ADMITTED (whole-file exclusive lease)\n\nclaim_intent(agent="B", file="tiktoken/core.py")\n-> DENIED (file locked by agent A)`,
+      m1Label: 'Parallelism', m1Val: 'B blocked at turn 1',
+      m2Label: 'Overhead', m2Val: 'Extra claim/inspect tool turns'
+    };
+  } else if (s === 2) {
+    lCol = {
+      name: 'Pre-Write Lock', tag: 'B waiting', tagClass: 'warn',
+      status: 'A edits encode(); B burns turns polling lock status.', statusClass: 'warn',
+      code: `<span class="c-dim"># Agent A holds lock and writes encode()</span>\n<span class="c-add">+ if transformers: return self._enc_tr(text)</span>\n\n<span class="c-dim"># Agent B idle loop:</span>\ninspect_claims("tiktoken/core.py")\n-> <span class="c-str">"Waiting for A to release lock..."</span>`,
+      m1Label: 'Parallelism', m1Val: 'Serialized (B idle)',
+      m2Label: 'Benchmark link', m2Val: '<a href="#results">96.7% episodes serialized under locks</a>'
+    };
+  } else if (!rel) {
+    lCol = {
+      name: 'Pre-Write Lock', tag: 'Blocked', tagClass: 'warn',
+      status: 'B is still waiting for A to release tiktoken/core.py.', statusClass: 'warn',
+      code: `edit_file(agent="B", fn="${targetB}")\n-> <span class="c-del">BLOCKED: Waiting for A to release</span>\n\n<span class="c-dim"># B cannot touch decode_batch() even though</span>\n<span class="c-dim"># it is a completely separate method.</span>`,
+      action: `<button class="inline-action-btn" type="button" onclick="releaseLockAndRetry()">Release and retry</button>`,
+      actionNote: 'Click to release A’s lease:',
+      m1Label: 'Parallelism', m1Val: '0% while locked',
+      m2Label: 'Token effect', m2Val: '<a href="#results">+78.2% tokens vs ZDEFC (18.1M vs 10.1M)</a>'
+    };
+  } else {
+    lCol = {
+      name: 'Pre-Write Lock', tag: 'Serial pass', tagClass: 'info',
+      status: 'A released lock; B re-reads whole file and saves serially.', statusClass: 'info',
+      code: `release_claim(agent="A", file="tiktoken/core.py")\nread_file(agent="B")  <span class="c-dim"># Re-read required</span>\nedit_file(agent="B", fn="${targetB}") -> SAVED\n\n<span class="c-dim"># Safe, but A and B never worked concurrently.</span>`,
+      action: `<span style="color:var(--accent);font-weight:600;">Lease released; B saved after re-reading</span>`,
+      m1Label: 'Parallelism', m1Val: 'Strict serial execution',
+      m2Label: 'Token cost', m2Val: 'High (+78.2% on Combined-30)'
+    };
+  }
+
+  // ZDEFC
+  let zCol;
+  if (s === 1) {
+    zCol = {
+      name: 'ZDEFC (Chat = 0)', tag: 'Lock-free', tagClass: 'good',
+      status: 'Class shell hashes &lt;CHILD:encode&gt; and &lt;CHILD:decode_batch&gt; separately.', statusClass: 'good',
+      code: `class Encoding:  <span class="c-dim"># hash tracks child slots independently</span>\n  <span class="c-key">&lt;CHILD:encode&gt;</span>       -> sha256: 4a19...\n  <span class="c-key">&lt;CHILD:decode_batch&gt;</span> -> sha256: 8c02...\n\n<span class="c-dim"># Both agents work immediately with 0 locks, 0 chat.</span>`,
+      m1Label: 'Parallelism', m1Val: 'Both active on same file',
+      m2Label: 'Peer chat', m2Val: '0 tokens'
+    };
+  } else if (s === 2) {
+    zCol = {
+      name: 'ZDEFC (Chat = 0)', tag: 'A committed', tagClass: 'good',
+      status: 'A commits encode(); decode_batch() hash stays untouched.', statusClass: 'good',
+      code: `class Encoding:\n  def encode(self, text):\n<span class="c-add">+   if tr: return self._tr(text)</span>\n  <span class="c-key">&lt;CHILD:encode&gt;</span>       -> sha256: <span class="c-add">d7f3 (updated)</span>\n  <span class="c-key">&lt;CHILD:decode_batch&gt;</span> -> sha256: 8c02 <span class="c-dim">(unchanged!)</span>`,
+      m1Label: 'B readiness', m1Val: same ? 'Hold stale encode() hash' : 'decode_batch() hash still valid',
+      m2Label: 'Peer chat', m2Val: '0 tokens (BOFCQ digest queued)'
+    };
+  } else if (!same) {
+    zCol = {
+      name: 'ZDEFC (Chat = 0)', tag: 'Clean splice', tagClass: 'good',
+      status: 'Child-masked AST-OCC splices B into decode_batch() in place.', statusClass: 'good',
+      code: `class Encoding:\n  def encode(self, text):\n<span class="c-add">+   if tr: return self._tr(text)</span>\n\n  def decode_batch(self, batch):\n<span class="c-add">+   if self._pool(batch): return self._par(batch)</span>\n<span class="c-dim"># 0 locks, 0 chat, both methods preserved</span>`,
+      m1Label: 'Outcome', m1Val: 'Clean splice, 0 merge conflicts',
+      m2Label: 'Benchmark link', m2Val: '<a href="#results">40.0% StrictPass, 0/215 conflicts</a>'
+    };
+  } else {
+    zCol = {
+      name: 'ZDEFC (Chat = 0)', tag: 'Stale guard', tagClass: 'info',
+      status: 'B targeted stale encode(); AST-OCC blocks overwrite and sends refresh_hint.', statusClass: 'info',
+      code: `edit_file(agent="B", fn="encode")\n-> <span class="c-str">REJECTED (stale key: Encoding.encode)</span>\n\n<span class="c-key">"refresh_hint"</span>: {\n  <span class="c-key">"window"</span>: <span class="c-str">"±30 lines around Encoding.encode"</span>,\n  <span class="c-key">"live"</span>: <span class="c-str">"+ if tr: return self._tr(text)"</span>\n}`,
+      m1Label: 'Safety', m1Val: 'Zero lost edits (101/101 Lite-100 fixed locally)',
+      m2Label: 'Control check', m2Val: '<a href="#results">72 local rejections in File-OCC-Base</a>'
+    };
+  }
+
+  return [vCol, lCol, zCol];
+}
+
+function buildLevel2Columns() {
+  const s = studioState.step;
+  const unrel = studioState.unrelatedFile;
+  const arg = studioState.callArg;
+  const bFile = unrel ? 'receipts/write_log.py' : 'receipts/export_csv.py';
+
+  // Vanilla Chat
+  let vCol;
+  if (s === 1) {
+    vCol = {
+      name: 'Vanilla Chat', tag: 'Chat drifts', tagClass: 'warn',
+      status: 'A chatted "use sep" earlier, then actually committed delimiter.', statusClass: 'warn',
+      code: `<span class="c-dim"># Old chat message from A (never updated):</span>\n<span class="c-str">"Hey B, pass sep=',' to format_row()."</span>\n\n<span class="c-dim"># Actual code A commits to receipts/format.py:</span>\ndef format_row(items, *, <span class="c-add">delimiter=","</span>):\n    return delimiter.join(items)`,
+      m1Label: 'Truth gap', m1Val: 'Chat says sep, code expects delimiter',
+      m2Label: 'B awareness', m2Val: 'Relies on stale chat prose'
+    };
+  } else if (s === 2) {
+    vCol = {
+      name: 'Vanilla Chat', tag: 'No digest', tagClass: 'warn',
+      status: `B opens ${bFile}; chat history still points to sep.`, statusClass: 'warn',
+      code: `<span class="c-dim"># B's prompt context at turn start:</span>\npartner_chat: "Hey B, pass sep=',' to format_row()"\n\n<span class="c-dim"># No automatic AST signature digest delivered.</span>\n<span class="c-dim"># B drafts call using stale chat name...</span>`,
+      m1Label: 'Signal type', m1Val: 'Instruction-mediated (stale prose)',
+      m2Label: 'Click to test', m2Val: 'Choose sep or delimiter above'
+    };
+  } else {
+    const failed = (arg === 'sep');
+    vCol = {
+      name: 'Vanilla Chat',
+      tag: (unrel ? 'No call' : failed ? 'TypeError' : 'Lucky guess'),
+      tagClass: (unrel ? 'info' : failed ? 'bad' : 'good'),
+      status: unrel
+        ? 'B edits write_log.py (does not call format_row).'
+        : failed
+        ? 'B trusted chat and called format_row(items, sep=",") -> crash.'
+        : 'Only works if B ignores chat and guesses delimiter=",". ',
+      statusClass: (unrel ? 'info' : failed ? 'bad' : 'good'),
+      code: unrel
+        ? `# receipts/write_log.py\ndef write_log(msg):\n    log.append(f"[ok] {msg}")\n# No dependency on format_row`
+        : failed
+        ? `format_row(items, <span class="c-del">sep=","</span>)\n\n<span class="c-del">TypeError: format_row() got an unexpected\nkeyword argument 'sep'</span>`
+        : `format_row(items, <span class="c-add">delimiter=","</span>)\n# -> "a,b,c" (manual override of chat)`,
+      m1Label: 'Failure mode', m1Val: 'Prose drifts from committed code',
+      m2Label: 'See paper', m2Val: '<a href="#theory">Instruction- vs. artifact-mediated</a>'
+    };
+  }
+
+  // Pre-Write Lock
+  let lCol;
+  if (s === 1) {
+    lCol = {
+      name: 'Pre-Write Lock', tag: 'Lease only', tagClass: 'info',
+      status: 'A claims format.py, commits delimiter, and releases lease.', statusClass: 'info',
+      code: `claim_intent("receipts/format.py") -> ADMITTED\ndef format_row(items, *, delimiter=","): ...\nrelease_claim("receipts/format.py") -> DONE`,
+      m1Label: 'Shared metadata', m1Val: 'File ownership status only',
+      m2Label: 'Signature sent', m2Val: 'None'
+    };
+  } else if (s === 2) {
+    lCol = {
+      name: 'Pre-Write Lock', tag: 'No signature', tagClass: 'warn',
+      status: `B sees ${bFile} is free, but gets no parameter digest for format_row.`, statusClass: 'warn',
+      code: `inspect_claims()\n-> { "receipts/format.py": "unlocked" }\n\n<span class="c-dim"># Lease log tells WHO locked WHAT,</span>\n<span class="c-dim"># not what signature changed inside.</span>`,
+      m1Label: 'Signal type', m1Val: 'Lock status + manual peer chat',
+      m2Label: 'Risk', m2Val: 'B must re-read files or guess'
+    };
+  } else {
+    const failed = (arg === 'sep');
+    lCol = {
+      name: 'Pre-Write Lock',
+      tag: (unrel ? 'No call' : failed ? 'TypeError' : 'Passed'),
+      tagClass: (unrel ? 'info' : failed ? 'bad' : 'good'),
+      status: unrel
+        ? 'B writes write_log.py cleanly under lock.'
+        : failed
+        ? 'Locks prevented write collision, not stale sep="," call.'
+        : 'Passes once B re-reads format.py and switches to delimiter.',
+      statusClass: (unrel ? 'info' : failed ? 'bad' : 'good'),
+      code: unrel
+        ? `claim_intent("receipts/write_log.py") -> OK\ndef write_log(msg): ...`
+        : failed
+        ? `format_row(items, <span class="c-del">sep=","</span>)\n<span class="c-del">TypeError: unexpected keyword argument 'sep'</span>`
+        : `read_file("receipts/format.py") <span class="c-dim"># extra turn</span>\nformat_row(items, <span class="c-add">delimiter=","</span>) <span class="c-add"># OK</span>`,
+      m1Label: 'Lesson', m1Val: 'Locks guard files, not API drift',
+      m2Label: 'Token cost', m2Val: 'Re-reads + chat inflate tokens (+78.2%)'
+    };
+  }
+
+  // ZDEFC
+  let zCol;
+  if (s === 1) {
+    zCol = {
+      name: 'ZDEFC (Chat = 0)', tag: 'Receipt emitted', tagClass: 'good',
+      status: 'A commits format.py; BOFCQ records the new signature automatically.', statusClass: 'good',
+      code: `def format_row(items, *, <span class="c-add">delimiter=","</span>):\n    return delimiter.join(items)\n\n<span class="c-dim">// Machine-extracted receipt (0 chat):</span>\n<span class="c-key">"symbol"</span>: <span class="c-str">"format.py::format_row"</span>`,
+      m1Label: 'Truth source', m1Val: 'Committed AST signature',
+      m2Label: 'Peer chat', m2Val: '0 tokens'
+    };
+  } else if (s === 2) {
+    zCol = {
+      name: 'ZDEFC (Chat = 0)',
+      tag: unrel ? 'Digest only' : 'BOFCQ + Ant',
+      tagClass: unrel ? 'info' : 'good',
+      status: unrel
+        ? 'Unrelated write_log.py receives BOFCQ digest; 1-hop Ant alert stays silent.'
+        : 'export_csv.py receives BOFCQ signature + 1-hop Ant alert (export_csv -> format_row).',
+      statusClass: unrel ? 'info' : 'good',
+      code: unrel
+        ? `<span class="c-dim">// Turn-start BOFCQ digest (≤512 tok):</span>\n<span class="c-key">"signature"</span>: <span class="c-str">"def format_row(items, *, delimiter=',')"</span>\n\n<span class="c-dim">// write_log.py has NO edge to format_row:</span>\n<span class="c-key">"pheromone_alerts"</span>: [] <span class="c-dim">(hidden: unrelated file)</span>`
+        : `<span class="c-dim">// Turn-start BOFCQ digest (≤512 tok):</span>\n<span class="c-key">"signature"</span>: <span class="c-str">"def format_row(items, *, delimiter=',')"</span>\n\n<span class="c-dim">// 1-hop AST dependency edge active:</span>\n<span class="c-key">"pheromone_alerts"</span>: [<span class="c-add">"export_csv -> format_row (τ=0.50)"</span>]`,
+      m1Label: 'What changed', m1Val: 'BOFCQ always shows compact signature',
+      m2Label: 'Affects me?', m2Val: unrel ? 'No (Ant stays quiet)' : 'Yes (Ant highlights 1-hop caller)'
+    };
+  } else {
+    const failed = (arg === 'sep');
+    zCol = {
+      name: 'ZDEFC (Chat = 0)',
+      tag: unrel ? 'Unrelated OK' : failed ? 'Caught early' : 'First-try pass',
+      tagClass: unrel ? 'good' : failed ? 'bad' : 'good',
+      status: unrel
+        ? 'write_log.py completes with zero distraction from unrelated alerts.'
+        : failed
+        ? 'Calling sep="," fails; BOFCQ digest already shows delimiter=",". '
+        : 'B wires delimiter="," on the first edit with zero extra file reads.',
+      statusClass: unrel ? 'good' : failed ? 'bad' : 'good',
+      code: unrel
+        ? `# receipts/write_log.py\ndef write_log(msg): log.append(msg)\n<span class="c-add"># Passed cleanly (Ant kept distraction at 0)</span>`
+        : failed
+        ? `format_row(items, <span class="c-del">sep=","</span>) -> <span class="c-del">TypeError</span>\n<span class="c-dim"># BOFCQ already showed: delimiter=","</span>`
+        : `# receipts/export_csv.py\nreturn [\n  format_row(r, <span class="c-add">delimiter=","</span>)\n  for r in rows\n]\n<span class="c-add"># Passed on first run; 0 re-read turns</span>`,
+      m1Label: 'Token impact', m1Val: '<a href="#results">-9.0% fewer tokens vs w/o Ant</a>',
+      m2Label: 'Benchmark link', m2Val: '<a href="#results">+2 net pairs on dspy and jinja</a>'
+    };
+  }
+
+  return [vCol, lCol, zCol];
+}
+
+function buildLevel3Columns() {
+  const s = studioState.step;
+  const fixed = studioState.repairedSubtotal;
+
+  // Vanilla Chat
+  let vCol;
+  if (s === 1) {
+    vCol = {
+      name: 'Vanilla Chat', tag: 'A seals early', tagClass: 'info',
+      status: 'A passes shipping test at snapshot T1 and seals patch Δ1 early.', statusClass: 'info',
+      code: `def shipping_fee(total):\n    return 0 if total >= 50 else 5\n\ntest_free_shipping_over_50(subtotal=55) -> <span class="c-add">PASS</span>\n<span class="c-dim"># A seals Δ1 immediately before B finishes</span>`,
+      m1Label: 'Snapshot', m1Val: 'A seals T1 (incomplete tree)',
+      m2Label: 'Coordination', m2Val: 'A sends "submitted!" in chat'
+    };
+  } else if (s === 2) {
+    vCol = {
+      name: 'Vanilla Chat', tag: 'B seals Δ2', tagClass: 'warn',
+      status: 'B applies $10 coupon before shipping, lowering total to $45, and seals Δ2.', statusClass: 'warn',
+      code: `def checkout(cart, coupon=10):\n    cart.total = cart.subtotal - coupon  <span class="c-del"># 55-10 = 45</span>\n    return cart.total + shipping_fee(cart.total)\n\n<span class="c-dim"># B seals Δ2 independently on its own branch</span>`,
+      m1Label: 'Snapshot', m1Val: 'Δ1 != Δ2 (two divergent patches)',
+      m2Label: 'Regression check', m2Val: 'None across combined patch'
+    };
+  } else {
+    vCol = {
+      name: 'Vanilla Chat', tag: 'Regression / clash', tagClass: 'bad',
+      status: 'Offline 3-way merge hits conflict or fails shipping acceptance rule.', statusClass: 'bad',
+      code: `checkout(subtotal=55, coupon=10)\n-> shipping_fee(45) = <span class="c-del">$5 (broken!)</span>\n\n<span class="c-del">FAIL test_free_shipping_over_50:\nexpected $0 shipping, got $5</span>`,
+      m1Label: 'Integration', m1Val: 'Divergent patches Δ1 vs Δ2',
+      m2Label: 'Outcome', m2Val: '<a href="#results">Fails StrictPass</a>'
+    };
+  }
+
+  // Pre-Write Lock
+  let lCol;
+  if (s === 1) {
+    lCol = {
+      name: 'Pre-Write Lock', tag: 'A locks & seals', tagClass: 'info',
+      status: 'A locks cart.py, passes its shipping test, releases lease, and submits.', statusClass: 'info',
+      code: `claim_intent("cart.py") -> ADMITTED\ndef shipping_fee(total): return 0 if total >= 50 else 5\nrelease_claim("cart.py") -> A submits Δ1`,
+      m1Label: 'Parallelism', m1Val: 'B waited for A',
+      m2Label: 'Guard', m2Val: 'No cross-agent regression guard'
+    };
+  } else if (s === 2) {
+    lCol = {
+      name: 'Pre-Write Lock', tag: 'B overwrites invariant', tagClass: 'warn',
+      status: 'B acquires cart.py after A submits and applies coupon before shipping.', statusClass: 'warn',
+      code: `claim_intent("cart.py") -> ADMITTED\ndef checkout(cart, coupon=10):\n    cart.total = cart.subtotal - coupon  <span class="c-del"># 45</span>\n    return cart.total + shipping_fee(cart.total)`,
+      m1Label: 'Snapshot', m1Val: 'A sealed early; B edits post-submit',
+      m2Label: 'Test scope', m2Val: 'B only runs coupon unit test'
+    };
+  } else {
+    lCol = {
+      name: 'Pre-Write Lock', tag: 'Missed bug', tagClass: 'bad',
+      status: 'Write locks kept edits serial, yet missed the joint shipping regression.', statusClass: 'bad',
+      code: `checkout(subtotal=55, coupon=10)\n-> shipping_fee(45) = <span class="c-del">$5</span>\n\n<span class="c-del">FAIL test_free_shipping_over_50:\nexpected $0 shipping, got $5</span>`,
+      m1Label: 'Outcome', m1Val: 'Serialized execution + broken invariant',
+      m2Label: 'Why', m2Val: 'No symmetric barrier or regression mold'
+    };
+  }
+
+  // ZDEFC
+  let zCol;
+  if (s === 1) {
+    zCol = {
+      name: 'ZDEFC (Chat = 0)', tag: 'Barrier wait (0 tok)', tagClass: 'info',
+      status: 'A passes test_free_shipping_over_50, waits at barrier at 0 tokens/turn, and arms Termite Mold.', statusClass: 'info',
+      code: `submit(A) -> <span class="c-key">deferred_barrier: true</span> <span class="c-dim">(0 tok/turn)</span>\n\n<span class="c-dim"># Termite Living Test Mold freezes A's passing check:</span>\n<span class="c-add">guard: test_free_shipping_over_50</span>\n<span class="c-dim"># Waiting for B to reach joint snapshot</span>`,
+      m1Label: 'A token cost', m1Val: '0 tokens/turn while waiting',
+      m2Label: 'Tree seal', m2Val: 'Deferred until both pass together'
+    };
+  } else if (s === 2 && !fixed) {
+    zCol = {
+      name: 'ZDEFC (Chat = 0)', tag: 'Termite caught!', tagClass: 'warn',
+      status: 'B applies coupon to total=45; Termite Mold immediately catches expected $0, got $5.', statusClass: 'warn',
+      code: `def checkout(cart, coupon=10):\n    cart.total = cart.subtotal - coupon  <span class="c-del"># 45</span>\n    return cart.total + shipping_fee(cart.total)\n\n<span class="c-str">TERMITE REPAIR (1-shot prompt):</span>\n<span class="c-del">test_free_shipping_over_50: expected $0, got $5</span>`,
+      action: `<button class="inline-action-btn" type="button" onclick="applySubtotalRepair()">Use original subtotal</button>`,
+      actionNote: '1-shot repair:',
+      m1Label: 'Guard', m1Val: 'Caught before sealing (never deadlocks)',
+      m2Label: 'Fallback', m2Val: 'Degrades to warning after 1 repair turn'
+    };
+  } else {
+    zCol = {
+      name: 'ZDEFC (Chat = 0)', tag: 'Joint seal (0 confl)', tagClass: 'good',
+      status: 'B uses original subtotal ($55 >= $50), hits 0.0s tree-hash cache, and both seal identical tree.', statusClass: 'good',
+      code: `def checkout(cart, coupon=10):\n    cart.total = cart.subtotal - coupon  <span class="c-add"># 45</span>\n    ship = shipping_fee(<span class="c-add">cart.subtotal</span>)  <span class="c-add"># $0!</span>\n    return cart.total + ship\n\n<span class="c-add">tree_hash_cache: 0.0s hit\nΔ1 = Δ2 = sha256:9f4c2e8a</span>`,
+      action: fixed ? `<span style="color:var(--diff-add);font-weight:600;">1-shot repair applied; both tests pass</span>` : '',
+      m1Label: 'Sealed tree', m1Val: 'Identical Δ1 = Δ2 (sha256: 9f4c2e8a)',
+      m2Label: 'Benchmark link', m2Val: '<a href="#results">0/215 conflicts, 35/100 normal submit</a>'
+    };
+  }
+
+  return [vCol, lCol, zCol];
+}
+
+function renderStudio() {
+  const lv = studioState.level;
+  const s = studioState.step;
+  const meta = LEVEL_META[lv];
+
+  document.getElementById('studio-title').textContent = meta.title;
+  document.getElementById('btn-prev').disabled = (s <= 1);
+  document.getElementById('btn-next').disabled = (s >= 3);
+
+  // Step pills
+  const pillsEl = document.getElementById('studio-step-pills');
+  pillsEl.innerHTML = meta.steps.map((lbl, idx) => {
+    const num = idx + 1;
+    return `<button class="step-pill ${num === s ? 'active' : ''}" type="button" onclick="setStudioStep(${num})">${lbl}</button>`;
+  }).join('');
+
+  // Scenario-specific options
+  const optsEl = document.getElementById('studio-scenario-opts');
+  const ruleEl = document.getElementById('studio-rule-banner');
+
+  if (lv === 1) {
+    ruleEl.style.display = 'none';
+    optsEl.innerHTML = `
+      <label class="ctrl-check">
+        <input type="checkbox" id="chk-same-method" ${studioState.sameMethod ? 'checked' : ''} onchange="toggleSameMethod(this.checked)"/>
+        Edit the same method (encode)
+      </label>
+    `;
+  } else if (lv === 2) {
+    ruleEl.style.display = 'none';
+    optsEl.innerHTML = `
+      <div class="ctrl-btn-group">
+        <span>Run call as B:</span>
+        <button class="choice-btn ${studioState.callArg === 'sep' ? 'active' : ''}" type="button" onclick="chooseCallArg('sep')">Call with sep=","</button>
+        <button class="choice-btn ${studioState.callArg === 'delimiter' ? 'active' : ''}" type="button" onclick="chooseCallArg('delimiter')">Call with delimiter=","</button>
+      </div>
+      <label class="ctrl-check">
+        <input type="checkbox" id="chk-unrelated-file" ${studioState.unrelatedFile ? 'checked' : ''} onchange="toggleUnrelatedFile(this.checked)"/>
+        Switch B to unrelated file (write_log)
+      </label>
+    `;
+  } else {
+    ruleEl.style.display = 'block';
+    ruleEl.innerHTML = '<strong>Acceptance rule:</strong> Free shipping applies when original subtotal &gt;= $50, even if a coupon lowers checkout to $45.';
+    optsEl.innerHTML = `
+      <button class="choice-btn ${studioState.repairedSubtotal ? 'active' : ''}" type="button" onclick="applySubtotalRepair()">Use original subtotal</button>
+    `;
+  }
+
+  let cols;
+  if (lv === 1) cols = buildLevel1Columns();
+  else if (lv === 2) cols = buildLevel2Columns();
+  else cols = buildLevel3Columns();
+
+  document.getElementById('col-vanilla').innerHTML = renderColHTML(cols[0]);
+  document.getElementById('col-lock').innerHTML = renderColHTML(cols[1]);
+  document.getElementById('col-zdefc').innerHTML = renderColHTML(cols[2]);
+}
+
 function showTab(id, btn) {
   ['lite', 'repos', 'ood', 'c30', 'ablation'].forEach(k => {
     const el = document.getElementById('tab-' + k);
     if (el) el.classList.toggle('active', k === id);
   });
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-}
-
-function showWalkthrough(step, btn) {
-  [1, 2, 3].forEach(k => {
-    const el = document.getElementById('wt-' + k);
-    if (el) el.classList.toggle('active', k === step);
-  });
-  document.querySelectorAll('.wt-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
 
@@ -2240,6 +2933,12 @@ function cycleTheme() {
     'Theme: ' + mode.charAt(0).toUpperCase() + mode.slice(1);
 }
 
+const initLevel = Number(new URLSearchParams(window.location.search).get('level'));
+if ([1, 2, 3].includes(initLevel)) {
+  setStudioLevel(initLevel);
+} else {
+  renderStudio();
+}
 renderRepos();
 </script>
 </body>

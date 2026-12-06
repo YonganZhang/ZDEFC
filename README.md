@@ -28,6 +28,8 @@
 <img src="assets/overview.svg" alt="ZDEFC Closed-Loop Environmental Coordination Banner" width="98%"/>
 </div>
 
+> **In plain English:** How do two AI teammates edit the same codebase without stepping on each other? Today's harnesses either have agents chat nonstop (which drifts out of sync with actual files) or lock files (leaving the partner waiting 97% of the time); inspired by social insects (ants, fireflies, termites), **ZDEFC** turns the shared repository itself into the single source of truth with zero peer chat and zero pre-write locks.
+
 ---
 
 <a id="videos"></a>
@@ -71,7 +73,13 @@ Adding a second coding agent to a shared repository routinely scores below a sin
 
 <a id="walkthrough"></a>
 
-## How ZDEFC Works: Concrete Code Walkthrough
+## How ZDEFC Works: Three Progressive Scenarios
+
+Walk through each layer from simplest to deepest in the [Interactive 3-Scenario Comparison Studio](https://yonganzhang.github.io/ZDEFC/#walkthrough):
+
+- **Level 1: [Which edit survives?](https://yonganzhang.github.io/ZDEFC/?level=1#walkthrough)** Two teammates edit sibling methods in `tiktoken/core.py` (with a toggle for same-method collisions): Vanilla Chat wipes out partner code, Pre-Write Lock blocks the second agent, and ZDEFC splices both cleanly in place.
+- **Level 2: [Which argument should I use?](https://yonganzhang.github.io/ZDEFC/?level=2#walkthrough)** Agent A renames a parameter across files (`format_row` -> `export_csv`): old chat causes a `TypeError`, whereas ZDEFC delivers a bounded `BOFCQ` signature digest plus a 1-hop Ant alert only when files depend on the change.
+- **Level 3: [Are we submitting the same tree?](https://yonganzhang.github.io/ZDEFC/?level=3#walkthrough)** Agent A passes a `$50` free-shipping test and submits early while Agent B applies a `$10` coupon: ZDEFC holds A at a 0-token symmetric barrier and triggers Termite's 1-shot regression repair before sealing one identical snapshot.
 
 <div align="center">
 <img src="assets/walkthrough.svg" alt="ZDEFC Concrete Code Walkthrough: Sibling AST-OCC, BOFCQ Digest, and Symmetric Barrier" width="98%"/>
