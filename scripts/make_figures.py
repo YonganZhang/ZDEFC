@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Generate the pure-CSS animated SVG figures for the ZDEFC README and website.
+"""Generate pure-CSS animated SVG figures with embedded Plus Jakarta Sans & JetBrains Mono.
 
-    assets/overview.svg          (& docs/assets/overview.svg) how a ZDEFC episode works
-    assets/walkthrough.svg       three real coding clashes: sibling splice, renamed arg, coupled tests
-    assets/results_frontier.svg  935-episode outcomes, efficiency frontier, and 12-repository map
+Outputs:
+    assets/overview.svg          (& docs/assets/overview.svg) 13-node ZDEFC Harness flowchart
+    assets/walkthrough.svg       three real coding clashes (one keyword / token per node)
+    assets/results_frontier.svg  935-episode outcomes, holdout/vendor audit, and 12-repo map
+    assets/badge_*.svg           crisp vector badges
 
-Uses CSS @keyframes on one shared timeline per figure (zero <script>, zero SMIL) so GitHub
-renders smooth motion inside <img> tags across both light and dark themes. Palette uses
-scholarly deep teal (#0E7490), warm caramel (#A64B2A), and soft mint/forest (#137333 / #E6F4EA).
+Rules enforced:
+- Base64-embedded WOFF2 @font-face (Plus Jakarta Sans + JetBrains Mono) -> zero ugly fallback
+- One keyword (1-2 words max) per flowchart node -> zero multi-line prose stuffed in boxes
+- Minimal periphery (Agent 1, Agent 2, Joint Seal) + rich 10-node ZDEFC Harness Core
+- Single-clock pure-CSS @keyframes (zero <script>, zero SMIL) + light/dark + reduced-motion
 """
 from __future__ import annotations
 
+import base64
 import json
 import shutil
 from pathlib import Path
@@ -18,40 +23,98 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "data" / "figure_data.json").read_text(encoding="utf-8"))
 
-FONT = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif"
-MONO = "'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+SANS_WOFF2 = base64.b64encode(
+    (ROOT / "docs" / "assets" / "fonts" / "plus-jakarta-sans-latin.woff2").read_bytes()
+).decode("ascii")
+MONO_WOFF2 = base64.b64encode(
+    (ROOT / "docs" / "assets" / "fonts" / "jetbrains-mono-latin.woff2").read_bytes()
+).decode("ascii")
 
-THEME = f"""
+FONT_SANS = "'ZdefcSans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif"
+FONT_MONO = "'ZdefcMono', 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace"
+
+BASE_CSS = f"""
+  @font-face {{
+    font-family: 'ZdefcSans';
+    src: url('data:font/woff2;base64,{SANS_WOFF2}') format('woff2');
+    font-weight: 400 800;
+    font-style: normal;
+  }}
+  @font-face {{
+    font-family: 'ZdefcMono';
+    src: url('data:font/woff2;base64,{MONO_WOFF2}') format('woff2');
+    font-weight: 400 700;
+    font-style: normal;
+  }}
   :root {{
-    --bg: #ffffff; --card: #f7f9fa; --line: #d5dde3; --text: #1c2228; --muted: #5a6672; --faint: #edf1f4;
-    --grid: #eef2f5;
-    --teal: #0e7490; --teal-soft: #e3f3f7;
-    --caramel: #a64b2a; --caramel-soft: #fdf0ea;
-    --mint: #137333; --mint-soft: #e6f4ea;
-    --bad: #c5221f; --bad-soft: #fce8e6;
-    --other: #94a3b8;
+    --bg: #ffffff;
+    --surface: #f6f8fa;
+    --stage: #f8fafc;
+    --card: #ffffff;
+    --line: #d4dee7;
+    --line-strong: #94a3b8;
+    --text: #182026;
+    --muted: #64748b;
+    --faint: #e8eef3;
+    --teal: #0e7490;
+    --teal-soft: #e4f4f8;
+    --teal-rim: #7dd3fc;
+    --caramel: #a64b2a;
+    --caramel-soft: #fdf0ea;
+    --mint: #137333;
+    --mint-soft: #e6f4ea;
+    --bad: #c5221f;
+    --bad-soft: #fce8e6;
+    --agent-bg: #f1f5f9;
+    --agent-stroke: #64748b;
   }}
   @media (prefers-color-scheme: dark) {{
     :root {{
-      --bg: #0d1117; --card: #161b22; --line: #30363d; --text: #e6edf3; --muted: #9198a1; --faint: #21262d;
-      --grid: #1c222b;
-      --teal: #38bdf8; --teal-soft: #112a38;
-      --caramel: #fb923c; --caramel-soft: #362013;
-      --mint: #4ade80; --mint-soft: #122d1e;
-      --bad: #f87171; --bad-soft: #3b1618;
-      --other: #64748b;
+      --bg: #0d1117;
+      --surface: #131922;
+      --stage: #161d27;
+      --card: #1b2330;
+      --line: #303946;
+      --line-strong: #64748b;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --faint: #212833;
+      --teal: #38bdf8;
+      --teal-soft: #102a3a;
+      --teal-rim: #0284c7;
+      --caramel: #fb923c;
+      --caramel-soft: #362013;
+      --mint: #4ade80;
+      --mint-soft: #122d1e;
+      --bad: #f87171;
+      --bad-soft: #3b1618;
+      --agent-bg: #1c2430;
+      --agent-stroke: #8b949e;
     }}
   }}
-  text {{ font-family: {FONT}; fill: var(--text); }}
-  .mono {{ font-family: {MONO}; }}
+  text {{ font-family: {FONT_SANS}; fill: var(--text); }}
+  .mono {{ font-family: {FONT_MONO}; }}
   .muted {{ fill: var(--muted); }}
-  .card {{ fill: var(--card); stroke: var(--line); stroke-width: 1.2; }}
-  .line {{ stroke: var(--line); stroke-width: 1.5; fill: none; }}
-  .arrow {{ stroke: var(--muted); stroke-width: 1.6; fill: none; marker-end: url(#head); }}
+  @keyframes flowDash {{
+    from {{ stroke-dashoffset: 36; }}
+    to {{ stroke-dashoffset: 0; }}
+  }}
+  .flow {{
+    stroke-dasharray: 5 4;
+    animation: flowDash 1.5s linear infinite;
+  }}
+  .flow-slow {{
+    stroke-dasharray: 5 5;
+    animation: flowDash 2.25s linear infinite;
+  }}
   @media (prefers-reduced-motion: reduce) {{
-    * {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
+    * {{ animation: none !important; }}
   }}
 """
+
+
+def esc(s: str) -> str:
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
 class Timeline:
@@ -63,597 +126,526 @@ class Timeline:
         self.rules: list[str] = []
         self.count = 0
 
-    def pct(self, seconds: float) -> str:
-        return f"{max(0.0, min(100.0, 100.0 * seconds / self.cycle)):.3f}%"
+    def pct(self, sec: float) -> str:
+        return f"{max(0.0, min(100.0, 100.0 * sec / self.cycle)):.2f}%"
 
-    def anim(self, frames: list[tuple[float, str]], extra: str = "") -> str:
+    def pulse(self, start: float, end: float, peak_opacity: str = "1", base_opacity: str = "0.88") -> str:
         self.count += 1
         name = f"{self.prefix}{self.count}"
-        frames = sorted(frames, key=lambda f: f[0])
-        body = " ".join(f"{self.pct(t)} {{ {css} }}" for t, css in frames)
+        fade = 0.25
+        pts = [
+            (0.0, f"opacity:{base_opacity}; transform:scale(1)"),
+            (max(0.0, start - 0.01), f"opacity:{base_opacity}; transform:scale(1)"),
+            (min(self.cycle, start + fade), f"opacity:{peak_opacity}; transform:scale(1.028)"),
+            (min(self.cycle, end), f"opacity:{peak_opacity}; transform:scale(1.028)"),
+            (min(self.cycle, end + fade), f"opacity:{base_opacity}; transform:scale(1)"),
+            (self.cycle, f"opacity:{base_opacity}; transform:scale(1)"),
+        ]
+        body = " ".join(f"{self.pct(t)} {{ {css} }}" for t, css in pts)
         self.rules.append(f"@keyframes {name}k {{ {body} }}")
-        self.rules.append(f".{name} {{ animation: {name}k {self.cycle}s linear infinite; {extra} }}")
+        self.rules.append(
+            f".{name} {{ animation: {name}k {self.cycle}s ease-in-out infinite; "
+            f"transform-box: fill-box; transform-origin: center; }}"
+        )
         return name
 
     def css(self) -> str:
         return "\n  ".join(self.rules)
 
 
-def window(t: Timeline, start: float, end: float, on: str, off: str, fade: float = 0.22) -> list[tuple[float, str]]:
-    return [
-        (0.0, off),
-        (max(0.0, start - 0.001), off),
-        (start + fade, on),
-        (end, on),
-        (min(t.cycle, end + fade), off),
-        (t.cycle, off),
-    ]
+def svg_wrap(width: int, height: int, aria: str, extra_css: str, body: str) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{esc(aria)}">
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" style="fill: var(--teal)"/>
+    </marker>
+    <marker id="arr-mint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" style="fill: var(--mint)"/>
+    </marker>
+    <marker id="arr-caramel" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" style="fill: var(--caramel)"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" style="fill: var(--line-strong)"/>
+    </marker>
+    <filter id="softShadow" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>{BASE_CSS}
+  {extra_css}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18" ry="18" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.3"/>
+{body}
+</svg>
+"""
 
 
-def windows(t: Timeline, spans: list[tuple[float, float]], on: str, off: str, fade: float = 0.18) -> list[tuple[float, str]]:
-    frames = [(0.0, off)]
-    for start, end in spans:
-        frames += [
-            (max(0.0, start - 0.001), off),
-            (start + fade, on),
-            (end, on),
-            (min(t.cycle, end + fade), off),
-        ]
-    return frames + [(t.cycle, off)]
-
-
-def hold_from(t: Timeline, start: float, on: str, off: str, fade: float = 0.25) -> list[tuple[float, str]]:
-    return [
-        (0.0, off),
-        (max(0.0, start - 0.001), off),
-        (start + fade, on),
-        (t.cycle - 0.35, on),
-        (t.cycle, off),
-    ]
-
-
-def text_width(text: str, size: float, bold: bool = False) -> float:
-    narrow, wide = set("ilj.,:;'|!()[] "), set("mwMW@%")
-    units = sum(
-        0.3 if c in narrow else 0.9 if c in wide else 0.68 if c.isupper() or c.isdigit() else 0.56
-        for c in text
-    )
-    return units * size * (1.1 if bold else 1.0)
-
-
-def esc(text: str) -> str:
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-def head_marker() -> str:
+def pill_badge(x: float, y: float, w: float, h: float, label: str, tone: str, mono: bool = False) -> str:
+    styles = {
+        "teal": ("var(--teal-soft)", "var(--teal)", "var(--teal)"),
+        "mint": ("var(--mint-soft)", "var(--mint)", "var(--mint)"),
+        "caramel": ("var(--caramel-soft)", "var(--caramel)", "var(--caramel)"),
+        "bad": ("var(--bad-soft)", "var(--bad)", "var(--bad)"),
+        "muted": ("var(--faint)", "var(--line)", "var(--muted)"),
+    }[tone]
+    cls = ' class="mono"' if mono else ""
+    r = h / 2.0
     return (
-        '<marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" '
-        'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--muted)"/></marker>'
+        f'  <g>\n'
+        f'    <rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r:.1f}" ry="{r:.1f}" '
+        f'style="fill: {styles[0]}; stroke: {styles[1]}; stroke-width: 1.1"/>\n'
+        f'    <text x="{x + w / 2:.1f}" y="{y + h / 2 + 4.2:.1f}" text-anchor="middle"{cls} '
+        f'style="font-size: 11.5px; font-weight: 700; fill: {styles[2]}">{esc(label)}</text>\n'
+        f'  </g>'
     )
 
 
-def svg_doc(width: int, height: int, title: str, css: str, body: str) -> str:
+def node_box(
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    label: str,
+    tone: str = "teal",
+    cls: str = "",
+    mono: bool = False,
+    rx: float = 12.0,
+    font_size: float = 14.5,
+) -> str:
+    palettes = {
+        "agent": ("var(--agent-bg)", "var(--agent-stroke)", "var(--text)", "1.5"),
+        "teal": ("var(--card)", "var(--teal)", "var(--text)", "1.65"),
+        "teal-fill": ("var(--teal-soft)", "var(--teal)", "var(--teal)", "1.7"),
+        "mint": ("var(--mint-soft)", "var(--mint)", "var(--mint)", "1.75"),
+        "caramel": ("var(--caramel-soft)", "var(--caramel)", "var(--caramel)", "1.65"),
+        "bad": ("var(--bad-soft)", "var(--bad)", "var(--bad)", "1.6"),
+    }
+    bg, stroke, fg, sw = palettes[tone]
+    g_cls = f' class="{cls}"' if cls else ""
+    t_cls = ' class="mono"' if mono else ""
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
-        f'role="img" aria-label="{esc(title)}">\n<title>{esc(title)}</title>\n<defs>{head_marker()}</defs>\n'
-        f"<style>{THEME}\n  {css}\n</style>\n"
-        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="16" '
-        f'style="fill: var(--bg); stroke: var(--line)"/>\n{body}\n</svg>\n'
+        f'  <g{g_cls} filter="url(#softShadow)">\n'
+        f'    <rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" ry="{rx:.1f}" '
+        f'style="fill: {bg}; stroke: {stroke}; stroke-width: {sw}"/>\n'
+        f'    <text x="{x + w / 2:.1f}" y="{y + h / 2 + font_size * 0.35:.1f}" text-anchor="middle"{t_cls} '
+        f'style="font-size: {font_size}px; font-weight: 700; fill: {fg}">{esc(label)}</text>\n'
+        f'  </g>'
     )
 
 
-def header(title: str, sub: str) -> str:
-    x = 24 + text_width(title, 18.5, True) + 16
+def edge_tag(x: float, y: float, label: str, tone: str = "muted") -> str:
+    colors = {
+        "teal": "var(--teal)",
+        "mint": "var(--mint)",
+        "caramel": "var(--caramel)",
+        "muted": "var(--muted)",
+    }
+    w = max(40.0, len(label) * 6.8 + 14.0)
     return (
-        f'<text x="24" y="38" style="font-size: 18.5px; font-weight: 700">{esc(title)}</text>'
-        f'<text x="{x:.0f}" y="38" class="muted" style="font-size: 13px">{esc(sub)}</text>'
+        f'  <g>\n'
+        f'    <rect x="{x - w / 2:.1f}" y="{y - 10:.1f}" width="{w:.1f}" height="19" rx="9.5" ry="9.5" '
+        f'style="fill: var(--bg); stroke: var(--line); stroke-width: 1"/>\n'
+        f'    <text x="{x:.1f}" y="{y + 3.2:.1f}" text-anchor="middle" class="mono" '
+        f'style="font-size: 10.5px; font-weight: 600; fill: {colors[tone]}">{esc(label)}</text>\n'
+        f'  </g>'
     )
 
 
-def check_mark(cx: float, cy: float, color: str, r: float = 9.5) -> str:
+def header_bar(title: str, subtitle: str) -> str:
     return (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" style="fill: var({color})"/>'
-        f'<path d="M{cx - r * 0.44:.1f} {cy:.1f} l{r * 0.32:.1f} {r * 0.32:.1f} l{r * 0.56:.1f} {-r * 0.64:.1f}" '
-        f'style="fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"/>'
+        f'  <text x="32" y="39">'
+        f'<tspan style="font-size: 18px; font-weight: 800; letter-spacing: -0.01em">{esc(title)}</tspan>'
+        f'<tspan dx="14" class="muted" style="font-size: 13px; font-weight: 500">{esc(subtitle)}</tspan>'
+        f'</text>'
     )
-
-
-def cross_mark(cx: float, cy: float, color: str, r: float = 9.5) -> str:
-    d = r * 0.36
-    return (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" style="fill: var({color})"/>'
-        f'<path d="M{cx - d:.1f} {cy - d:.1f} L{cx + d:.1f} {cy + d:.1f} M{cx + d:.1f} {cy - d:.1f} L{cx - d:.1f} {cy + d:.1f}" '
-        f'style="fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linecap: round"/>'
-    )
-
-
-def moving_dot(tl: Timeline, points: list[tuple[float, float]], times: list[float], color: str, r: float = 6.0) -> str:
-    cycle = tl.cycle
-    first, last = times[0], times[-1]
-
-    def at(p: tuple[float, float]) -> str:
-        return f"transform: translate({p[0]:.1f}px, {p[1]:.1f}px)"
-
-    move = [(0.0, at(points[0])), (max(0.0, first - 0.002), at(points[0]))]
-    move += [(t, at(p)) for t, p in zip(times, points)]
-    move += [(min(cycle, last + 0.002), at(points[-1])), (cycle, at(points[-1]))]
-    vis = tl.anim(
-        [
-            (0.0, "opacity: 0"),
-            (max(0.0, first - 0.002), "opacity: 0"),
-            (first + 0.06, "opacity: 1"),
-            (last - 0.06, "opacity: 1"),
-            (last, "opacity: 0"),
-            (cycle, "opacity: 0"),
-        ]
-    )
-    pos = tl.anim(move)
-    return (
-        f'<g class="{vis}"><circle r="{r}" class="{pos}" '
-        f'style="fill: var({color}); stroke: var(--bg); stroke-width: 2"/></g>'
-    )
-
-
-# ---- 1. Overview SVG: How a ZDEFC episode works -----------------------------------------------------
 
 
 def build_overview() -> str:
-    W, H, T = 1000, 488, 14.0
-    tl = Timeline(T, "o")
-    out: list[str] = []
-    under: list[str] = []
-
-    out.append(header("How a ZDEFC episode works", "two agents edit one repository in parallel with Chat = 0 and zero pre-write locks"))
-
-    # Top formulation bar: episode = (R, F1+F2, AST, P, B)
-    sx0, sy, sh = 128, 54, 38
-    seg = (976 - sx0) / 5
-    out.append(f'<rect x="24" y="{sy}" width="952" height="{sh}" rx="10" class="card"/>')
-    out.append(
-        f'<text x="38" y="{sy + 24}" style="font-size: 14px; font-style: italic; font-family: Georgia, serif">'
-        f"episode =</text>"
-    )
-    parts = [
-        ("R", "Shared repo", "--teal"),
-        ("F₁, F₂", "Paired specs", "--caramel"),
-        ("T₀", "Live AST slots", "--teal"),
-        ("P", "Public tests", "--mint"),
-        ("Chat=0", "48K budget", "--text"),
-    ]
-    for i, (sym, label, col) in enumerate(parts):
-        x = sx0 + seg * i
-        st = 0.2 + 0.24 * i
-        lit = tl.anim(window(tl, st, st + 0.9, "opacity: 1", "opacity: 0", 0.16))
-        out.append(
-            f'<rect x="{x + 4:.1f}" y="{sy + 5}" width="{seg - 8:.1f}" height="{sh - 10}" rx="7" class="{lit}" '
-            f'style="fill: var(--faint)"/>'
-        )
-        if i:
-            out.append(f'<path d="M{x:.1f} {sy + 8} V{sy + sh - 8}" class="line" style="stroke-width: 1"/>')
-        out.append(
-            f'<text x="{x + 14:.1f}" y="{sy + 24}" style="font-size: 13.5px; font-weight: 700; '
-            f'font-family: Georgia, serif; fill: var({col})">{esc(sym)}</text>'
-        )
-        off_x = 14 + text_width(sym, 13.5, True) + 10
-        out.append(f'<text x="{x + off_x:.1f}" y="{sy + 24}" style="font-size: 12.5px; font-weight: 600">{esc(label)}</text>')
-
-    # Three main panels
-    top, ph = 112, 224
-    ax, aw = 24, 304       # Panel 1: Concurrent Agents
-    fx, fw = 368, 304      # Panel 2: Shared-State & Swarm Field
-    bx, bw = 712, 264      # Panel 3: Symmetric Barrier & Seal
-    mid = 224
-    lane = top + ph + 24
-
-    def panel_box(x: float, w: float, col: str, title: str, sub: str, spans: list[tuple[float, float]]) -> None:
-        halo = tl.anim(windows(tl, spans, "opacity: 1", "opacity: 0"))
-        out.append(
-            f'<rect x="{x - 3}" y="{top - 3}" width="{w + 6}" height="{ph + 6}" rx="16" class="{halo}" '
-            f'style="fill: none; stroke: var({col}); stroke-width: 2.2; stroke-opacity: 0.32"/>'
-        )
-        out.append(f'<rect x="{x}" y="{top}" width="{w}" height="{ph}" rx="14" class="card"/>')
-        out.append(
-            f'<rect x="{x}" y="{top}" width="{w}" height="{ph}" rx="14" '
-            f'style="fill: none; stroke: var({col}); stroke-opacity: 0.55; stroke-width: 1.4"/>'
-        )
-        out.append(f'<circle cx="{x + 18}" cy="{top + 22}" r="5" style="fill: var({col})"/>')
-        out.append(f'<text x="{x + 30}" y="{top + 26}" style="font-size: 14.5px; font-weight: 700">{esc(title)}</text>')
-        if sub:
-            out.append(f'<text x="{x + 30}" y="{top + 43}" class="muted" style="font-size: 11.5px">{esc(sub)}</text>')
-
-    panel_box(ax, aw, "--teal", "Concurrent Agents", "zero peer chat, zero pre-write locks", [(1.4, 4.2), (6.0, 9.2)])
-    panel_box(fx, fw, "--caramel", "Repository AST Field", "AST-OCC + BOFCQ + Ant & Firefly", [(3.2, 6.2), (8.2, 10.6)])
-    panel_box(bx, bw, "--mint", "Barrier & Termite Mold", "0-token wait + joint snapshot seal", [(9.8, 13.4)])
-
-    # Panel 1 interior: Agent 1 (Teal) and Agent 2 (Caramel) parallel mini-editors
-    for idx, (label, fn_txt, col, soft, y0) in enumerate(
-        [
-            ("Agent 1", "encode()  [slot #4a19]", "--teal", "--teal-soft", top + 56),
-            ("Agent 2", "decode_batch()  [#8c02]", "--caramel", "--caramel-soft", top + 138),
-        ]
-    ):
-        out.append(f'<rect x="{ax + 16}" y="{y0}" width="{aw - 32}" height="68" rx="9" style="fill: var(--bg); stroke: var(--line)"/>')
-        out.append(f'<rect x="{ax + 24}" y="{y0 + 8}" width="62" height="18" rx="5" style="fill: var({soft})"/>')
-        out.append(f'<text x="{ax + 55}" y="{y0 + 20.5}" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: var({col})">{label}</text>')
-        out.append(f'<text x="{ax + 96}" y="{y0 + 21}" class="mono muted" style="font-size: 11px">{fn_txt}</text>')
-        for row_i, bw_bar in enumerate([184, 136]):
-            t_start = 1.6 + 0.35 * idx + 0.25 * row_i
-            cls = tl.anim(
-                [
-                    (0.0, "transform: scaleX(0.15)"),
-                    (t_start, "transform: scaleX(0.15)"),
-                    (t_start + 0.5, "transform: scaleX(1)"),
-                    (T - 0.4, "transform: scaleX(1)"),
-                    (T, "transform: scaleX(0.15)"),
-                ],
-                "transform-box: fill-box; transform-origin: left center;",
-            )
-            out.append(
-                f'<rect x="{ax + 26}" y="{y0 + 34 + 14 * row_i}" width="{bw_bar}" height="6.5" rx="3" class="{cls}" '
-                f'style="fill: var({col}); opacity: 0.72"/>'
-            )
-
-    # Panel 2 interior: 3 stacked stigmergic operators
-    ops = [
-        ("1. Child-Masked AST-OCC", "splices siblings; ±30-line local hint on clash", "--teal", "--teal-soft", [(3.3, 5.8), (8.3, 10.2)]),
-        ("2. BOFCQ Digest (≤ 512 tok)", "verified partner signatures at turn start", "--caramel", "--caramel-soft", [(4.4, 6.6)]),
-        ("3. Ant 1-Hop + Firefly (K=2)", "dependency trail & live interface snippet", "--caramel", "--caramel-soft", [(4.8, 7.2)]),
-    ]
-    for k, (otitle, osub, col, soft, sp) in enumerate(ops):
-        oy = top + 56 + k * 54
-        lit = tl.anim(windows(tl, sp, "opacity: 1", "opacity: 0", 0.15))
-        out.append(f'<rect x="{fx + 16}" y="{oy}" width="{fw - 32}" height="44" rx="8" style="fill: var(--bg); stroke: var(--line)"/>')
-        out.append(
-            f'<rect x="{fx + 16}" y="{oy}" width="{fw - 32}" height="44" rx="8" class="{lit}" '
-            f'style="fill: var({soft}); stroke: var({col}); stroke-width: 1.4"/>'
-        )
-        out.append(f'<text x="{fx + 28}" y="{oy + 18}" style="font-size: 12.5px; font-weight: 700">{esc(otitle)}</text>')
-        out.append(f'<text x="{fx + 28}" y="{oy + 34}" class="muted" style="font-size: 11px">{esc(osub)}</text>')
-
-    ok_ast = tl.anim(windows(tl, [(3.8, 5.4), (8.8, 13.4)], "opacity: 1", "opacity: 0", 0.12))
-    stale_ast = tl.anim(window(tl, 6.4, 7.8, "opacity: 1", "opacity: 0", 0.12))
-    out.append(f'<g class="{ok_ast}">{check_mark(fx + fw - 26, top + 78, "--mint", 9)}</g>')
-    out.append(f'<g class="{stale_ast}">{cross_mark(fx + fw - 26, top + 78, "--bad", 9)}</g>')
-
-    # Panel 3 interior: Barrier + Termite test matrix + Joint Snapshot meter
-    out.append(f'<text x="{bx + 16}" y="{top + 68}" style="font-size: 12px; font-weight: 600">Joint test suite (SHA-256 cached)</text>')
-    for k in range(6):
-        cx_cell = bx + 16 + k * 39
-        cls = tl.anim(hold_from(tl, 10.2 + 0.14 * k, "opacity: 1", "opacity: 0.22", 0.12))
-        out.append(f'<rect x="{cx_cell}" y="{top + 78}" width="32" height="22" rx="5" class="{cls}" style="fill: var(--mint)"/>')
-
-    out.append(f'<rect x="{bx + 16}" y="{top + 114}" width="{bw - 32}" height="52" rx="8" style="fill: var(--bg); stroke: var(--line)"/>')
-    out.append(f'<text x="{bx + 28}" y="{top + 134}" style="font-size: 12px; font-weight: 700">Termite Living Test Mold</text>')
-    out.append(f'<text x="{bx + 28}" y="{top + 152}" class="muted" style="font-size: 11px">1-shot repair guard before sealing</text>')
-
-    seal_cls = tl.anim(hold_from(tl, 11.2, "opacity: 1", "opacity: 0.45", 0.2))
-    out.append(
-        f'<g class="{seal_cls}"><rect x="{bx + 16}" y="{top + 178}" width="{bw - 32}" height="32" rx="8" '
-        f'style="fill: var(--mint-soft); stroke: var(--mint); stroke-width: 1.4"/>'
-        f'<text x="{bx + bw / 2}" y="{top + 198}" text-anchor="middle" class="mono" '
-        f'style="font-size: 10.8px; font-weight: 700; fill: var(--mint)">Sealed Δ₁ = Δ₂ (0/215 confl.)</text></g>'
-    )
-
-    # Arrows & feedback lane
-    out.append(f'<path d="M{ax + aw + 2} {mid} H{fx - 3}" class="arrow"/>')
-    out.append(f'<text x="{(ax + aw + fx) / 2}" y="{mid - 8}" text-anchor="middle" class="muted" style="font-size: 11px">commit</text>')
-    out.append(f'<path d="M{fx + fw + 2} {mid} H{bx - 3}" class="arrow"/>')
-    out.append(f'<text x="{(fx + fw + bx) / 2}" y="{mid - 8}" text-anchor="middle" class="muted" style="font-size: 11px">submit</text>')
-
-    fb_target = ax + aw * 0.55
-    out.append(
-        f'<path d="M{fx + fw * 0.5} {top + ph + 2} V{lane} H{fb_target} V{top + ph + 4}" class="arrow" '
-        f'style="stroke-dasharray: 5 4"/>'
-    )
-    out.append(
-        f'<text x="{(fx + fw * 0.5 + fb_target) / 2 + 40}" y="{lane + 16}" text-anchor="middle" class="muted" '
-        f'style="font-size: 11.5px">artifact-mediated feedback: BOFCQ signature receipts, local refresh_hint, and pytest diagnostics</text>'
-    )
-
-    # Traveling dots: Commit 1 (Teal), Stale bounce + Hint (Red -> Caramel), Commit 3 -> Seal (Caramel -> Mint)
-    under.append(moving_dot(tl, [(ax + aw - 20, mid), (fx + 40, mid)], [2.8, 3.5], "--teal"))
-    under.append(
-        moving_dot(
-            tl,
-            [(fx + fw * 0.5, top + ph - 6), (fx + fw * 0.5, lane), (fb_target, lane), (fb_target, top + ph - 6)],
-            [4.5, 4.7, 5.3, 5.5],
-            "--teal",
-        )
-    )
-    under.append(moving_dot(tl, [(ax + aw - 20, mid), (fx + 40, mid)], [5.9, 6.4], "--caramel"))
-    under.append(
-        moving_dot(
-            tl,
-            [(fx + fw * 0.5, top + ph - 6), (fx + fw * 0.5, lane), (fb_target, lane), (fb_target, top + ph - 6)],
-            [6.6, 6.8, 7.4, 7.6],
-            "--bad",
-        )
-    )
-    under.append(moving_dot(tl, [(ax + aw - 20, mid), (fx + fw / 2, mid), (bx + 36, mid)], [8.0, 8.8, 10.0], "--mint"))
-
-    # Bottom concurrent commit timeline strip (y=386..466)
-    ty = 392
-    out.append(f'<rect x="24" y="{ty}" width="952" height="74" rx="10" class="card"/>')
-    out.append(f'<text x="40" y="{ty + 25}" style="font-size: 13px; font-weight: 700">Interleaved execution</text>')
-    out.append(f'<text x="40" y="{ty + 43}" class="muted" style="font-size: 11.5px">70% interleaved schedules</text>')
-    out.append(f'<text x="40" y="{ty + 59}" class="muted" style="font-size: 11.5px">40.0% StrictPass (Lite-100)</text>')
-
-    tx0, tx1 = 236, 830
-    out.append(f'<text x="{tx0 - 10}" y="{ty + 28}" text-anchor="end" class="mono" style="font-size: 11px; fill: var(--teal)">A1</text>')
-    out.append(f'<text x="{tx0 - 10}" y="{ty + 54}" text-anchor="end" class="mono" style="font-size: 11px; fill: var(--caramel)">A2</text>')
-    out.append(f'<line x1="{tx0}" y1="{ty + 24}" x2="{tx1}" y2="{ty + 24}" class="line"/>')
-    out.append(f'<line x1="{tx0}" y1="{ty + 50}" x2="{tx1}" y2="{ty + 50}" class="line"/>')
-
-    for frac, t_hit, col, row_y in [
-        (0.16, 3.4, "--teal", ty + 24),
-        (0.36, 5.2, "--caramel", ty + 50),
-        (0.56, 7.8, "--teal", ty + 24),
-        (0.76, 9.2, "--caramel", ty + 50),
-        (0.95, 11.2, "--mint", ty + 37),
-    ]:
-        cx_pt = tx0 + (tx1 - tx0) * frac
-        c_cls = tl.anim(hold_from(tl, t_hit, "opacity: 1", "opacity: 0.18", 0.15))
-        out.append(f'<circle cx="{cx_pt:.1f}" cy="{row_y}" r="6" class="{c_cls}" style="fill: var({col})"/>')
-
-    ph_cls = tl.anim(
-        [
-            (0.0, "transform: translateX(0px)"),
-            (1.5, "transform: translateX(0px)"),
-            (11.5, f"transform: translateX({tx1 - tx0:.1f}px)"),
-            (T, f"transform: translateX({tx1 - tx0:.1f}px)"),
-        ]
-    )
-    out.append(
-        f'<line x1="{tx0}" y1="{ty + 12}" x2="{tx0}" y2="{ty + 62}" class="{ph_cls}" '
-        f'style="stroke: var(--text); stroke-width: 1.5; opacity: 0.45"/>'
-    )
-    out.append(f'<text x="960" y="{ty + 33}" text-anchor="end" style="font-size: 13px; font-weight: 700; fill: var(--mint)">1.06M tok</text>')
-    out.append(f'<text x="960" y="{ty + 51}" text-anchor="end" class="muted" style="font-size: 11px">per completed pass</text>')
-
-    return svg_doc(
-        W,
-        H,
-        "How a ZDEFC episode works: two concurrent coding agents coordinate through AST-OCC, BOFCQ digests, and a symmetric test-guarded barrier",
-        tl.css(),
-        "\n".join(under + out),
-    )
-
-
-# ---- 2. Walkthrough SVG: Three concrete clashes in real code ----------------------------------------
-
-
-def build_walkthrough() -> str:
-    W, H, T = 1000, 386, 12.0
-    tl = Timeline(T, "w")
+    """Zero-crossing ZDEFC flowchart: 2 minimal agents + 11 Harness Core nodes + Joint Seal."""
+    W, H = 1200, 464
+    tl = Timeline(9.0, "ov")
     out: list[str] = []
 
-    out.append(header("Three real coding clashes", "how ZDEFC resolves same-file edits, cross-file signature changes, and coupled tests"))
+    # Top header bar
+    out.append(header_bar("ZDEFC Harness Architecture", "Zero-dialogue coordination through the live repository"))
+    out.append(pill_badge(778, 20, 108, 26, "Chat = 0", "mint", mono=True))
+    out.append(pill_badge(896, 20, 114, 26, "Lock-Free", "teal"))
+    out.append(pill_badge(1020, 20, 148, 26, "0 / 215 Conflicts", "mint", mono=True))
 
-    cards = [
-        (
-            "Clash 1: Same file",
-            "tiktoken/core.py",
-            "--teal",
-            "--teal-soft",
-            (0.2, 4.2),
-            [
-                ("Agent 1:", "def encode(self, text)", "--teal"),
-                ("Agent 2:", "def decode_batch(self, batch)", "--caramel"),
-                ("Chat/Lock:", "33–45 confl. or 96.7% serial", "--bad"),
-                ("ZDEFC:", "Child-masked slots splice live", "--mint"),
-            ],
-            "101 / 101 stale writes fixed locally",
-        ),
-        (
-            "Clash 2: Renamed parameter",
-            "format.py -> export_csv.py",
-            "--caramel",
-            "--caramel-soft",
-            (4.0, 8.2),
-            [
-                ("Agent 1:", "renames sep -> delimiter", "--teal"),
-                ("Agent 2:", "writes caller export_csv()", "--caramel"),
-                ("Chat/Lock:", "stale prose -> TypeError", "--bad"),
-                ("ZDEFC:", "BOFCQ + Ant 1-hop align call", "--mint"),
-            ],
-            "≤ 512-token verified signature receipt",
-        ),
-        (
-            "Clash 3: Coupled tests",
-            "cart.py ($50 rule + $10 coupon)",
-            "--mint",
-            "--mint-soft",
-            (8.0, 11.8),
-            [
-                ("Agent 1:", "passes $50 shipping test early", "--teal"),
-                ("Agent 2:", "applies $10 coupon ($45 total)", "--caramel"),
-                ("Chat/Lock:", "early exit misses $5 bug", "--bad"),
-                ("ZDEFC:", "0-tok barrier + Termite 1-shot", "--mint"),
-            ],
-            "Identical tree Δ₁ = Δ₂, 0 / 215 conflicts",
-        ),
+    # ZDEFC Harness Core outer container (x=184..1028, y=64..422)
+    out.append(
+        '  <rect x="184" y="64" width="844" height="358" rx="16" ry="16" '
+        'style="fill: var(--stage); stroke: var(--teal); stroke-width: 1.5"/>'
+    )
+
+    # 3 stage columns inside Harness Core
+    stages = [
+        (200, 320, "1 · WRITE GATE"),
+        (534, 268, "2 · SWARM FIELD"),
+        (816, 196, "3 · BARRIER SEAL"),
     ]
-
-    cw, ch, cy = 304, 292, 66
-    for i, (tag, file_lbl, col, soft, span, rows, foot) in enumerate(cards):
-        cx = 24 + i * (cw + 20)
-        halo = tl.anim(window(tl, span[0], span[1], "opacity: 1", "opacity: 0.12", 0.25))
+    for sx, sw, stitle in stages:
         out.append(
-            f'<rect x="{cx - 3}" y="{cy - 3}" width="{cw + 6}" height="{ch + 6}" rx="16" class="{halo}" '
-            f'style="fill: none; stroke: var({col}); stroke-width: 2.2; stroke-opacity: 0.4"/>'
+            f'  <rect x="{sx}" y="78" width="{sw}" height="330" rx="12" ry="12" '
+            f'style="fill: var(--surface); stroke: var(--line); stroke-width: 1"/>'
         )
-        out.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="14" class="card"/>')
-        out.append(f'<rect x="{cx + 16}" y="{cy + 16}" width="{cw - 32}" height="28" rx="7" style="fill: var({soft})"/>')
         out.append(
-            f'<text x="{cx + 28}" y="{cy + 34.5}" style="font-size: 12.5px; font-weight: 700; fill: var({col})">'
-            f"{esc(tag)}</text>"
-        )
-        out.append(f'<text x="{cx + 18}" y="{cy + 66}" class="mono muted" style="font-size: 11.5px">{esc(file_lbl)}</text>')
-
-        for r_idx, (k_lbl, v_lbl, r_col) in enumerate(rows):
-            ry = cy + 84 + r_idx * 40
-            is_last = r_idx == 3
-            bg_fill = "var(--mint-soft)" if is_last else "var(--bg)"
-            stroke_c = "var(--mint)" if is_last else "var(--line)"
-            out.append(
-                f'<rect x="{cx + 16}" y="{ry}" width="{cw - 32}" height="32" rx="7" '
-                f'style="fill: {bg_fill}; stroke: {stroke_c}; stroke-width: 1.1"/>'
-            )
-            out.append(
-                f'<text x="{cx + 25}" y="{ry + 20}" style="font-size: 10.8px; font-weight: 700; fill: var({r_col})">'
-                f"{esc(k_lbl)}</text>"
-            )
-            out.append(f'<text x="{cx + 96}" y="{ry + 20}" class="mono" style="font-size: 10.1px">{esc(v_lbl)}</text>')
-
-        out.append(check_mark(cx + 26, cy + ch - 21, "--mint", 8))
-        out.append(
-            f'<text x="{cx + 42}" y="{cy + ch - 17}" style="font-size: 11.5px; font-weight: 600; fill: var(--mint)">'
-            f"{esc(foot)}</text>"
+            f'  <text x="{sx + sw / 2:.1f}" y="101" text-anchor="middle" '
+            f'style="font-size: 11.2px; font-weight: 800; letter-spacing: 0.06em; fill: var(--teal)">{esc(stitle)}</text>'
         )
 
-    return svg_doc(
+    # --- Zero-Crossing Connectors ---
+    # 1. Agent 1 (36..150, y=148..200) & Agent 2 (36..150, y=282..334) -> AST Parse (216..342, y=126..176)
+    out.append(
+        '  <path d="M 152 174 C 180 174, 184 148, 213 148" class="flow" '
+        'style="fill: none; stroke: var(--teal); stroke-width: 2" marker-end="url(#arr-teal)"/>'
+    )
+    out.append(
+        '  <path d="M 152 308 C 186 308, 180 160, 213 160" class="flow" '
+        'style="fill: none; stroke: var(--teal); stroke-width: 2" marker-end="url(#arr-teal)"/>'
+    )
+
+    # 2. AST Parse (y=126..176) -> Child Mask (y=212..262) -> OCC Gate (y=298..348)
+    out.append(
+        '  <line x1="279" y1="178" x2="279" y2="209" class="flow" '
+        'style="stroke: var(--teal); stroke-width: 2" marker-end="url(#arr-teal)"/>'
+    )
+    out.append(
+        '  <line x1="279" y1="264" x2="279" y2="295" class="flow" '
+        'style="stroke: var(--teal); stroke-width: 2" marker-end="url(#arr-teal)"/>'
+    )
+
+    # 3. OCC Gate (216..342, y=298..348) branches to Sibling Splice (376..504, y=212..262) & Refresh Hint (376..504, y=316..366)
+    out.append(
+        '  <path d="M 344 314 C 360 314, 356 237, 373 237" class="flow" '
+        'style="fill: none; stroke: var(--mint); stroke-width: 2.1" marker-end="url(#arr-mint)"/>'
+    )
+    out.append(
+        '  <path d="M 344 332 C 358 332, 358 341, 373 341" class="flow-slow" '
+        'style="fill: none; stroke: var(--caramel); stroke-width: 1.9" marker-end="url(#arr-caramel)"/>'
+    )
+
+    # Refresh Hint local retry loop -> bottom of Agent 2 (zero crossings)
+    out.append(
+        '  <path d="M 440 368 L 440 390 L 93 390 L 93 337" class="flow-slow" '
+        'style="fill: none; stroke: var(--caramel); stroke-width: 1.55" marker-end="url(#arr-caramel)"/>'
+    )
+    out.append(edge_tag(268, 390, "retry", "caramel"))
+
+    # 4. Sibling Splice (376..504, y=212..262) -> Repo AST (600..736, y=126..176)
+    out.append(
+        '  <path d="M 506 237 C 552 237, 550 151, 597 151" class="flow" '
+        'style="fill: none; stroke: var(--mint); stroke-width: 2.1" marker-end="url(#arr-teal)"/>'
+    )
+
+    # 5. Repo AST -> BOFCQ (600..736, y=212..262) -> Ant 1-Hop (550..660, y=308..356) & Firefly (676..786, y=308..356)
+    out.append(
+        '  <line x1="668" y1="178" x2="668" y2="209" class="flow" '
+        'style="stroke: var(--teal); stroke-width: 2" marker-end="url(#arr-teal)"/>'
+    )
+    out.append(
+        '  <path d="M 644 264 C 644 286, 605 284, 605 305" class="flow" '
+        'style="fill: none; stroke: var(--teal); stroke-width: 1.85" marker-end="url(#arr-teal)"/>'
+    )
+    out.append(
+        '  <path d="M 692 264 C 692 286, 731 284, 731 305" class="flow" '
+        'style="fill: none; stroke: var(--teal); stroke-width: 1.85" marker-end="url(#arr-teal)"/>'
+    )
+
+    # Ant 1-Hop & Firefly merge into outer-rail state cue back to Agent 1 (zero crossings!)
+    out.append(
+        '  <path d="M 605 358 L 605 378 L 731 378 L 731 358" '
+        'style="fill: none; stroke: var(--teal); stroke-width: 1.5"/>'
+    )
+    out.append(
+        '  <path d="M 668 378 L 668 442 L 18 442 L 18 124 L 93 124 L 93 145" class="flow-slow" '
+        'style="fill: none; stroke: var(--teal); stroke-width: 1.55" marker-end="url(#arr-teal)"/>'
+    )
+    out.append(edge_tag(548, 442, "state cue", "teal"))
+
+    # 6. Repo AST (600..736, y=126..176) -> Barrier (846..982, y=148..198)
+    out.append(
+        '  <path d="M 738 151 C 790 151, 792 173, 843 173" class="flow" '
+        'style="fill: none; stroke: var(--teal); stroke-width: 2.1" marker-end="url(#arr-teal)"/>'
+    )
+
+    # 7. Barrier -> Joint Seal (1052..1174, y=146..200) on pass
+    out.append(
+        '  <line x1="984" y1="173" x2="1049" y2="173" class="flow" '
+        'style="stroke: var(--mint); stroke-width: 2.4" marker-end="url(#arr-mint)"/>'
+    )
+    out.append(edge_tag(1016, 150, "pass", "mint"))
+
+    # 8. Barrier -> Termite (846..982, y=296..346) on fail, with clean local 1-shot arc back to Barrier (zero crossings!)
+    out.append(
+        '  <line x1="896" y1="200" x2="896" y2="293" class="flow-slow" '
+        'style="stroke: var(--caramel); stroke-width: 1.85" marker-end="url(#arr-caramel)"/>'
+    )
+    out.append(edge_tag(868, 248, "fail", "caramel"))
+    out.append(
+        '  <path d="M 946 296 L 946 201" class="flow-slow" '
+        'style="fill: none; stroke: var(--caramel); stroke-width: 1.85" marker-end="url(#arr-caramel)"/>'
+    )
+    out.append(edge_tag(966, 248, "1-shot", "caramel"))
+
+    # --- 14 Crisp Single-Keyword Nodes (2 Agents + 11 Harness Core + 1 Joint Seal) ---
+    p_in = tl.pulse(0.0, 1.5)
+    p_w1 = tl.pulse(1.1, 2.7)
+    p_w2 = tl.pulse(2.4, 4.0)
+    p_hint = tl.pulse(2.7, 4.2, "1", "0.84")
+    p_repo = tl.pulse(3.6, 5.4)
+    p_bofcq = tl.pulse(4.4, 6.2)
+    p_swarm = tl.pulse(5.2, 6.9)
+    p_bar = tl.pulse(6.3, 8.0)
+    p_term = tl.pulse(6.7, 8.2, "1", "0.84")
+    p_seal = tl.pulse(7.4, 9.0)
+
+    # Outer Left Periphery (Minimal: Agent 1 & Agent 2)
+    out.append(node_box(36, 148, 114, 52, "Agent 1", "agent", cls=p_in, rx=14, font_size=15))
+    out.append(node_box(36, 282, 114, 52, "Agent 2", "agent", cls=p_in, rx=14, font_size=15))
+
+    # Stage 1: Write Gate (5 nodes)
+    out.append(node_box(216, 126, 126, 50, "AST Parse", "teal", cls=p_w1))
+    out.append(node_box(216, 212, 126, 50, "Child Mask", "teal", cls=p_w1))
+    out.append(node_box(216, 298, 126, 50, "OCC Gate", "teal-fill", cls=p_w2))
+    out.append(node_box(376, 212, 128, 50, "Sibling Splice", "mint", cls=p_w2, font_size=13.6))
+    out.append(node_box(376, 316, 128, 50, "Refresh Hint", "caramel", cls=p_hint, font_size=13.6))
+
+    # Stage 2: Swarm Field (4 nodes)
+    out.append(node_box(600, 126, 136, 50, "Repo AST", "teal-fill", cls=p_repo, font_size=14.8))
+    out.append(node_box(600, 212, 136, 50, "BOFCQ", "teal", cls=p_bofcq, mono=True, font_size=14.5))
+    out.append(node_box(550, 308, 110, 48, "Ant 1-Hop", "teal", cls=p_swarm, font_size=13.6))
+    out.append(node_box(676, 308, 110, 48, "Firefly", "teal", cls=p_swarm, font_size=13.6))
+
+    # Stage 3: Barrier Seal (2 nodes) + Outer Right Outcome (1 node)
+    out.append(node_box(846, 148, 136, 50, "Barrier", "teal-fill", cls=p_bar, font_size=15))
+    out.append(node_box(846, 296, 136, 50, "Termite", "caramel", cls=p_term, font_size=14.5))
+    out.append(node_box(1052, 146, 122, 54, "Joint Seal", "mint", cls=p_seal, rx=15, font_size=15.2))
+
+    return svg_wrap(
         W,
         H,
-        "Three concrete coding clashes resolved by ZDEFC: same-file AST splicing, cross-file BOFCQ + Ant alignment, and symmetric barrier with Termite guard",
+        "ZDEFC harness flowchart: Agent 1 and Agent 2 commit through AST Parse, Child Mask, OCC Gate, Sibling Splice or Refresh Hint, Repo AST, BOFCQ, Ant 1-Hop, Firefly, Barrier, Termite, and Joint Seal.",
         tl.css(),
         "\n".join(out),
     )
 
 
-# ---- 3. Results Frontier SVG: 935-episode outcomes & 12-repository map ------------------------------
+def build_walkthrough() -> str:
+    """Three side-by-side coding clash flowcards with 1-2 crisp words per node."""
+    W, H = 1200, 368
+    tl = Timeline(9.0, "wt")
+    out: list[str] = []
+
+    out.append(header_bar("Three Live Repository Clashes", "Resolved directly through AST slots, contract digests, and test barriers"))
+    out.append(pill_badge(1004, 20, 164, 26, "101 / 101 Recovered", "mint", mono=True))
+
+    cards = [
+        {
+            "x": 26,
+            "title": "1 · Same File",
+            "file": "tiktoken/core.py",
+            "top_a": ("encode()", True),
+            "top_b": ("decode_batch()", True),
+            "mid": ("Child Mask", "teal-fill"),
+            "bot_main": ("Sibling Splice", "mint"),
+            "bot_side": ("Refresh Hint", "caramel"),
+            "win": (0.0, 3.0),
+        },
+        {
+            "x": 416,
+            "title": "2 · Renamed Arg",
+            "file": "export_csv.py",
+            "top_a": ("delimiter", True),
+            "top_b": ("caller()", True),
+            "mid": ("BOFCQ + Ant", "teal-fill"),
+            "bot_main": ("First-Try Sync", "mint"),
+            "bot_side": ("512-tok Cap", "teal"),
+            "win": (3.0, 6.0),
+        },
+        {
+            "x": 806,
+            "title": "3 · Coupled Tests",
+            "file": "cart.py",
+            "top_a": ("$50 Rule", False),
+            "top_b": ("$10 Coupon", False),
+            "mid": ("Barrier", "teal-fill"),
+            "bot_main": ("Joint Seal", "mint"),
+            "bot_side": ("Termite Fix", "caramel"),
+            "win": (6.0, 9.0),
+        },
+    ]
+
+    for c in cards:
+        cx = c["x"]
+        cw = 368
+        t0, t1 = c["win"]
+        p_top = tl.pulse(t0, t0 + 1.2)
+        p_mid = tl.pulse(t0 + 0.8, t0 + 2.2)
+        p_bot = tl.pulse(t0 + 1.6, t1)
+
+        out.append(
+            f'  <rect x="{cx}" y="64" width="{cw}" height="280" rx="15" ry="15" '
+            f'style="fill: var(--surface); stroke: var(--line); stroke-width: 1.2"/>'
+        )
+        out.append(f'  <text x="{cx + 20}" y="93" style="font-size: 15px; font-weight: 800; fill: var(--teal)">{esc(c["title"])}</text>')
+        out.append(
+            f'  <text x="{cx + cw - 20}" y="93" text-anchor="end" class="mono muted" '
+            f'style="font-size: 11.5px; font-weight: 600">{esc(c["file"])}</text>'
+        )
+
+        # Connectors inside card
+        ax, bx = cx + 88, cx + 280
+        mid_cx = cx + cw / 2
+        out.append(
+            f'  <path d="M {ax} 158 C {ax} 182, {mid_cx - 24} 178, {mid_cx - 18} 197" class="flow" '
+            f'style="fill: none; stroke: var(--teal); stroke-width: 1.8" marker-end="url(#arr-teal)"/>'
+        )
+        out.append(
+            f'  <path d="M {bx} 158 C {bx} 182, {mid_cx + 24} 178, {mid_cx + 18} 197" class="flow" '
+            f'style="fill: none; stroke: var(--teal); stroke-width: 1.8" marker-end="url(#arr-teal)"/>'
+        )
+        out.append(
+            f'  <path d="M {mid_cx - 24} 248 C {mid_cx - 24} 268, {ax} 266, {ax} 281" class="flow" '
+            f'style="fill: none; stroke: var(--mint); stroke-width: 1.9" marker-end="url(#arr-mint)"/>'
+        )
+        out.append(
+            f'  <path d="M {mid_cx + 24} 248 C {mid_cx + 24} 268, {bx} 266, {bx} 281" class="flow-slow" '
+            f'style="fill: none; stroke: var(--line-strong); stroke-width: 1.6" marker-end="url(#arr-muted)"/>'
+        )
+
+        # Top 2 nodes
+        out.append(node_box(cx + 20, 112, 136, 44, c["top_a"][0], "agent", cls=p_top, mono=c["top_a"][1], font_size=13.2))
+        out.append(node_box(cx + 212, 112, 136, 44, c["top_b"][0], "agent", cls=p_top, mono=c["top_b"][1], font_size=13.2))
+
+        # Middle gate node
+        out.append(node_box(cx + 106, 200, 156, 46, c["mid"][0], c["mid"][1], cls=p_mid, font_size=14))
+
+        # Bottom 2 outcome nodes
+        out.append(node_box(cx + 20, 284, 146, 44, c["bot_main"][0], c["bot_main"][1], cls=p_bot, font_size=13.2))
+        out.append(node_box(cx + 202, 284, 146, 44, c["bot_side"][0], c["bot_side"][1], cls=p_bot, font_size=13.2))
+
+    return svg_wrap(
+        W,
+        H,
+        "Three coding clashes resolved by ZDEFC: Same File sibling splice, Renamed Arg contract sync, and Coupled Tests barrier seal.",
+        tl.css(),
+        "\n".join(out),
+    )
 
 
 def build_results() -> str:
-    W, H, T = 1000, 444, 14.0
-    tl = Timeline(T, "r")
+    """Clean 3-panel 935-episode benchmark summary driven by data/figure_data.json."""
+    W, H = 1200, 424
+    tl = Timeline(8.0, "rs")
     out: list[str] = []
 
-    out.append(header("935 episodes across 12 repositories", "CooperBench-Lite outcomes, unseen OOD-25 holdout, and per-repository resolution"))
+    out.append(header_bar("935-Episode Benchmark Summary", "12 repositories · 3 model families · Docker verified"))
+    out.append(pill_badge(866, 20, 144, 26, "40.0% StrictPass", "mint", mono=True))
+    out.append(pill_badge(1020, 20, 152, 26, "1.06M tok / pass", "teal", mono=True))
 
-    # Left-top panel: CooperBench-Lite (n=100 pairs)
-    lx, ly, lw, lh = 24, 58, 464, 214
-    out.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="14" class="card"/>')
-    out.append(f'<text x="{lx + 18}" y="{ly + 25}" style="font-size: 14px; font-weight: 700">Official CooperBench-Lite (100 pairs)</text>')
-    out.append(f'<text x="{lx + 18}" y="{ly + 42}" class="muted" style="font-size: 11.5px">StrictPass (%) and post-barrier merge conflicts</text>')
+    # Panel 1: CooperBench-Lite (x=26..404)
+    out.append('  <rect x="26" y="64" width="378" height="336" rx="15" ry="15" style="fill: var(--surface); stroke: var(--line); stroke-width: 1.2"/>')
+    out.append('  <text x="46" y="93" style="font-size: 14.5px; font-weight: 800; fill: var(--teal)">CooperBench-Lite (100 Pairs)</text>')
+    out.append('  <text x="384" y="93" text-anchor="end" class="mono muted" style="font-size: 10.8px; font-weight: 600">Strict / Conf.</text>')
 
-    harnesses = [
-        ("Vanilla Coop", 19, "33 confl", "--other", "--bad"),
-        ("STORM", 23, "45 confl", "--other", "--bad"),
-        ("ZDEFC-Base", 36, "0 confl", "--teal", "--mint"),
-        ("File-OCC-Base", 40, "0 confl", "--teal", "--mint"),
-        ("ZDEFC (Full)", 40, "0 confl, 35 sub", "--mint", "--mint"),
+    summary = DATA["summary"]
+    rows_lite = [
+        ("Vanilla", summary["Vanilla"]["strict"], summary["Vanilla"]["conflicts"], "bad"),
+        ("STORM", summary["STORM"]["strict"], summary["STORM"]["conflicts"], "bad"),
+        ("ZDEFC-Base", summary["ZDEFC-Base"]["strict"], summary["ZDEFC-Base"]["conflicts"], "teal"),
+        ("File-OCC", summary["File-OCC-Base"]["strict"], summary["File-OCC-Base"]["conflicts"], "teal"),
+        ("ZDEFC", summary["ZDEFC"]["strict"], summary["ZDEFC"]["conflicts"], "mint"),
     ]
-    bx0, bmax_w = lx + 124, 158  # 50% -> 158px
-    for i, (name, val, note, bar_c, note_c) in enumerate(harnesses):
-        ry = ly + 62 + i * 29
-        is_full = i == 4
-        if is_full:
-            out.append(f'<rect x="{lx + 10}" y="{ry - 6}" width="{lw - 20}" height="26" rx="6" style="fill: var(--mint-soft)"/>')
-        fw_bar = bmax_w * (val / 50.0)
-        cls = tl.anim(
-            [
-                (0.0, "transform: scaleX(0.08)"),
-                (0.2 + 0.12 * i, "transform: scaleX(0.08)"),
-                (0.9 + 0.12 * i, "transform: scaleX(1)"),
-                (T - 0.4, "transform: scaleX(1)"),
-                (T, "transform: scaleX(0.08)"),
-            ],
-            "transform-box: fill-box; transform-origin: left center;",
-        )
-        weight = "700" if is_full else "600"
-        out.append(f'<text x="{lx + 18}" y="{ry + 11}" style="font-size: 11.8px; font-weight: {weight}">{esc(name)}</text>')
-        out.append(f'<rect x="{bx0}" y="{ry}" width="{bmax_w}" height="14" rx="4" style="fill: var(--faint)"/>')
-        out.append(f'<rect x="{bx0}" y="{ry}" width="{fw_bar:.1f}" height="14" rx="4" class="{cls}" style="fill: var({bar_c})"/>')
+
+    for idx, (name, val, conf, tone) in enumerate(rows_lite):
+        ry = 118 + idx * 52
+        bar_max = 166.0
+        bw = bar_max * (val / 45.0)
+        fill = {"bad": "var(--line-strong)", "teal": "var(--teal)", "mint": "var(--mint)"}[tone]
+        fw = "800" if name == "ZDEFC" else "600"
+        fg = "var(--mint)" if name == "ZDEFC" else "var(--text)"
+        out.append(f'  <text x="46" y="{ry + 16}" style="font-size: 12.8px; font-weight: {fw}; fill: {fg}">{esc(name)}</text>')
+        out.append(f'  <rect x="142" y="{ry + 3}" width="{bar_max:.1f}" height="16" rx="8" ry="8" style="fill: var(--faint)"/>')
+        p_cls = tl.pulse(0.4 * idx, 3.5 + 0.4 * idx, "1", "0.9")
         out.append(
-            f'<text x="{lx + lw - 16}" y="{ry + 11}" text-anchor="end" class="mono" style="font-size: 10.6px; font-weight: 700">'
-            f'{val}.0% <tspan style="fill: var({note_c}); font-weight: 600">({esc(note)})</tspan></text>'
+            f'  <rect x="142" y="{ry + 3}" width="{bw:.1f}" height="16" rx="8" ry="8" class="{p_cls}" '
+            f'style="fill: {fill}"/>'
         )
+        out.append(
+            f'  <text x="318" y="{ry + 15.5}" class="mono" style="font-size: 12px; font-weight: 700; fill: {fg}">{val}%</text>'
+        )
+        conf_tone = "mint" if conf == 0 else "bad"
+        out.append(pill_badge(354, ry, 36, 22, str(conf), conf_tone, mono=True))
 
-    # Left-bottom panel: OOD-25 & Token Efficiency
-    by_bot, bh_bot = 286, 134
-    out.append(f'<rect x="{lx}" y="{by_bot}" width="{lw}" height="{bh_bot}" rx="14" class="card"/>')
-    out.append(f'<text x="{lx + 18}" y="{by_bot + 24}" style="font-size: 13.5px; font-weight: 700">Unseen OOD-25 holdout &amp; token efficiency</text>')
+    out.append('  <text x="46" y="384" class="muted" style="font-size: 11.5px; font-weight: 600">Normal submissions: 35/100 ZDEFC vs. 32/100 File-OCC</text>')
 
-    ood_rows = [
-        ("OOD-25: STORM", 12.0, 50.0, "3/25 (15 confl)", "--other"),
-        ("OOD-25: Vanilla", 28.0, 50.0, "7/25 (5 confl)", "--caramel"),
-        ("OOD-25: ZDEFC", 40.0, 50.0, "10/25 (0 confl, p=.016)", "--mint"),
+    # Panel 2: Unseen OOD-25 + Cross-Backbone Combined-30 (x=420..768)
+    out.append('  <rect x="420" y="64" width="348" height="160" rx="15" ry="15" style="fill: var(--surface); stroke: var(--line); stroke-width: 1.2"/>')
+    out.append('  <text x="440" y="93" style="font-size: 14.5px; font-weight: 800; fill: var(--teal)">Unseen Holdout (OOD-25)</text>')
+    ood_items = [
+        ("STORM", "12%", "bad", 440),
+        ("Vanilla", "28%", "agent", 548),
+        ("ZDEFC", "40%", "mint", 656),
     ]
-    for i, (lbl, v, vmax, txt, col) in enumerate(ood_rows):
-        ry = by_bot + 40 + i * 24
-        w_bar = 142 * (v / vmax)
-        cls = tl.anim(
-            [
-                (0.0, "transform: scaleX(0.1)"),
-                (0.8 + 0.15 * i, "transform: scaleX(1)"),
-                (T - 0.4, "transform: scaleX(1)"),
-                (T, "transform: scaleX(0.1)"),
-            ],
-            "transform-box: fill-box; transform-origin: left center;",
+    for lbl, pct_txt, tone, ox in ood_items:
+        out.append(node_box(ox, 112, 94, 46, f"{lbl} {pct_txt}", tone, font_size=12.5, rx=11))
+    out.append('  <text x="440" y="184" class="muted" style="font-size: 11.5px; font-weight: 600">7-0 discordant wins vs. STORM · 0 merge conflicts</text>')
+
+    out.append('  <rect x="420" y="240" width="348" height="160" rx="15" ry="15" style="fill: var(--surface); stroke: var(--line); stroke-width: 1.2"/>')
+    out.append('  <text x="440" y="269" style="font-size: 14.5px; font-weight: 800; fill: var(--teal)">3-Vendor Combined-30</text>')
+    vendors = [
+        ("DeepSeek", "50.0%", 440),
+        ("Gemini 3", "46.7%", 548),
+        ("Claude 4.5", "43.3%", 656),
+    ]
+    for vlbl, vpct, vx in vendors:
+        out.append(
+            f'  <rect x="{vx}" y="286" width="94" height="58" rx="11" ry="11" '
+            f'style="fill: var(--card); stroke: var(--teal); stroke-width: 1.3"/>'
         )
-        out.append(f'<text x="{lx + 18}" y="{ry + 10}" style="font-size: 11.2px; font-weight: 600">{esc(lbl)}</text>')
-        out.append(f'<rect x="{lx + 124}" y="{ry}" width="142" height="12" rx="3.5" style="fill: var(--faint)"/>')
-        out.append(f'<rect x="{lx + 124}" y="{ry}" width="{w_bar:.1f}" height="12" rx="3.5" class="{cls}" style="fill: var({col})"/>')
-        out.append(f'<text x="{lx + lw - 16}" y="{ry + 10}" text-anchor="end" class="mono" style="font-size: 10.4px; font-weight: 600">{esc(txt)}</text>')
+        out.append(f'  <text x="{vx + 47}" y="308" text-anchor="middle" class="muted" style="font-size: 11px; font-weight: 700">{esc(vlbl)}</text>')
+        out.append(f'  <text x="{vx + 47}" y="331" text-anchor="middle" class="mono" style="font-size: 14px; font-weight: 800; fill: var(--mint)">{esc(vpct)}</text>')
+    out.append('  <text x="440" y="376" class="muted" style="font-size: 11.5px; font-weight: 600">70.0% interleaved schedules · 0 conflicts on all 3</text>')
 
-    out.append(
-        f'<text x="{lx + 18}" y="{by_bot + 122}" class="muted" style="font-size: 11.2px">'
-        f'Cost per completed pass: <tspan style="font-weight: 700; fill: var(--mint)">1.06M ZDEFC</tspan> vs. 1.71M STORM and 2.26M Vanilla</text>'
-    )
+    # Panel 3: All 12 Repositories (x=784..1174)
+    out.append('  <rect x="784" y="64" width="390" height="336" rx="15" ry="15" style="fill: var(--surface); stroke: var(--line); stroke-width: 1.2"/>')
+    out.append('  <text x="804" y="93" style="font-size: 14.5px; font-weight: 800; fill: var(--teal)">12 Repositories (ZDEFC vs. Vanilla)</text>')
 
-    # Right panel: All 12 Repositories from data/figure_data.json
-    rx, ry0, rw, rh = 508, 58, 468, 362
-    out.append(f'<rect x="{rx}" y="{ry0}" width="{rw}" height="{rh}" rx="14" class="card"/>')
-    out.append(f'<text x="{rx + 18}" y="{ry0 + 25}" style="font-size: 14px; font-weight: 700">Per-repository StrictPass across all 12 codebases</text>')
-    out.append(
-        f'<path d="M{rx + 18} {ry0 + 39} h14" style="stroke: var(--mint); stroke-width: 4; stroke-linecap: round"/>'
-        f'<text x="{rx + 38}" y="{ry0 + 43}" style="font-size: 11px">ZDEFC (40/100)</text>'
-        f'<path d="M{rx + 148} {ry0 + 39} h14" style="stroke: var(--other); stroke-width: 4; stroke-linecap: round"/>'
-        f'<text x="{rx + 168}" y="{ry0 + 43}" class="muted" style="font-size: 11px">Vanilla Coop (19/100)</text>'
-    )
-
-    repos = DATA["repos"]
-    bar_x0, bar_w = rx + 134, 218
+    repos = sorted(DATA["repos"], key=lambda r: (-r["n"], r["repo"]))
     for idx, r in enumerate(repos):
-        y = ry0 + 58 + idx * 24.5
+        ry = 114 + idx * 23
         n = r["n"]
-        z_pct = r["ZDEFC"] / n
-        v_pct = r["Vanilla"] / n
-        zw = max(2.0, bar_w * z_pct) if r["ZDEFC"] > 0 else 0.0
-        vw = max(2.0, bar_w * v_pct) if r["Vanilla"] > 0 else 0.0
-        out.append(f'<text x="{rx + 18}" y="{y + 11}" class="mono" style="font-size: 11px; font-weight: 600">{esc(r["repo"])}</text>')
-        out.append(f'<rect x="{bar_x0}" y="{y}" width="{bar_w}" height="13" rx="3.5" style="fill: var(--faint)"/>')
+        z = r["ZDEFC"]
+        v = r["Vanilla"]
+        track_w = 132.0
+        zw = track_w * (z / n) if n else 0.0
+        vw = track_w * (v / n) if n else 0.0
+        out.append(f'  <text x="804" y="{ry + 11}" class="mono" style="font-size: 11.2px; font-weight: 600">{esc(r["repo"])}</text>')
+        out.append(f'  <rect x="932" y="{ry + 2}" width="{track_w:.1f}" height="10" rx="5" ry="5" style="fill: var(--faint)"/>')
         if vw > 0:
-            out.append(f'<rect x="{bar_x0}" y="{y + 7}" width="{vw:.1f}" height="6" rx="2" style="fill: var(--other)"/>')
+            out.append(f'  <rect x="932" y="{ry + 2}" width="{vw:.1f}" height="10" rx="5" ry="5" style="fill: var(--line-strong); opacity: 0.55"/>')
         if zw > 0:
-            cls = tl.anim(
-                [
-                    (0.0, "transform: scaleX(0.08)"),
-                    (0.6 + 0.1 * idx, "transform: scaleX(1)"),
-                    (T - 0.4, "transform: scaleX(1)"),
-                    (T, "transform: scaleX(0.08)"),
-                ],
-                "transform-box: fill-box; transform-origin: left center;",
-            )
-            out.append(f'<rect x="{bar_x0}" y="{y}" width="{zw:.1f}" height="7" rx="2" class="{cls}" style="fill: var(--mint)"/>')
+            out.append(f'  <rect x="932" y="{ry + 2}" width="{max(6.0, zw):.1f}" height="10" rx="5" ry="5" style="fill: var(--mint)"/>')
         out.append(
-            f'<text x="{rx + rw - 16}" y="{y + 10.5}" text-anchor="end" class="mono" style="font-size: 10.8px">'
-            f'<tspan style="font-weight: 700; fill: var(--mint)">{r["ZDEFC"]}</tspan>'
-            f'<tspan class="muted">/{n} (vs {r["Vanilla"]})</tspan></text>'
+            f'  <text x="1154" y="{ry + 11}" text-anchor="end" class="mono" style="font-size: 11px">'
+            f'<tspan style="font-weight: 800; fill: var(--mint)">{z}</tspan>'
+            f'<tspan class="muted">/{n} ({v})</tspan></text>'
         )
 
-    return svg_doc(
+    return svg_wrap(
         W,
         H,
-        "935-episode ZDEFC benchmark results across CooperBench-Lite, unseen OOD-25, and all 12 open-source repositories",
+        "935-episode ZDEFC benchmark summary across CooperBench-Lite, OOD-25, 3 commercial backbones, and all 12 repositories.",
         tl.css(),
         "\n".join(out),
     )
 
 
 def build_badge(left: str, right: str, color: str, icon_svg: str) -> str:
-    lw = int(text_width(left, 11, True) + 28)
-    rw = int(text_width(right, 11, True) + 18)
+    lw = int(len(left) * 6.8 + 28)
+    rw = int(len(right) * 6.8 + 18)
     total = lw + rw
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{total}" height="22" viewBox="0 0 {total} 22" role="img" aria-label="{esc(left)}: {esc(right)}">\n'
@@ -663,7 +655,7 @@ def build_badge(left: str, right: str, color: str, icon_svg: str) -> str:
         f'    <rect x="{lw}" width="{rw}" height="22" fill="{color}"/>\n'
         f'  </g>\n'
         f'  <g transform="translate(7, 4)">{icon_svg}</g>\n'
-        f'  <g fill="#ffffff" font-family="{FONT}" font-size="11" font-weight="600">\n'
+        f'  <g fill="#ffffff" font-family="\'Plus Jakarta Sans\', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">\n'
         f'    <text x="{23 + (lw - 23) / 2:.1f}" y="15" text-anchor="middle">{esc(left)}</text>\n'
         f'    <text x="{lw + rw / 2:.1f}" y="15" text-anchor="middle">{esc(right)}</text>\n'
         f'  </g>\n'
@@ -699,7 +691,7 @@ def main() -> None:
     for fname, (l_txt, r_txt, col, ico) in badges.items():
         (assets_dir / fname).write_text(build_badge(l_txt, r_txt, col, ico), encoding="utf-8")
 
-    print("[OK] Generated overview.svg (synced to docs/assets/), walkthrough.svg, results_frontier.svg, and 5 vector badges")
+    print("[OK] Generated embedded-font overview.svg, walkthrough.svg, results_frontier.svg, and 5 vector badges")
 
 
 if __name__ == "__main__":
