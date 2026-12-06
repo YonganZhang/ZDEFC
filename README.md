@@ -5,13 +5,28 @@
 <p align="center">
   <a href="docs/assets/ZDEFC_TOSEM_Manuscript.pdf"><img src="assets/badge_paper.svg" alt="Paper PDF (22 pp.)"></a>
   <a href="https://yonganzhang.github.io/ZDEFC/"><img src="assets/badge_website.svg" alt="Interactive Website"></a>
-  <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4"><img src="assets/badge_film1.svg" alt="Film 1: The Idea (4:29)"></a>
-  <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4"><img src="assets/badge_film2.svg" alt="Film 2: The Proof (4:17)"></a>
+  <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4"><img src="assets/badge_film1.svg" alt="Part 1: The Idea (4:29)"></a>
+  <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4"><img src="assets/badge_film2.svg" alt="Part 2: The Proof (4:17)"></a>
   <a href="#quick-start"><img src="assets/badge_docker.svg" alt="Docker + CLI Artifact"></a>
 </p>
 
-> [!IMPORTANT]
-> **Core Breakthrough:** Existing multi-agent coding harnesses rely on natural-language chat (which drifts from live code) or pre-write file locks (which serialize 96.7% of runs). **ZDEFC** eliminates both—turning the live repository syntax tree, bounded contract digests, and test-guarded barriers into a zero-dialogue coordination field.
+## Video Overview
+
+<p align="center">
+  <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4">
+    <img src="docs/assets/poster_ep1.jpg" width="100%" alt="Part 1: Why AI coding agents clash and how ZDEFC works"/>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4">
+    <img src="docs/assets/poster_ep2.jpg" width="100%" alt="Part 2: Benchmark results across 935 episodes"/>
+  </a>
+</p>
+
+## Abstract
+
+Existing multi-agent coding harnesses rely on natural-language chat (which drifts from live code) or pre-write file locks (which serialize 96.7% of runs). **ZDEFC** eliminates both—coordinating concurrent coding agents directly through the live repository syntax tree, bounded contract digests, and test-guarded barriers.
 
 ### ✨ At a Glance
 
@@ -29,31 +44,6 @@ ZDEFC lets two coding agents implement concurrent features inside a shared repos
 
 <a id="videos"></a>
 
-## Film walkthroughs
-
-Two narrated short films introduce the core idea and the empirical evaluation. Click either cover below to stream the 1080p MP4 directly, or open the [Website Cinema](https://yonganzhang.github.io/ZDEFC/#videos) to jump between chapters.
-
-<p align="center">
-  <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4">
-    <img src="docs/assets/poster_ep1.jpg" width="100%" alt="Episode 1: The Idea (4:29)">
-  </a>
-</p>
-
-**Episode 1 — The Idea** (`4:29`). Why concurrent coding agents overwrite each other's files or stall behind locks, and how ZDEFC turns the repository syntax tree itself into a silent coordination medium.  
-**[Play 1080p MP4](https://st.yongan.site/share-bj/zdefc-ep1-en.mp4)** &nbsp;|&nbsp; **[Open in Website Cinema](https://yonganzhang.github.io/ZDEFC/#videos)**
-
-<br>
-
-<p align="center">
-  <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4">
-    <img src="docs/assets/poster_ep2.jpg" width="100%" alt="Episode 2: The Proof (4:17)">
-  </a>
-</p>
-
-**Episode 2 — The Proof** (`4:17`). How silent AST-level coordination behaves across twelve open-source repositories, unseen holdout tasks, and three commercial model families.  
-**[Play 1080p MP4](https://st.yongan.site/share-bj/zdefc-ep2-en.mp4)** &nbsp;|&nbsp; **[Open in Website Cinema](https://yonganzhang.github.io/ZDEFC/#videos)**
-
-<a id="q1"></a>
 
 ## Why do two AI coders often perform worse together than alone?
 
