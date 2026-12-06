@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/zdefc_mascot.png" width="136" alt="ZDEFC Zero-Dialogue Mascot"/>
+</p>
+
 <h1 align="center">ZDEFC</h1>
 
 <p align="center"><b>Stigmergic Code Integration: Zero-Dialogue Environmental Fields for Concurrent Multi-Agent Software Engineering</b></p>

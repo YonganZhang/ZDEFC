@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZDEFC — Zero-dialogue multi-agent coding</title>
+<link rel="icon" type="image/png" href="assets/zdefc_mascot.png" />
 <meta name="description" content="Zero-Dialogue Environmental Field Coordination (ZDEFC): concurrent multi-agent software engineering coordinated directly through the shared repository AST.">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -880,6 +881,30 @@
   .foot-links a { color: var(--secondary); }
 
   /* Lightbox */
+  .hero-title-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+  }
+  .hero-mascot {
+    position: absolute;
+    top: -46px;
+    right: -116px;
+    width: 138px;
+    height: auto;
+    pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 14px 24px rgba(14, 116, 144, 0.16));
+    animation: mascotFloat 4.8s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+  @keyframes mascotFloat {
+    0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+    50% { transform: translateY(-9px) rotate(1.5deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-mascot { animation: none !important; }
+  }
   dialog#fig-lightbox {
     max-width: 92vw;
     max-height: 90vh;
@@ -952,7 +977,10 @@
   <section class="hero-band">
     <div class="hero-copy">
       <p class="hero-eyebrow">Zero-Dialogue Environmental Field Coordination</p>
-      <h1>Zero-dialogue multi-agent coding.</h1>
+      <div class="hero-title-wrap">
+        <img class="hero-mascot" src="assets/zdefc_mascot.png" alt="ZDEFC zero-dialogue coding mascots" />
+        <h1>Zero-dialogue multi-agent coding.</h1>
+      </div>
       <p>Peer chat drifts and file locks stall—ZDEFC coordinates concurrent coding agents directly through the live repository itself.</p>
       <div class="hero-actions">
         <button class="btn-pill primary" type="button" onclick="playCinema(0)">Watch the film</button>
