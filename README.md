@@ -27,28 +27,28 @@
 
 ## Video Walkthroughs
 
-Two English-narrated 1080p walkthroughs explain the motivation, two-layer protocol, and 935-episode evaluation (also embedded right at the top of the [Interactive Project Website](https://yonganzhang.github.io/ZDEFC/#videos) with clickable chapter timestamps):
+Two short films walk through the core idea and the empirical results. Watch them directly in the [Project Website Cinema](https://yonganzhang.github.io/ZDEFC/#videos) with chapter markers, or click either cover below to play the 1080p MP4:
 
 <table>
 <tr>
 <td width="50%" valign="top">
   <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4">
-    <img src="docs/assets/poster_ep1.jpg" alt="Episode 1: Why AI Teammates Clash and How ZDEFC Works (4m29s)" width="100%"/>
+    <img src="docs/assets/poster_ep1.jpg" alt="Episode 1: The Idea (4m29s)" width="100%"/>
   </a>
   <p>
-    <strong>Episode 1: Why AI Teammates Clash &amp; How ZDEFC Works</strong> (<code>4m29s</code>)<br/>
-    Concurrent <code>tiktoken/core.py</code> walkthrough, chat drift vs. lock queues, artifact-mediated conditioning, and the two-layer ZDEFC protocol.<br/>
-    <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4"><strong>Watch 1080p MP4</strong></a> | <a href="https://yonganzhang.github.io/ZDEFC/#videos"><strong>Watch with Chapters</strong></a>
+    <strong>Episode 1 — The Idea</strong> (4:29)<br/>
+    Why concurrent coding agents overwrite each other or stall behind locks, and how ZDEFC turns the repository itself into the coordination medium.<br/>
+    <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4"><strong>Play 1080p MP4</strong></a> | <a href="https://yonganzhang.github.io/ZDEFC/#videos"><strong>Open in Website Cinema</strong></a>
   </p>
 </td>
 <td width="50%" valign="top">
   <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4">
-    <img src="docs/assets/poster_ep2.jpg" alt="Episode 2: 935-Episode Benchmark and Cost Frontier (4m17s)" width="100%"/>
+    <img src="docs/assets/poster_ep2.jpg" alt="Episode 2: The Proof (4m17s)" width="100%"/>
   </a>
   <p>
-    <strong>Episode 2: 935-Episode Benchmark &amp; Cost Frontier</strong> (<code>4m17s</code>)<br/>
-    935-episode CooperBench campaign, 100-pair <code>File-OCC-Base</code> granularity control (<code>72</code> rejections, <code>p = 1.00</code>), 12-repo and <code>OOD-25</code> holdout generalization, <code>1.06M</code> token frontier, and <code>70.0%</code> interleaved concurrency.<br/>
-    <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4"><strong>Watch 1080p MP4</strong></a> | <a href="https://yonganzhang.github.io/ZDEFC/#videos"><strong>Watch with Chapters</strong></a>
+    <strong>Episode 2 — The Proof</strong> (4:17)<br/>
+    How ZDEFC performs across real repositories, multiple model families, and unseen tasks—doubling resolution without merge conflicts.<br/>
+    <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4"><strong>Play 1080p MP4</strong></a> | <a href="https://yonganzhang.github.io/ZDEFC/#videos"><strong>Open in Website Cinema</strong></a>
   </p>
 </td>
 </tr>
@@ -100,7 +100,7 @@ Biologists call this mechanism **stigmergy**: indirect coordination through the 
 
 ## Q3: Try It Yourself — How Does ZDEFC Handle Real Coding Clashes?
 
-Step through three progressive scenarios interactively on the **[Warm-Paper Project Website Playground](https://yonganzhang.github.io/ZDEFC/#walkthrough)**:
+Step through three everyday multi-agent clashes on the **[Interactive Project Website](https://yonganzhang.github.io/ZDEFC/#walkthrough)**:
 
 | Scenario | Concrete Multi-Agent Clash | `Vanilla Chat` | `Pre-Write Lock` | `ZDEFC` (`Chat = 0`, Lock-Free) | Interactive Link |
 |---|---|---|---|---|---|
