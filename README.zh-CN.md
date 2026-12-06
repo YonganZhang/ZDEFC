@@ -42,29 +42,21 @@
 
 ## 🎬 视频导览
 
+### 研究背景
+
 <p align="center">
   <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4">
-    <img src="docs/assets/poster_ep1_play.jpg" width="100%" alt="上集：核心思想与协议设计 (4:29) — 点击播放 1080p 高清视频"/>
+    <img src="docs/assets/poster_ep1_play.jpg" width="100%" alt="Part 1: Research Background"/>
   </a>
 </p>
 
-**🎞️ 上集 · 方法原理篇（`4:29`，中英双语字幕）：** 为什么多个编程智能体一起改代码不是互相覆盖就是排队干等？ZDEFC 如何把实时语法树本身变成“零对话”协同媒介？  
-**[▶️ 直接播放 1080p MP4](https://st.yongan.site/share-bj/zdefc-ep1-en.mp4)** &nbsp;·&nbsp; **[🌐 在项目官网影院按章节观看](https://yonganzhang.github.io/ZDEFC/#videos)**
-
-<br>
+### 实验结果
 
 <p align="center">
   <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4">
-    <img src="docs/assets/poster_ep2_play.jpg" width="100%" alt="下集：935 轮容器实证检验 (4:17) — 点击播放 1080p 高清视频"/>
+    <img src="docs/assets/poster_ep2_play.jpg" width="100%" alt="Part 2: Experimental Results"/>
   </a>
 </p>
-
-**🎞️ 下集 · 实验证据篇（`4:17`，中英双语字幕）：** 在 935 轮容器化评测、12 个真实开源仓库、分布外盲测集与 3 家商业大模型基座上，零对话环境场协同表现如何？  
-**[▶️ 直接播放 1080p MP4](https://st.yongan.site/share-bj/zdefc-ep2-en.mp4)** &nbsp;·&nbsp; **[🌐 在项目官网影院按章节观看](https://yonganzhang.github.io/ZDEFC/#videos)**
-
----
-
-<a id="abstract"></a>
 
 ## 📄 核心摘要
 

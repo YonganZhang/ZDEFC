@@ -42,29 +42,21 @@
 
 ## 🎬 Video Overview
 
+### Research Background
+
 <p align="center">
   <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4">
-    <img src="docs/assets/poster_ep1_play.jpg" width="100%" alt="Episode 1: The Idea (4:29) — Click to stream 1080p MP4"/>
+    <img src="docs/assets/poster_ep1_play.jpg" width="100%" alt="Part 1: Research Background"/>
   </a>
 </p>
 
-**🎞️ Episode 1 — The Idea (`4:29`):** Why concurrent coding agents overwrite each other's files or stall behind locks, and how ZDEFC turns the live syntax tree into a silent coordination medium.  
-**[▶️ Stream 1080p MP4](https://st.yongan.site/share-bj/zdefc-ep1-en.mp4)** &nbsp;·&nbsp; **[🌐 Open in Website Cinema](https://yonganzhang.github.io/ZDEFC/#videos)**
-
-<br>
+### Experimental Results
 
 <p align="center">
   <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4">
-    <img src="docs/assets/poster_ep2_play.jpg" width="100%" alt="Episode 2: The Proof (4:17) — Click to stream 1080p MP4"/>
+    <img src="docs/assets/poster_ep2_play.jpg" width="100%" alt="Part 2: Experimental Results"/>
   </a>
 </p>
-
-**🎞️ Episode 2 — The Proof (`4:17`):** How zero-dialogue AST coordination behaves across 935 containerized episodes, 12 open-source repositories, unseen holdout tasks, and 3 commercial model families.  
-**[▶️ Stream 1080p MP4](https://st.yongan.site/share-bj/zdefc-ep2-en.mp4)** &nbsp;·&nbsp; **[🌐 Open in Website Cinema](https://yonganzhang.github.io/ZDEFC/#videos)**
-
----
-
-<a id="abstract"></a>
 
 ## 📄 Abstract
 
