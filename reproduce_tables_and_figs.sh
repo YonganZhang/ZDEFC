@@ -3,7 +3,7 @@ set -euo pipefail
 
 diff -q data/figure_data.json docs/assets/figure_data.json
 diff -q assets/overview.svg docs/assets/overview.svg
-python3 scripts/zdefc_demo.py --mode splice >/dev/null
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/zdefc_demo.py --mode splice >/dev/null
 
 python3 - <<'PY'
 import json, pathlib
