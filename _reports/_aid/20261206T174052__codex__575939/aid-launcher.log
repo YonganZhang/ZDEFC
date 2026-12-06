@@ -1,4 +1,0 @@
-📋 job: 20261206T174052__codex__575939
-📁 report: /mnt/data/yongan-admin-2/worktrees/team-team-aaa1a9a85e7e-team-282/_paper/zdefc_open_source_release/_reports/_aid/20261206T174052__codex__575939
-🖥️  tmux: tmux attach -t llm_20261206T174052__codex__575939
-⏳ detached: poll /mnt/data/yongan-admin-2/worktrees/team-team-aaa1a9a85e7e-team-282/_paper/zdefc_open_source_release/_reports/_aid/20261206T174052__codex__575939/status.md or llm-jobs.sh --repo /mnt/data/yongan-admin-2/worktrees/team-team-aaa1a9a85e7e-team-282/_paper/zdefc_open_source_release --json
