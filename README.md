@@ -6,23 +6,18 @@
 
 **Anonymous Authors**, Double-Anonymous Review Artifact for ACM TOSEM
 
-[![Project Website](https://img.shields.io/badge/Interactive%20Website-Videos%20%26%20Playground-1D4E4F?style=flat-square)](https://yonganzhang.github.io/ZDEFC/)
-[![ACM TOSEM PDF](https://img.shields.io/badge/ACM%20TOSEM-Paper%20PDF%20(22%20pp.)-1E5E3A?style=flat-square)](docs/assets/ZDEFC_TOSEM_Manuscript.pdf)
-[![CooperBench](https://img.shields.io/badge/CooperBench-935%20Docker%20Episodes-1D4E4F?style=flat-square)](#results)
-[![Zero Peer Chat](https://img.shields.io/badge/Protocol-Chat%20%3D%200%2C%20Lock--Free-1E5E3A?style=flat-square)](#architecture)
-[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square)](#reproduce)
-[![MIT License](https://img.shields.io/badge/License-MIT-5A554C?style=flat-square)](LICENSE)
+[![Project Website](https://img.shields.io/badge/Website-Film%20%26%20Interactive%20Demo-0071E3?style=flat-square)](https://yonganzhang.github.io/ZDEFC/)
+[![ACM TOSEM PDF](https://img.shields.io/badge/ACM%20TOSEM-Paper%20PDF%20(22%20pp.)-1D1D1F?style=flat-square)](docs/assets/ZDEFC_TOSEM_Manuscript.pdf)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-0071E3?style=flat-square)](#reproduce)
+[![MIT License](https://img.shields.io/badge/License-MIT-6E6E73?style=flat-square)](LICENSE)
 
 <p>
-  <a href="#videos"><strong>Video Walkthroughs</strong></a> |
-  <a href="#q1"><strong>Q1: Why Pairs Fail</strong></a> |
-  <a href="#architecture"><strong>Q2: Stigmergy</strong></a> |
-  <a href="#walkthrough"><strong>Q3: Interactive Playground</strong></a> |
-  <a href="#results"><strong>Q4: 935-Episode Results</strong></a> |
-  <a href="#reproduce"><strong>Q5: Reproduce &amp; Cite</strong></a>
+  <a href="#videos"><strong>Film</strong></a> |
+  <a href="#walkthrough"><strong>Interactive Demo</strong></a> |
+  <a href="#architecture"><strong>Architecture</strong></a> |
+  <a href="#results"><strong>Benchmark</strong></a> |
+  <a href="#reproduce"><strong>Reproduce</strong></a>
 </p>
-
-**935 Docker episodes across 12 repositories and 3 commercial backbones: `40.0%` StrictPass (`2.1x` Vanilla Coop), `0/215` post-barrier merge conflicts, `1.06M` tokens per completed pass**
 
 </div>
 
