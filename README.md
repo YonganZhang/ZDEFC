@@ -1,14 +1,6 @@
 <p align="center">
-  <img src="assets/zdefc_mascot.png" width="260" alt="ZDEFC Zero-Dialogue Mascot"/>
+  <img src="assets/banner_hero.svg" width="100%" alt="ZDEFC — Zero-dialogue multi-agent coding"/>
 </p>
-
-<h1 align="center">ZDEFC</h1>
-
-<p align="center"><b>Stigmergic Code Integration: Zero-Dialogue Environmental Fields for Concurrent Multi-Agent Software Engineering</b></p>
-
-<p align="center"><b>Zero-dialogue multi-agent coding.</b> Peer chat drifts and file locks stall—ZDEFC coordinates concurrent coding agents directly through the live repository itself.</p>
-
-<p align="center">Anonymous Authors &nbsp;&nbsp;|&nbsp;&nbsp; Double-Anonymous Review Artifact for ACM TOSEM</p>
 
 <p align="center">
   <a href="docs/assets/ZDEFC_TOSEM_Manuscript.pdf"><img src="assets/badge_paper.svg" alt="Paper PDF (22 pp.)"></a>
@@ -17,6 +9,19 @@
   <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4"><img src="assets/badge_film2.svg" alt="Film 2: The Proof (4:17)"></a>
   <a href="#quick-start"><img src="assets/badge_docker.svg" alt="Docker + CLI Artifact"></a>
 </p>
+
+> [!IMPORTANT]
+> **Core Breakthrough:** Existing multi-agent coding harnesses rely on natural-language chat (which drifts from live code) or pre-write file locks (which serialize 96.7% of runs). **ZDEFC** eliminates both—turning the live repository syntax tree, bounded contract digests, and test-guarded barriers into a zero-dialogue coordination field.
+
+### ✨ At a Glance
+
+| | Capability |
+|---|---|
+| 🔇 | **Zero Peer Chat:** Agents never exchange free-form natural-language messages—zero paraphrasing drift |
+| 🔓 | **Lock-Free Concurrency:** Child-masked `AST-OCC` splices sibling methods in the same file without pre-write leases |
+| 📡 | **Bounded Awareness (`BOFCQ`):** Compact `≤ 512`-token contract digests + 1-hop `Ant` alerts keep callers aligned across files |
+| 🛡️ | **Living Regression Guard (`Termite`):** Catches partner test regressions immediately and runs targeted 1-shot repair before integration |
+| 🧊 | **Zero Post-Barrier Conflicts:** Symmetric tree-hash-cached barrier seals identical joint snapshots (`0 / 215` merge conflicts across 3 LLM families) |
 
 <p align="center"><img src="assets/overview.svg" width="100%" alt="How a ZDEFC episode works: two coding agents edit a shared repository in parallel with zero peer chat and zero pre-write locks, coordinating through child-masked AST-OCC slots, bounded BOFCQ signature digests, bio-inspired swarm cues, and a symmetric test-guarded barrier."></p>
 
