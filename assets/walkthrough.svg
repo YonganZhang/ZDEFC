@@ -1,125 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-label="ZDEFC Concrete Code Walkthrough: AST-OCC Sibling Splice, BOFCQ Digest, and Symmetric Barrier">
-  <style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 386" width="1000" height="386" role="img" aria-label="Three concrete coding clashes resolved by ZDEFC: same-file AST splicing, cross-file BOFCQ + Ant alignment, and symmetric barrier with Termite guard">
+<title>Three concrete coding clashes resolved by ZDEFC: same-file AST splicing, cross-file BOFCQ + Ant alignment, and symmetric barrier with Termite guard</title>
+<defs><marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--muted)"/></marker></defs>
+<style>
+  :root {
+    --bg: #ffffff; --card: #f7f9fa; --line: #d5dde3; --text: #1c2228; --muted: #5a6672; --faint: #edf1f4;
+    --grid: #eef2f5;
+    --teal: #0e7490; --teal-soft: #e3f3f7;
+    --caramel: #a64b2a; --caramel-soft: #fdf0ea;
+    --mint: #137333; --mint-soft: #e6f4ea;
+    --bad: #c5221f; --bad-soft: #fce8e6;
+    --other: #94a3b8;
+  }
+  @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #F7F9FB; --card: #FFFFFF; --code: #0F172A; --code-ink: #E2E8F0; --code-muted: #94A3B8;
-      --border: #CBD5E1; --ink: #0F172A; --muted: #475569;
-      --accent: #0F4C81; --accent-soft: #EBF3FA; --good: #11633B; --good-soft: #E9F6EE;
+      --bg: #0d1117; --card: #161b22; --line: #30363d; --text: #e6edf3; --muted: #9198a1; --faint: #21262d;
+      --grid: #1c222b;
+      --teal: #38bdf8; --teal-soft: #112a38;
+      --caramel: #fb923c; --caramel-soft: #362013;
+      --mint: #4ade80; --mint-soft: #122d1e;
+      --bad: #f87171; --bad-soft: #3b1618;
+      --other: #64748b;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0E1319; --card: #161D26; --code: #0A0E13; --code-ink: #E2E8F0; --code-muted: #94A3B8;
-        --border: #2B3645; --ink: #F1F5F9; --muted: #94A3B8;
-        --accent: #5EA2E0; --accent-soft: #152538; --good: #45C486; --good-soft: #12281D;
-      }
-    }
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
-    .bg { fill: var(--bg); }
-    .panel { fill: var(--card); stroke: var(--border); stroke-width: 1.4; rx: 6; }
-    .codebox { fill: var(--code); stroke: var(--border); stroke-width: 1; rx: 4; }
-    .hdr { font-size: 13px; font-weight: 700; }
-    .kicker { font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 700; }
-    .sub { font-size: 10.5px; fill: var(--muted); }
-    .ct { font-family: ui-monospace, Menlo, monospace; font-size: 10px; fill: var(--code-ink); }
-    .cm { font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; fill: var(--code-muted); }
-    .ca { font-family: ui-monospace, Menlo, monospace; font-size: 10px; fill: #6EE7B7; }
-    .cb { font-family: ui-monospace, Menlo, monospace; font-size: 10px; fill: #93C5FD; }
-    .cs { font-family: ui-monospace, Menlo, monospace; font-size: 10px; fill: #FDE68A; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: var(--text); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .muted { fill: var(--muted); }
+  .card { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+  .line { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .arrow { stroke: var(--muted); stroke-width: 1.6; fill: none; marker-end: url(#head); }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
 
-    /* Single unified 9s clock across all 3 walkthrough phases (cross-browser transform only) */
-    .step1 { animation: s1 9s ease-in-out infinite; }
-    .step2 { animation: s2 9s ease-in-out infinite; }
-    .step3 { animation: s3 9s ease-in-out infinite; }
-    .wire1 { fill: none; stroke: var(--good); stroke-width: 2.2; stroke-dasharray: 7 5; animation: flow1 9s linear infinite; }
-    .wire2 { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 7 5; animation: flow2 9s linear infinite; }
-    .pulsebar { fill: var(--accent); animation: scan 9s linear infinite; }
-
-    @keyframes s1 { 0%, 31% { opacity: 1; } 36%, 94% { opacity: 0.65; } 100% { opacity: 1; } }
-    @keyframes s2 { 0%, 28% { opacity: 0.65; } 33%, 64% { opacity: 1; } 69%, 100% { opacity: 0.65; } }
-    @keyframes s3 { 0%, 61% { opacity: 0.65; } 66%, 96% { opacity: 1; } 100% { opacity: 0.65; } }
-    @keyframes flow1 { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -120; } }
-    @keyframes flow2 { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -120; } }
-    @keyframes scan {
-      0% { transform: translateX(0px); }
-      33% { transform: translateX(311px); }
-      66% { transform: translateX(622px); }
-      100% { transform: translateX(0px); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transform: none !important; opacity: 1 !important; }
-    }
-  </style>
-
-  <rect class="bg" width="960" height="310" rx="8"/>
-  <text x="24" y="28" class="hdr" style="font-size:14.5px;">Concrete Walkthrough: Concurrent Sibling Edits in tiktoken/core.py</text>
-  <text x="936" y="28" text-anchor="end" class="kicker" style="fill:var(--accent);">Chat = 0, Lock-Free</text>
-
-  <!-- Unified progress track -->
-  <rect x="24" y="38" width="912" height="3" rx="1.5" fill="var(--border)"/>
-  <rect class="pulsebar" x="24" y="38" width="290" height="3" rx="1.5"/>
-
-  <!-- Step 1: Child-Masked AST-OCC -->
-  <g class="step1">
-    <rect class="panel" x="24" y="54" width="290" height="232"/>
-    <text x="38" y="75" class="kicker" style="fill:var(--good);">Step 1: Writing (AST-OCC)</text>
-    <text x="38" y="93" class="hdr">Sibling AST Splice</text>
-    <text x="38" y="108" class="sub">Child-masked SHA256 keeps siblings unblocked</text>
-
-    <rect class="codebox" x="36" y="118" width="266" height="122"/>
-    <text x="46" y="135" class="cm"># class Encoding hashes &lt;CHILD:c&gt; slots</text>
-    <text x="46" y="151" class="cb">def encode(self, text, ...):  <tspan class="cm"># Agent 1</tspan></text>
-    <text x="46" y="166" class="ca">+   if transformers: return self._enc()</text>
-    <text x="46" y="185" class="cb">def decode_batch(self, batch): <tspan class="cm"># Agent 2</tspan></text>
-    <text x="46" y="200" class="ca">+   if self._pool(batch): return par()</text>
-    <text x="46" y="220" class="cm"># Stale read -&gt; local ±30-line refresh_hint</text>
-    <text x="46" y="233" class="cm"># 101/101 Lite-100 rejections fixed locally</text>
-
-    <rect x="36" y="249" width="266" height="24" rx="4" fill="var(--good-soft)"/>
-    <text x="169" y="265" text-anchor="middle" class="kicker" style="fill:var(--good);">Admitted in place, 0 locks acquired</text>
-  </g>
-
-  <path class="wire1" d="M 314 170 L 331 170"/>
-  <polygon points="329,165 337,170 329,175" fill="var(--good)"/>
-
-  <!-- Step 2: Bounded BOFCQ + Swarm Digest -->
-  <g class="step2">
-    <rect class="panel" x="335" y="54" width="290" height="232"/>
-    <text x="349" y="75" class="kicker" style="fill:var(--accent);">Step 2: Coordination (BOFCQ + Swarm)</text>
-    <text x="349" y="93" class="hdr">Bounded Turn-Start Digest</text>
-    <text x="349" y="108" class="sub">Extracted from committed code (≤ 512 tok)</text>
-
-    <rect class="codebox" x="347" y="118" width="266" height="122"/>
-    <text x="357" y="135" class="cm">// Turn-start JSON injected to Agent 2</text>
-    <text x="357" y="151" class="cb">"symbol"<tspan class="ct">: </tspan><tspan class="cs">"Encoding.encode:FunctionDef"</tspan></text>
-    <text x="357" y="166" class="cb">"status"<tspan class="ct">: </tspan><tspan class="ca">"verified_pass"</tspan></text>
-    <text x="357" y="182" class="cb">"delta"<tspan class="ct">: </tspan><tspan class="cs">"+ if transformers: ..."</tspan></text>
-    <text x="357" y="200" class="cb">"pheromone_alerts"<tspan class="ct">: </tspan><tspan class="cs">[1-hop, τ=0.50]</tspan></text>
-    <text x="357" y="216" class="cb">"firefly_beacon"<tspan class="ct">: </tspan><tspan class="cs">{pulse: "1/2", sig}</tspan></text>
-    <text x="357" y="233" class="cm">// Zero natural-language peer chat</text>
-
-    <rect x="347" y="249" width="266" height="24" rx="4" fill="var(--accent-soft)"/>
-    <text x="480" y="265" text-anchor="middle" class="kicker" style="fill:var(--accent);">Artifact-mediated, 0 chat tokens</text>
-  </g>
-
-  <path class="wire2" d="M 625 170 L 642 170"/>
-  <polygon points="640,165 648,170 640,175" fill="var(--accent)"/>
-
-  <!-- Step 3: Termite Mold & Symmetric Barrier -->
-  <g class="step3">
-    <rect class="panel" x="646" y="54" width="290" height="232"/>
-    <text x="660" y="75" class="kicker" style="fill:var(--good);">Step 3: Integration (Mold + Barrier)</text>
-    <text x="660" y="93" class="hdr">Joint Snapshot Sealing</text>
-    <text x="660" y="108" class="sub">1-shot repair guard + tree-hash cached seal</text>
-
-    <rect class="codebox" x="658" y="118" width="266" height="122"/>
-    <text x="668" y="135" class="cm">// Agent 1 passes first -&gt; 0-token wait</text>
-    <text x="668" y="151" class="cb">submit(a1) <tspan class="ct">-&gt; </tspan><tspan class="cs">deferred_barrier: true</tspan></text>
-    <text x="668" y="170" class="cm">// Termite guards coupled edits (2-step):</text>
-    <text x="668" y="185" class="ca">1st fail -&gt; termite_repair (1-shot)</text>
-    <text x="668" y="200" class="cb">2nd fail -&gt; termite_warning (non-block)</text>
-    <text x="668" y="219" class="cm">// Agent 2 submits on joint tree T_t':</text>
-    <text x="668" y="233" class="ca">Δ₁ = Δ₂ = diff(T₀, T_t')  (0.0s hit)</text>
-
-    <rect x="658" y="249" width="266" height="24" rx="4" fill="var(--good-soft)"/>
-    <text x="791" y="265" text-anchor="middle" class="kicker" style="fill:var(--good);">0 / 215 post-barrier conflicts</text>
-  </g>
+  @keyframes w1k { 0.000% { opacity: 0.12 } 1.658% { opacity: 0.12 } 3.750% { opacity: 1 } 35.000% { opacity: 1 } 37.083% { opacity: 0.12 } 100.000% { opacity: 0.12 } }
+  .w1 { animation: w1k 12.0s linear infinite;  }
+  @keyframes w2k { 0.000% { opacity: 0.12 } 33.325% { opacity: 0.12 } 35.417% { opacity: 1 } 68.333% { opacity: 1 } 70.417% { opacity: 0.12 } 100.000% { opacity: 0.12 } }
+  .w2 { animation: w2k 12.0s linear infinite;  }
+  @keyframes w3k { 0.000% { opacity: 0.12 } 66.658% { opacity: 0.12 } 68.750% { opacity: 1 } 98.333% { opacity: 1 } 100.000% { opacity: 0.12 } 100.000% { opacity: 0.12 } }
+  .w3 { animation: w3k 12.0s linear infinite;  }
+</style>
+<rect x="0.5" y="0.5" width="999" height="385" rx="16" style="fill: var(--bg); stroke: var(--line)"/>
+<text x="24" y="38" style="font-size: 18.5px; font-weight: 700">Three real coding clashes</text><text x="296" y="38" class="muted" style="font-size: 13px">how ZDEFC resolves same-file edits, cross-file signature changes, and coupled tests</text>
+<rect x="21" y="63" width="310" height="298" rx="16" class="w1" style="fill: none; stroke: var(--teal); stroke-width: 2.2; stroke-opacity: 0.4"/>
+<rect x="24" y="66" width="304" height="292" rx="14" class="card"/>
+<rect x="40" y="82" width="272" height="28" rx="7" style="fill: var(--teal-soft)"/>
+<text x="52" y="100.5" style="font-size: 12.5px; font-weight: 700; fill: var(--teal)">Clash 1: Same file</text>
+<text x="42" y="132" class="mono muted" style="font-size: 11.5px">tiktoken/core.py</text>
+<rect x="40" y="150" width="272" height="32" rx="7" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.1"/>
+<text x="49" y="170" style="font-size: 10.8px; font-weight: 700; fill: var(--teal)">Agent 1:</text>
+<text x="120" y="170" class="mono" style="font-size: 10.1px">def encode(self, text)</text>
+<rect x="40" y="190" width="272" height="32" rx="7" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.1"/>
+<text x="49" y="210" style="font-size: 10.8px; font-weight: 700; fill: var(--caramel)">Agent 2:</text>
+<text x="120" y="210" class="mono" style="font-size: 10.1px">def decode_batch(self, batch)</text>
+<rect x="40" y="230" width="272" height="32" rx="7" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.1"/>
+<text x="49" y="250" style="font-size: 10.8px; font-weight: 700; fill: var(--bad)">Chat/Lock:</text>
+<text x="120" y="250" class="mono" style="font-size: 10.1px">33–45 confl. or 96.7% serial</text>
+<rect x="40" y="270" width="272" height="32" rx="7" style="fill: var(--mint-soft); stroke: var(--mint); stroke-width: 1.1"/>
+<text x="49" y="290" style="font-size: 10.8px; font-weight: 700; fill: var(--mint)">ZDEFC:</text>
+<text x="120" y="290" class="mono" style="font-size: 10.1px">Child-masked slots splice live</text>
+<circle cx="50" cy="337" r="8" style="fill: var(--mint)"/><path d="M46.5 337.0 l2.6 2.6 l4.5 -5.1" style="fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"/>
+<text x="66" y="341" style="font-size: 11.5px; font-weight: 600; fill: var(--mint)">101 / 101 stale writes fixed locally</text>
+<rect x="345" y="63" width="310" height="298" rx="16" class="w2" style="fill: none; stroke: var(--caramel); stroke-width: 2.2; stroke-opacity: 0.4"/>
+<rect x="348" y="66" width="304" height="292" rx="14" class="card"/>
+<rect x="364" y="82" width="272" height="28" rx="7" style="fill: var(--caramel-soft)"/>
+<text x="376" y="100.5" style="font-size: 12.5px; font-weight: 700; fill: var(--caramel)">Clash 2: Renamed parameter</text>
+<text x="366" y="132" class="mono muted" style="font-size: 11.5px">format.py -&gt; export_csv.py</text>
+<rect x="364" y="150" width="272" height="32" rx="7" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.1"/>
+<text x="373" y="170" style="font-size: 10.8px; font-weight: 700; fill: var(--teal)">Agent 1:</text>
+<text x="444" y="170" class="mono" style="font-size: 10.1px">renames sep -&gt; delimiter</text>
+<rect x="364" y="190" width="272" height="32" rx="7" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.1"/>
+<text x="373" y="210" style="font-size: 10.8px; font-weight: 700; fill: var(--caramel)">Agent 2:</text>
+<text x="444" y="210" class="mono" style="font-size: 10.1px">writes caller export_csv()</text>
+<rect x="364" y="230" width="272" height="32" rx="7" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.1"/>
+<text x="373" y="250" style="font-size: 10.8px; font-weight: 700; fill: var(--bad)">Chat/Lock:</text>
+<text x="444" y="250" class="mono" style="font-size: 10.1px">stale prose -&gt; TypeError</text>
+<rect x="364" y="270" width="272" height="32" rx="7" style="fill: var(--mint-soft); stroke: var(--mint); stroke-width: 1.1"/>
+<text x="373" y="290" style="font-size: 10.8px; font-weight: 700; fill: var(--mint)">ZDEFC:</text>
+<text x="444" y="290" class="mono" style="font-size: 10.1px">BOFCQ + Ant 1-hop align call</text>
+<circle cx="374" cy="337" r="8" style="fill: var(--mint)"/><path d="M370.5 337.0 l2.6 2.6 l4.5 -5.1" style="fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"/>
+<text x="390" y="341" style="font-size: 11.5px; font-weight: 600; fill: var(--mint)">≤ 512-token verified signature receipt</text>
+<rect x="669" y="63" width="310" height="298" rx="16" class="w3" style="fill: none; stroke: var(--mint); stroke-width: 2.2; stroke-opacity: 0.4"/>
+<rect x="672" y="66" width="304" height="292" rx="14" class="card"/>
+<rect x="688" y="82" width="272" height="28" rx="7" style="fill: var(--mint-soft)"/>
+<text x="700" y="100.5" style="font-size: 12.5px; font-weight: 700; fill: var(--mint)">Clash 3: Coupled tests</text>
+<text x="690" y="132" class="mono muted" style="font-size: 11.5px">cart.py ($50 rule + $10 coupon)</text>
+<rect x="688" y="150" width="272" height="32" rx="7" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.1"/>
+<text x="697" y="170" style="font-size: 10.8px; font-weight: 700; fill: var(--teal)">Agent 1:</text>
+<text x="768" y="170" class="mono" style="font-size: 10.1px">passes $50 shipping test early</text>
+<rect x="688" y="190" width="272" height="32" rx="7" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.1"/>
+<text x="697" y="210" style="font-size: 10.8px; font-weight: 700; fill: var(--caramel)">Agent 2:</text>
+<text x="768" y="210" class="mono" style="font-size: 10.1px">applies $10 coupon ($45 total)</text>
+<rect x="688" y="230" width="272" height="32" rx="7" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.1"/>
+<text x="697" y="250" style="font-size: 10.8px; font-weight: 700; fill: var(--bad)">Chat/Lock:</text>
+<text x="768" y="250" class="mono" style="font-size: 10.1px">early exit misses $5 bug</text>
+<rect x="688" y="270" width="272" height="32" rx="7" style="fill: var(--mint-soft); stroke: var(--mint); stroke-width: 1.1"/>
+<text x="697" y="290" style="font-size: 10.8px; font-weight: 700; fill: var(--mint)">ZDEFC:</text>
+<text x="768" y="290" class="mono" style="font-size: 10.1px">0-tok barrier + Termite 1-shot</text>
+<circle cx="698" cy="337" r="8" style="fill: var(--mint)"/><path d="M694.5 337.0 l2.6 2.6 l4.5 -5.1" style="fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"/>
+<text x="714" y="341" style="font-size: 11.5px; font-weight: 600; fill: var(--mint)">Identical tree Δ₁ = Δ₂, 0 / 215 conflicts</text>
 </svg>
