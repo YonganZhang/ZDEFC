@@ -7,85 +7,92 @@
 <meta name="description" content="Zero-Dialogue Environmental Field Coordination (ZDEFC): turning the shared repository into a lock-free, zero-dialogue coordination medium across 935 Dockerized episodes.">
 <style>
   :root {
-    --canvas: #F7F9FB;
-    --surface: #EEF2F6;
+    --canvas: #F6F8FB;
+    --surface: #EDF1F6;
     --sheet: #FFFFFF;
-    --ink: #0F172A;
-    --ink-soft: #334155;
-    --muted: #475569;
-    --rule: #D6DEE8;
+    --ink: #0B1220;
+    --ink-soft: #2D3A4B;
+    --muted: #526173;
+    --rule: #D5DFEC;
     --rule-strong: #94A3B8;
-    --accent: #0F4C81;
-    --accent-hover: #0B3A63;
+    --accent: #0D4F8B;
+    --accent-hover: #093B69;
     --accent-fg: #FFFFFF;
-    --accent-tint: #EBF3FA;
-    --diff-add: #11633B;
-    --diff-add-bg: #E9F6EE;
-    --conflict: #A61B34;
-    --conflict-bg: #FDECEF;
-    --code-bg: #0F172A;
-    --code-bar: #162033;
-    --code-ink: #E2E8F0;
-    --code-muted: #94A3B8;
-    --code-border: #263348;
+    --accent-tint: #E8F1FA;
+    --ok: #0E6B45;
+    --ok-bg: #E6F5EE;
+    --warn: #9A5508;
+    --warn-bg: #FEF4E6;
+    --err: #AF1D32;
+    --err-bg: #FCECEF;
+    --code-bg: #0D1522;
+    --code-bar: #152033;
+    --code-ink: #E5ECF4;
+    --code-muted: #93A3B8;
+    --code-border: #243247;
     --fig-plate: #FFFFFF;
-    --nav-bg: rgba(247, 249, 251, 0.92);
-    --font-sans: "Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --nav-bg: rgba(246, 248, 251, 0.93);
+    --font-serif: "Source Serif 4", "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --canvas: #0E1319;
-      --surface: #151C24;
-      --sheet: #18202A;
-      --ink: #F1F5F9;
-      --ink-soft: #CBD5E1;
-      --muted: #94A3B8;
-      --rule: #263140;
-      --rule-strong: #475569;
-      --accent: #5EA2E0;
-      --accent-hover: #7FB7EB;
-      --accent-fg: #081018;
-      --accent-tint: #152538;
-      --diff-add: #45C486;
-      --diff-add-bg: #12281D;
-      --conflict: #EA6B7E;
-      --conflict-bg: #2F171D;
-      --code-bg: #0A0E13;
-      --code-bar: #111822;
-      --code-ink: #E2E8F0;
-      --code-muted: #94A3B8;
-      --code-border: #232F40;
+      --canvas: #0C1016;
+      --surface: #151D27;
+      --sheet: #121821;
+      --ink: #EEF3F8;
+      --ink-soft: #C9D4E2;
+      --muted: #8FA0B5;
+      --rule: #243040;
+      --rule-strong: #46566B;
+      --accent: #64A8EB;
+      --accent-hover: #86BBEF;
+      --accent-fg: #071019;
+      --accent-tint: #142538;
+      --ok: #45C88D;
+      --ok-bg: #11291F;
+      --warn: #F4B659;
+      --warn-bg: #2E2110;
+      --err: #F07588;
+      --err-bg: #2E151B;
+      --code-bg: #090D13;
+      --code-bar: #101722;
+      --code-ink: #E5ECF4;
+      --code-muted: #8E9FB4;
+      --code-border: #222F42;
       --fig-plate: #F8FAFC;
-      --nav-bg: rgba(14, 19, 25, 0.92);
+      --nav-bg: rgba(12, 16, 22, 0.93);
     }
   }
 
   :root[data-theme="dark"] {
-    --canvas: #0E1319;
-    --surface: #151C24;
-    --sheet: #18202A;
-    --ink: #F1F5F9;
-    --ink-soft: #CBD5E1;
-    --muted: #94A3B8;
-    --rule: #263140;
-    --rule-strong: #475569;
-    --accent: #5EA2E0;
-    --accent-hover: #7FB7EB;
-    --accent-fg: #081018;
-    --accent-tint: #152538;
-    --diff-add: #45C486;
-    --diff-add-bg: #12281D;
-    --conflict: #EA6B7E;
-    --conflict-bg: #2F171D;
-    --code-bg: #0A0E13;
-    --code-bar: #111822;
-    --code-ink: #E2E8F0;
-    --code-muted: #94A3B8;
-    --code-border: #232F40;
+    --canvas: #0C1016;
+    --surface: #151D27;
+    --sheet: #121821;
+    --ink: #EEF3F8;
+    --ink-soft: #C9D4E2;
+    --muted: #8FA0B5;
+    --rule: #243040;
+    --rule-strong: #46566B;
+    --accent: #64A8EB;
+    --accent-hover: #86BBEF;
+    --accent-fg: #071019;
+    --accent-tint: #142538;
+    --ok: #45C88D;
+    --ok-bg: #11291F;
+    --warn: #F4B659;
+    --warn-bg: #2E2110;
+    --err: #F07588;
+    --err-bg: #2E151B;
+    --code-bg: #090D13;
+    --code-bar: #101722;
+    --code-ink: #E5ECF4;
+    --code-muted: #8E9FB4;
+    --code-border: #222F42;
     --fig-plate: #F8FAFC;
-    --nav-bg: rgba(14, 19, 25, 0.92);
+    --nav-bg: rgba(12, 16, 22, 0.93);
   }
 
   * { box-sizing: border-box; }
@@ -95,20 +102,22 @@
     background: var(--canvas);
     color: var(--ink);
     font-family: var(--font-sans);
-    line-height: 1.64;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { color: var(--accent-hover); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  section[id], #studio-root, #bibtex { scroll-margin-top: 72px; }
 
   code, pre { font-family: var(--font-mono); }
   code {
-    font-size: 0.86em;
+    font-size: 0.85em;
     background: var(--surface);
     padding: 0.12em 0.34em;
-    border-radius: 2px;
+    border-radius: 3px;
     border: 1px solid var(--rule);
     white-space: nowrap;
   }
@@ -120,14 +129,14 @@
     top: 0;
     z-index: 60;
     background: var(--nav-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--rule);
   }
   .topbar-inner {
-    max-width: 1180px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0.72rem 1.5rem;
+    padding: 0.7rem 1.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -137,31 +146,32 @@
   .brand {
     display: inline-flex;
     align-items: baseline;
-    gap: 0.7rem;
+    gap: 0.65rem;
     text-decoration: none;
     color: var(--ink);
   }
   .brand-name {
+    font-family: var(--font-serif);
     font-weight: 700;
-    font-size: 1.04rem;
+    font-size: 1.15rem;
     letter-spacing: -0.02em;
     color: var(--accent);
   }
   .brand-tag {
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     color: var(--muted);
   }
   .nav-group {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.15rem;
     flex-wrap: wrap;
   }
   .nav-links {
     display: flex;
-    gap: 1.2rem;
+    gap: 1.1rem;
     flex-wrap: wrap;
-    font-size: 0.87rem;
+    font-size: 0.86rem;
   }
   .nav-links a {
     color: var(--ink-soft);
@@ -170,9 +180,9 @@
   }
   .nav-links a:hover { color: var(--accent); }
   .theme-btn {
-    font-size: 0.8rem;
-    font-weight: 500;
-    padding: 0.28rem 0.65rem;
+    font-size: 0.79rem;
+    font-weight: 600;
+    padding: 0.28rem 0.68rem;
     border-radius: 3px;
     border: 1px solid var(--rule-strong);
     background: var(--sheet);
@@ -183,60 +193,68 @@
 
   /* Main Container */
   .page {
-    max-width: 1180px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 1.5rem 5rem;
   }
 
   /* Hero */
   .hero {
-    padding: 3rem 0 2.6rem;
+    padding: 2.8rem 0 2.4rem;
     border-bottom: 1px solid var(--rule);
   }
-  .venue-line {
+  .venue-pill {
     display: inline-block;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--accent);
     background: var(--accent-tint);
     border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
-    padding: 0.22rem 0.62rem;
-    border-radius: 2px;
-    margin-bottom: 1.1rem;
+    padding: 0.22rem 0.68rem;
+    border-radius: 3px;
+    margin-bottom: 1rem;
   }
   h1.hero-title {
-    font-size: clamp(2rem, 3.6vw, 3rem);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    margin: 0 0 1.35rem;
-    max-width: 24ch;
+    font-family: var(--font-serif);
+    font-size: clamp(2.05rem, 3.5vw, 2.95rem);
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: -0.024em;
+    margin: 0 0 1.5rem;
+    max-width: 31ch;
     color: var(--ink);
   }
   .hero-split {
     display: grid;
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
-    gap: 2.25rem;
-    align-items: start;
-    margin-bottom: 2.25rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 2.2rem;
+    align-items: stretch;
+    margin-bottom: 2rem;
   }
   .hero-split > *,
   .section-grid > *,
-  .code-split > *,
-  .video-layout > * { min-width: 0; }
+  .video-layout > *,
+  .popsci-grid > *,
+  .studio-columns > * { min-width: 0; }
 
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
   .hero-lead {
     font-size: 1.06rem;
-    line-height: 1.66;
+    line-height: 1.68;
     color: var(--ink-soft);
-    margin: 0 0 1.15rem;
+    margin: 0 0 1rem;
     max-width: 60ch;
   }
+  .hero-lead strong { color: var(--ink); }
   .hero-note {
-    font-size: 0.92rem;
+    font-size: 0.91rem;
     color: var(--muted);
-    margin: 0 0 1.5rem;
-    max-width: 60ch;
+    margin: 0 0 1.35rem;
+    max-width: 58ch;
   }
   .hero-actions {
     display: flex;
@@ -246,9 +264,9 @@
   .btn {
     display: inline-flex;
     align-items: center;
-    padding: 0.5rem 0.9rem;
+    padding: 0.54rem 0.98rem;
     border-radius: 3px;
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     font-weight: 600;
     text-decoration: none;
     border: 1px solid var(--rule-strong);
@@ -269,71 +287,547 @@
     color: var(--accent-fg);
   }
 
-  /* Hero Interactive AST Diff Inspector (Single Bold Focal Element) */
-  .hero-inspector {
+  /* Hero Right-Hand Visual Contrast Scorecard */
+  .paradigm-card {
     border: 1px solid var(--rule-strong);
     background: var(--sheet);
-    border-radius: 3px;
+    border-radius: 4px;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
-  .insp-head {
+  .pc-head {
+    padding: 0.68rem 1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .pc-head strong {
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+  .pc-head span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .pc-rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .pc-row {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.82rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.14s ease;
+  }
+  .pc-row:hover { background: var(--surface); }
+  .pc-row.zdefc-row {
+    background: var(--ok-bg);
+    border-bottom: 0;
+  }
+  .pc-row.zdefc-row:hover { filter: brightness(0.985); }
+  .pc-name {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .pc-name small {
+    display: block;
+    font-weight: 500;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 0.14rem;
+  }
+  .pc-track {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .pc-lanes {
+    min-height: 26px;
+    border-radius: 3px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    padding: 0.26rem 0.52rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.35;
+    gap: 0.35rem;
+  }
+  .pc-lanes.bad { background: var(--err-bg); border-color: color-mix(in srgb, var(--err) 35%, transparent); color: var(--err); }
+  .pc-lanes.warn { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 35%, transparent); color: var(--warn); }
+  .pc-lanes.good { background: var(--sheet); border-color: color-mix(in srgb, var(--ok) 45%, transparent); color: var(--ok); }
+  .pc-caption {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .pc-row.zdefc-row .pc-caption { color: var(--ink-soft); }
+  .pc-stat {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pc-stat.bad { color: var(--err); }
+  .pc-stat.warn { color: var(--warn); }
+  .pc-stat.good { color: var(--ok); }
+  .pc-foot {
+    padding: 0.58rem 1rem;
+    background: var(--surface);
+    border-top: 1px solid var(--rule);
+    font-size: 0.8rem;
+    color: var(--muted);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
     flex-wrap: wrap;
-    padding: 0.68rem 0.95rem;
-    background: var(--surface);
-    border-bottom: 1px solid var(--rule);
   }
-  .insp-file {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
+  .pc-foot a { font-weight: 600; }
+
+  /* Metric Ledger Strip */
+  .ledger-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    background: var(--sheet);
+  }
+  .ledger-cell {
+    padding: 1rem 1.15rem;
+    border-right: 1px solid var(--rule);
+  }
+  .ledger-cell:last-child { border-right: 0; }
+  .ledger-num {
+    font-family: var(--font-serif);
+    font-size: 1.95rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .ledger-label {
+    font-size: 0.85rem;
     font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.14rem;
+  }
+  .ledger-detail {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.42;
+  }
+
+  /* Sections */
+  section.block {
+    padding: 3.3rem 0 0;
+    scroll-margin-top: 3.8rem;
+  }
+  .block-head {
+    border-top: 2px solid var(--ink);
+    padding-top: 1.15rem;
+    margin-bottom: 1.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .block-head h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    margin: 0 0 0.38rem;
     color: var(--ink);
   }
-  .insp-switch {
-    display: inline-flex;
+  .block-head p {
+    margin: 0;
+    max-width: 68ch;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  /* 3-Card Illustrated Popular-Science Intuition Strip */
+  .popsci-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border: 1px solid var(--rule-strong);
+    background: var(--sheet);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .popsci-card {
+    padding: 1.1rem 1.2rem;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .popsci-card:last-child {
+    border-right: 0;
+    background: color-mix(in srgb, var(--ok-bg) 52%, var(--sheet));
+  }
+  .popsci-svg-wrap {
+    height: 76px;
+    background: var(--canvas);
+    border: 1px solid var(--rule);
     border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.5rem;
+  }
+  .popsci-card:last-child .popsci-svg-wrap {
+    background: var(--sheet);
+    border-color: color-mix(in srgb, var(--ok) 35%, var(--rule));
+  }
+  .popsci-svg-wrap svg {
+    width: 100%;
+    max-width: 290px;
+    height: 64px;
+    display: block;
+  }
+  .popsci-card h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .popsci-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.12rem 0.42rem;
+    border-radius: 2px;
+  }
+  .popsci-pill.bad { background: var(--err-bg); color: var(--err); }
+  .popsci-pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .popsci-pill.good { background: var(--ok-bg); color: var(--ok); }
+  .popsci-card p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.54;
+    color: var(--ink-soft);
+  }
+
+  /* Progressive 3-Level Selector */
+  .ladder-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--rule-strong);
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: var(--surface);
     overflow: hidden;
   }
-  .insp-btn {
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 0.3rem 0.68rem;
+  .ladder-rung {
+    text-align: left;
+    padding: 0.88rem 1.05rem;
     border: 0;
+    border-right: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.14s ease;
+  }
+  .ladder-rung:last-child { border-right: 0; }
+  .ladder-rung:hover { background: color-mix(in srgb, var(--sheet) 60%, var(--surface)); }
+  .ladder-rung.active {
+    background: var(--sheet);
+    box-shadow: inset 0 3px 0 var(--accent);
+  }
+  .ladder-rung .rung-k {
+    display: block;
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.15rem;
+  }
+  .ladder-rung strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.04rem;
+    color: var(--ink);
+    margin-bottom: 0.14rem;
+  }
+  .ladder-rung span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.38;
+  }
+
+  /* Interactive Studio Frame */
+  .studio {
+    border: 1px solid var(--rule-strong);
+    border-radius: 0 0 4px 4px;
+    background: var(--sheet);
+    overflow: hidden;
+  }
+  .studio-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.72rem 1.1rem;
+    background: var(--sheet);
+    border-bottom: 1px solid var(--rule);
+  }
+  .studio-scenario-brief {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .studio-scenario-brief strong { color: var(--ink); }
+  .studio-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.81rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .studio-badge {
+    padding: 0.16rem 0.5rem;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 2px;
+  }
+
+  .studio-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.72rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .stepper-group {
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    flex-wrap: wrap;
+  }
+  .step-pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.32rem 0.66rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
     background: var(--sheet);
     color: var(--ink-soft);
     cursor: pointer;
   }
-  .insp-btn + .insp-btn { border-left: 1px solid var(--rule-strong); }
-  .insp-btn.active { background: var(--accent); color: var(--accent-fg); }
-  .insp-pane { display: none; }
-  .insp-pane.active { display: block; }
-  .insp-status {
-    padding: 0.58rem 0.95rem;
-    font-size: 0.84rem;
+  .step-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .nav-ctrl-btn {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.32rem 0.66rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    background: var(--sheet);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .nav-ctrl-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .nav-ctrl-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .nav-ctrl-btn.playing {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #FFFFFF;
+  }
+
+  .scenario-opts {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    font-size: 0.83rem;
+  }
+  .ctrl-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--sheet);
+    padding: 0.26rem 0.6rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .ctrl-check input { accent-color: var(--accent); width: 14px; height: 14px; cursor: pointer; margin: 0; }
+  .ctrl-btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn-group > span { color: var(--ink-soft); font-size: 0.81rem; font-weight: 600; }
+  .choice-btn {
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
+    font-weight: 600;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    background: var(--sheet);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .choice-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .rule-banner {
+    padding: 0.58rem 1.1rem;
+    background: var(--accent-tint);
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.86rem;
+    color: var(--ink);
+  }
+  .rule-banner strong { color: var(--accent); }
+
+  .mobile-col-tabs {
+    display: none;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .mob-col-btn {
+    flex: 1 1 0;
+    padding: 0.58rem 0.5rem;
+    border: 0;
+    border-right: 1px solid var(--rule);
+    background: transparent;
+    font-size: 0.81rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .mob-col-btn:last-child { border-right: 0; }
+  .mob-col-btn.active { background: var(--sheet); color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+
+  .studio-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .studio-col {
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .studio-col:last-child {
+    border-right: 0;
+    background: color-mix(in srgb, var(--ok-bg) 18%, var(--sheet));
+  }
+  .col-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.62rem 0.9rem;
+    background: var(--sheet);
+    border-bottom: 1px solid var(--rule);
+    gap: 0.5rem;
+  }
+  .studio-col:last-child .col-head {
+    border-top: 2px solid var(--ok);
+  }
+  .col-head strong { font-size: 0.9rem; color: var(--ink); }
+  .col-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.14rem 0.46rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .col-tag.bad { background: var(--err-bg); color: var(--err); }
+  .col-tag.warn { background: var(--warn-bg); color: var(--warn); }
+  .col-tag.good { background: var(--ok-bg); color: var(--ok); }
+  .col-tag.info { background: var(--accent-tint); color: var(--accent); }
+
+  /* Visual Diagram Stage Inside Every Studio Column */
+  .col-viz {
+    height: 112px;
+    padding: 0.45rem 0.7rem;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .studio-col:last-child .col-viz {
+    background: color-mix(in srgb, var(--ok-bg) 38%, var(--canvas));
+  }
+  .col-viz svg {
+    width: 100%;
+    max-width: 340px;
+    height: 98px;
+    display: block;
+  }
+
+  .col-status {
+    padding: 0.54rem 0.9rem;
+    font-size: 0.81rem;
     font-weight: 600;
     border-bottom: 1px solid var(--rule);
+    min-height: 2.85rem;
+    display: flex;
+    align-items: center;
+    line-height: 1.38;
   }
-  .insp-status.bad { background: var(--conflict-bg); color: var(--conflict); }
-  .insp-status.good { background: var(--diff-add-bg); color: var(--diff-add); }
-  .insp-code {
+  .col-status.bad { background: var(--err-bg); color: var(--err); }
+  .col-status.warn { background: var(--warn-bg); color: var(--warn); }
+  .col-status.good { background: var(--ok-bg); color: var(--ok); }
+  .col-status.info { background: var(--accent-tint); color: var(--accent); }
+
+  .studio-col pre {
     margin: 0;
-    padding: 0.95rem 1.05rem;
+    padding: 0.78rem 0.85rem;
     background: var(--code-bg);
     color: var(--code-ink);
-    font-size: 0.79rem;
-    line-height: 1.54;
+    font-size: 0.735rem;
+    line-height: 1.5;
     overflow-x: auto;
-  }
-  .insp-foot {
-    padding: 0.65rem 0.95rem;
-    font-size: 0.82rem;
-    color: var(--muted);
-    background: var(--surface);
-    border-top: 1px solid var(--rule);
+    flex: 1 1 auto;
+    min-height: 158px;
   }
   .c-add { color: #6EE7B7; }
   .c-del { color: #FDA4AF; }
@@ -341,107 +835,46 @@
   .c-str { color: #FDE68A; }
   .c-dim { color: #94A3B8; }
 
-  /* Metric Ledger Strip */
-  .ledger-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    margin: 0 0 2rem;
-    background: var(--sheet);
-  }
-  .ledger-cell {
-    padding: 1.05rem 1.15rem;
-    border-right: 1px solid var(--rule);
-  }
-  .ledger-cell:last-child { border-right: 0; }
-  .ledger-num {
-    font-size: 1.85rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    color: var(--ink);
-    margin-bottom: 0.24rem;
-  }
-  .ledger-label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin-bottom: 0.16rem;
-  }
-  .ledger-detail {
-    font-size: 0.79rem;
-    color: var(--muted);
-    line-height: 1.4;
-  }
-
-  /* Figure Frames */
-  .fig-block { margin: 0; }
-  .fig-frame {
-    background: var(--fig-plate);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    padding: 0.65rem;
-  }
-  .fig-frame.svg-plate {
-    background: var(--canvas);
-    padding: 0.35rem;
-  }
-  .fig-frame img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  .fig-frame img.zoomable { cursor: zoom-in; }
-  .fig-cap {
-    margin-top: 0.62rem;
-    font-size: 0.87rem;
-    color: var(--muted);
+  .col-action {
+    padding: 0.52rem 0.9rem;
+    background: var(--surface);
+    border-top: 1px solid var(--rule);
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.5rem;
     flex-wrap: wrap;
+    font-size: 0.79rem;
+    color: var(--ink-soft);
   }
-  .fig-cap strong { color: var(--ink); }
-  .zoom-note {
-    font-size: 0.8rem;
+  .inline-action-btn {
+    font-size: 0.78rem;
     font-weight: 600;
-    color: var(--accent);
-    white-space: nowrap;
+    padding: 0.28rem 0.66rem;
+    border-radius: 3px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-fg);
+    cursor: pointer;
   }
+  .inline-action-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
-  /* Sections */
-  section.block {
-    padding: 3.4rem 0 0;
-    scroll-margin-top: 4rem;
+  .col-metrics {
+    padding: 0.62rem 0.9rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.79rem;
+    color: var(--ink-soft);
+    background: var(--sheet);
   }
-  .block-head {
-    border-top: 2px solid var(--ink);
-    padding-top: 1.15rem;
-    margin-bottom: 1.75rem;
-  }
-  .block-head h2 {
-    font-size: clamp(1.5rem, 2.3vw, 1.95rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    margin: 0 0 0.45rem;
-    color: var(--ink);
-  }
-  .block-head p {
-    margin: 0;
-    max-width: 68ch;
-    color: var(--muted);
-    font-size: 1rem;
-  }
+  .col-metrics div { margin-bottom: 0.18rem; }
+  .col-metrics div:last-child { margin-bottom: 0; }
+  .col-metrics strong { color: var(--ink); }
 
   /* Video Theater */
   .video-theater {
     border: 1px solid var(--rule-strong);
     background: var(--sheet);
-    border-radius: 3px;
+    border-radius: 4px;
     overflow: hidden;
   }
   .vt-tabs {
@@ -466,7 +899,7 @@
     display: block;
     font-size: 0.94rem;
     color: var(--ink);
-    margin-bottom: 0.16rem;
+    margin-bottom: 0.14rem;
   }
   .vt-tab span {
     display: block;
@@ -481,11 +914,10 @@
 
   .video-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
-    gap: 0;
+    grid-template-columns: minmax(0, 1.48fr) minmax(260px, 0.85fr);
   }
   .video-stage {
-    background: #080B10;
+    background: #070A0F;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -498,93 +930,131 @@
     display: block;
   }
   .video-notes {
-    padding: 1.15rem 1.25rem;
+    padding: 1.1rem 1.25rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 1rem;
   }
   .video-notes h3 {
-    font-size: 1.05rem;
-    margin: 0 0 0.45rem;
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    margin: 0 0 0.38rem;
     color: var(--ink);
   }
   .video-notes p {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: var(--ink-soft);
-    margin: 0 0 0.8rem;
+    margin: 0 0 0.7rem;
   }
   .chapter-list {
+    list-style: none;
     margin: 0;
-    padding-left: 1.15rem;
-    font-size: 0.84rem;
-    color: var(--ink-soft);
-  }
-  .chapter-list li { margin-bottom: 0.38rem; }
-  .chapter-list strong { color: var(--ink); }
-  .video-link-row {
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--rule);
+    padding: 0;
     font-size: 0.83rem;
+  }
+  .chapter-list li {
+    margin-bottom: 0.34rem;
+  }
+  .chapter-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    padding: 0.26rem 0.42rem;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    display: flex;
+    gap: 0.55rem;
+    align-items: baseline;
+  }
+  .chapter-btn:hover {
+    background: var(--surface);
+    border-color: var(--rule);
+    color: var(--ink);
+  }
+  .chapter-time {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .video-link-row {
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.82rem;
     display: flex;
     justify-content: space-between;
     gap: 0.75rem;
     flex-wrap: wrap;
   }
 
-  /* Stage Breakdown & Architecture */
-  .stage-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--rule-strong);
-    border-bottom: 1px solid var(--rule-strong);
+  /* Figure Frames */
+  .fig-block { margin: 0 0 1.8rem; }
+  .fig-block:last-child { margin-bottom: 0; }
+  .fig-frame {
+    background: var(--fig-plate);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.65rem;
+  }
+  .fig-frame.svg-plate {
     background: var(--sheet);
-    margin-bottom: 1.8rem;
+    padding: 0.4rem;
   }
-  .stage-item {
-    padding: 1.15rem 1.25rem;
-    border-right: 1px solid var(--rule);
+  .fig-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
   }
-  .stage-item:last-child { border-right: 0; }
-  .stage-num {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--conflict);
-    margin-bottom: 0.25rem;
+  .fig-frame img.zoomable { cursor: zoom-in; }
+  .fig-cap {
+    margin-top: 0.58rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
   }
-  .stage-item h3 {
-    font-size: 1.05rem;
-    margin: 0 0 0.42rem;
-    color: var(--ink);
-  }
-  .stage-item p {
-    margin: 0;
-    font-size: 0.89rem;
-    color: var(--ink-soft);
+  .fig-cap strong { color: var(--ink); }
+  .zoom-note {
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
   }
 
+  /* Two-Layer Architecture Cards */
   .two-layer-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-    margin: 1.8rem 0;
+    gap: 1.4rem;
+    margin: 1.6rem 0 1.8rem;
   }
   .layer-col {
     background: var(--sheet);
     border: 1px solid var(--rule);
     border-top: 3px solid var(--accent);
-    padding: 1.25rem 1.35rem;
+    border-radius: 3px;
+    padding: 1.2rem 1.35rem;
   }
-  .layer-col.swarm { border-top-color: var(--diff-add); }
+  .layer-col.swarm { border-top-color: var(--ok); }
   .layer-col h3 {
-    font-size: 1.12rem;
-    margin: 0 0 0.25rem;
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    margin: 0 0 0.22rem;
     color: var(--ink);
   }
   .layer-sub {
     font-size: 0.85rem;
     color: var(--muted);
-    margin: 0 0 0.85rem;
+    margin: 0 0 0.8rem;
   }
   .mech-list {
     list-style: none;
@@ -592,327 +1062,17 @@
     margin: 0;
   }
   .mech-list li {
-    padding: 0.6rem 0;
+    padding: 0.58rem 0;
     border-top: 1px solid var(--rule);
-    font-size: 0.89rem;
+    font-size: 0.88rem;
     color: var(--ink-soft);
   }
   .mech-list li strong { color: var(--ink); }
 
-  /* Popular-Science Intro & 3-Scenario Comparison Studio */
-  .popsci-intro {
-    background: var(--sheet);
-    border: 1px solid var(--rule-strong);
-    border-left: 4px solid var(--accent);
-    padding: 1.25rem 1.4rem;
-    margin-bottom: 1.5rem;
-  }
-  .popsci-intro p {
-    margin: 0;
-    font-size: 0.99rem;
-    line-height: 1.68;
-    color: var(--ink-soft);
-    max-width: 78ch;
-  }
-  .popsci-intro strong { color: var(--ink); }
-
-  .ladder-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border: 1px solid var(--rule-strong);
-    background: var(--sheet);
-    margin-bottom: 1.6rem;
-  }
-  .ladder-rung {
-    text-align: left;
-    padding: 0.9rem 1.05rem;
-    border: 0;
-    border-right: 1px solid var(--rule);
-    background: transparent;
-    color: var(--ink-soft);
-    cursor: pointer;
-    transition: background 0.14s ease;
-  }
-  .ladder-rung:last-child { border-right: 0; }
-  .ladder-rung:hover { background: var(--surface); }
-  .ladder-rung.active {
-    background: var(--accent-tint);
-    box-shadow: inset 0 -2px 0 var(--accent);
-  }
-  .ladder-rung .rung-k {
-    display: block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 0.18rem;
-  }
-  .ladder-rung strong {
-    display: block;
-    font-size: 0.95rem;
-    color: var(--ink);
-    margin-bottom: 0.16rem;
-  }
-  .ladder-rung span {
-    display: block;
-    font-size: 0.81rem;
-    color: var(--muted);
-  }
-
-  .studio {
-    border: 1px solid var(--rule-strong);
-    background: var(--sheet);
-  }
-  .studio-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    padding: 0.75rem 1.1rem;
-    background: var(--surface);
-    border-bottom: 1px solid var(--rule);
-  }
-  .studio-meta {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    font-size: 0.83rem;
-    color: var(--muted);
-    flex-wrap: wrap;
-  }
-  .studio-badge {
-    padding: 0.18rem 0.5rem;
-    border: 1px solid var(--rule-strong);
-    background: var(--sheet);
-    color: var(--ink-soft);
-    font-size: 0.78rem;
-    font-weight: 600;
-    border-radius: 2px;
-  }
-
-  .studio-controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-    padding: 0.8rem 1.1rem;
-    border-bottom: 1px solid var(--rule);
-    background: var(--sheet);
-  }
-  .stepper-group {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-  }
-  .step-pill {
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 0.3rem 0.62rem;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    background: var(--surface);
-    color: var(--ink-soft);
-    cursor: pointer;
-  }
-  .step-pill.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-fg);
-  }
-  .nav-ctrl-btn {
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 0.3rem 0.68rem;
-    border: 1px solid var(--rule-strong);
-    border-radius: 2px;
-    background: var(--sheet);
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .nav-ctrl-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-  .nav-ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-  .scenario-opts {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    flex-wrap: wrap;
-    font-size: 0.84rem;
-  }
-  .ctrl-check {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42rem;
-    font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-    user-select: none;
-  }
-  .ctrl-check input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
-  .ctrl-btn-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.38rem;
-    flex-wrap: wrap;
-  }
-  .ctrl-btn-group > span { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
-  .choice-btn {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 0.28rem 0.62rem;
-    border: 1px solid var(--rule-strong);
-    border-radius: 2px;
-    background: var(--surface);
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .choice-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-fg);
-  }
-
-  .rule-banner {
-    padding: 0.62rem 1.1rem;
-    background: var(--accent-tint);
-    border-bottom: 1px solid var(--rule);
-    font-size: 0.87rem;
-    color: var(--ink);
-  }
-  .rule-banner strong { color: var(--accent); }
-
-  .mobile-col-tabs {
-    display: none;
-    border-bottom: 1px solid var(--rule);
-    background: var(--surface);
-  }
-  .mob-col-btn {
-    flex: 1 1 0;
-    padding: 0.55rem 0.5rem;
-    border: 0;
-    border-right: 1px solid var(--rule);
-    background: transparent;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-    cursor: pointer;
-  }
-  .mob-col-btn:last-child { border-right: 0; }
-  .mob-col-btn.active { background: var(--sheet); color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
-
-  .studio-columns {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .studio-col {
-    border-right: 1px solid var(--rule);
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .studio-col:last-child { border-right: 0; }
-  .col-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.62rem 0.9rem;
-    background: var(--surface);
-    border-bottom: 1px solid var(--rule);
-    gap: 0.5rem;
-  }
-  .col-head strong { font-size: 0.9rem; color: var(--ink); }
-  .col-tag {
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 0.14rem 0.45rem;
-    border-radius: 2px;
-  }
-  .col-tag.bad { background: var(--conflict-bg); color: var(--conflict); }
-  .col-tag.warn { background: #FEF3C7; color: #92400E; }
-  .col-tag.good { background: var(--diff-add-bg); color: var(--diff-add); }
-  .col-tag.info { background: var(--accent-tint); color: var(--accent); }
-  :root[data-theme="dark"] .col-tag.warn { background: #3B2B12; color: #FCD34D; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .col-tag.warn { background: #3B2B12; color: #FCD34D; }
-  }
-
-  .col-status {
-    padding: 0.55rem 0.9rem;
-    font-size: 0.82rem;
-    font-weight: 600;
-    border-bottom: 1px solid var(--rule);
-    min-height: 2.65rem;
-  }
-  .col-status.bad { background: var(--conflict-bg); color: var(--conflict); }
-  .col-status.warn { background: #FEF3C7; color: #92400E; }
-  .col-status.good { background: var(--diff-add-bg); color: var(--diff-add); }
-  .col-status.info { background: var(--accent-tint); color: var(--accent); }
-  :root[data-theme="dark"] .col-status.warn { background: #3B2B12; color: #FCD34D; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .col-status.warn { background: #3B2B12; color: #FCD34D; }
-  }
-
-  .studio-col pre {
-    margin: 0;
-    padding: 0.85rem 0.95rem;
-    background: var(--code-bg);
-    color: var(--code-ink);
-    font-size: 0.76rem;
-    line-height: 1.52;
-    overflow-x: auto;
-    flex: 1 1 auto;
-    min-height: 218px;
-  }
-  .col-action {
-    padding: 0.55rem 0.9rem;
-    background: var(--surface);
-    border-top: 1px solid var(--rule);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  .inline-action-btn {
-    font-size: 0.79rem;
-    font-weight: 600;
-    padding: 0.28rem 0.65rem;
-    border-radius: 2px;
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: var(--accent-fg);
-    cursor: pointer;
-  }
-  .inline-action-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-  .col-metrics {
-    padding: 0.65rem 0.9rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.8rem;
-    color: var(--ink-soft);
-    background: var(--sheet);
-  }
-  .col-metrics div { margin-bottom: 0.2rem; }
-  .col-metrics div:last-child { margin-bottom: 0; }
-  .col-metrics strong { color: var(--ink); }
-
-  @media (max-width: 980px) {
-    .ladder-strip { grid-template-columns: 1fr; }
-    .ladder-rung { border-right: 0; border-bottom: 1px solid var(--rule); }
-    .ladder-rung:last-child { border-bottom: 0; }
-    .mobile-col-tabs { display: flex; }
-    .studio-columns { grid-template-columns: 1fr; }
-    .studio-col { display: none; border-right: 0; }
-    .studio-col.mob-active { display: flex; }
-  }
-
   /* Scientific Tables & Results Explorer */
   .explorer {
-    border: 1px solid var(--rule);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
     background: var(--sheet);
     padding: 1.25rem;
     margin-bottom: 2rem;
@@ -923,10 +1083,10 @@
     flex-wrap: wrap;
     border-bottom: 1px solid var(--rule);
     padding-bottom: 0.85rem;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.1rem;
   }
   .tab-btn {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
     padding: 0.42rem 0.86rem;
     border-radius: 3px;
@@ -945,9 +1105,9 @@
   .tab-panel.active { display: block; }
   .tab-desc {
     margin: 0 0 0.95rem;
-    font-size: 0.89rem;
+    font-size: 0.88rem;
     color: var(--muted);
-    max-width: 78ch;
+    max-width: 80ch;
   }
   .tab-desc strong { color: var(--ink); }
 
@@ -981,7 +1141,7 @@
   table.sci {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.88rem;
+    font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
   }
   table.sci thead th {
@@ -1004,11 +1164,11 @@
   }
   table.sci tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
   table.sci tbody tr.hl {
-    background: var(--accent-tint);
+    background: var(--ok-bg);
     color: var(--ink);
     font-weight: 600;
   }
-  table.sci tbody tr.hl td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  table.sci tbody tr.hl td:first-child { box-shadow: inset 3px 0 0 var(--ok); }
   table.sci tbody tr.hl td { color: var(--ink); }
   table.sci tbody tr.sep td { border-top: 1.5px solid var(--rule-strong); }
   table.sci tfoot td {
@@ -1019,25 +1179,52 @@
     background: var(--surface);
   }
 
+  /* Inline Proportional Meter Inside Main Results Table */
+  .bar-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    min-width: 132px;
+  }
+  .mini-bar {
+    width: 48px;
+    height: 7px;
+    background: var(--surface);
+    border-radius: 2px;
+    overflow: hidden;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .mini-bar > i {
+    display: block;
+    height: 100%;
+    background: var(--rule-strong);
+    border-radius: 2px;
+  }
+  .mini-bar.proto > i { background: var(--accent); }
+  .mini-bar.best > i { background: var(--ok); }
+
   .sub-title {
-    font-size: 1rem;
-    font-weight: 700;
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    font-weight: 600;
     margin: 1.4rem 0 0.55rem;
     color: var(--ink);
   }
   .badge-delta {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.77rem;
+    font-size: 0.76rem;
     padding: 0.12rem 0.44rem;
     border-radius: 2px;
     font-weight: 600;
   }
-  .badge-delta.pos { background: var(--diff-add-bg); color: var(--diff-add); }
-  .badge-delta.neg { background: var(--conflict-bg); color: var(--conflict); }
+  .badge-delta.pos { background: var(--ok-bg); color: var(--ok); }
+  .badge-delta.neg { background: var(--err-bg); color: var(--err); }
   .badge-delta.zero { background: var(--surface); color: var(--muted); }
-  .zero-conf { font-weight: 700; color: var(--diff-add); }
-  .has-conf { font-weight: 700; color: var(--conflict); }
+  .zero-conf { font-family: var(--font-mono); font-weight: 700; color: var(--ok); }
+  .has-conf { font-family: var(--font-mono); font-weight: 700; color: var(--err); }
 
   .telemetry-row {
     display: grid;
@@ -1046,20 +1233,20 @@
     margin-top: 1.2rem;
     padding-top: 1rem;
     border-top: 1px solid var(--rule);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: var(--ink-soft);
   }
   .telemetry-row strong {
     display: block;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     color: var(--ink);
     margin-bottom: 0.15rem;
   }
 
-  .fig-stack {
+  .fig-grid-two {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 
   /* Theory & Practical Lessons */
@@ -1067,25 +1254,28 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    overflow: hidden;
     background: var(--sheet);
-    margin-bottom: 2rem;
+    margin-bottom: 1.8rem;
   }
   .contrast-half {
-    padding: 1.3rem 1.4rem;
+    padding: 1.25rem 1.4rem;
     border-right: 1px solid var(--rule);
   }
   .contrast-half:last-child {
     border-right: 0;
-    background: var(--accent-tint);
+    background: color-mix(in srgb, var(--ok-bg) 45%, var(--sheet));
   }
   .contrast-half h3 {
-    font-size: 1.1rem;
-    margin: 0 0 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    margin: 0 0 0.45rem;
     color: var(--ink);
   }
   .contrast-half p {
-    margin: 0 0 0.65rem;
-    font-size: 0.91rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.9rem;
     color: var(--ink-soft);
     max-width: 56ch;
   }
@@ -1096,20 +1286,21 @@
   }
   .lesson-item {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 230px minmax(0, 1fr);
     gap: 1.5rem;
-    padding: 1.15rem 0;
+    padding: 1.1rem 0;
     border-bottom: 1px solid var(--rule);
     align-items: baseline;
   }
   .lesson-tag {
-    font-weight: 700;
-    font-size: 0.92rem;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1rem;
     color: var(--accent);
   }
   .lesson-item p {
     margin: 0;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     color: var(--ink-soft);
     max-width: 68ch;
   }
@@ -1122,14 +1313,14 @@
     align-items: start;
   }
   .artifact-index {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--muted);
     border-top: 1px solid var(--rule);
     padding-top: 0.75rem;
   }
   .artifact-index h3 {
-    font-size: 0.94rem;
-    margin: 0 0 0.55rem;
+    font-size: 0.92rem;
+    margin: 0 0 0.5rem;
     color: var(--ink);
   }
   .artifact-index ul {
@@ -1137,9 +1328,9 @@
     padding: 0;
     margin: 0;
   }
-  .artifact-index li { margin-bottom: 0.35rem; }
+  .artifact-index li { margin-bottom: 0.32rem; }
 
-  .snippet-wrap { margin-bottom: 1.35rem; }
+  .snippet-wrap { margin-bottom: 1.3rem; }
   .snippet-bar {
     display: flex;
     justify-content: space-between;
@@ -1149,13 +1340,14 @@
     color: #E2E8F0;
     border: 1px solid var(--code-border);
     border-bottom: 0;
-    font-size: 0.81rem;
+    border-radius: 4px 4px 0 0;
+    font-size: 0.8rem;
     font-weight: 600;
   }
   .copy-btn {
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     font-weight: 600;
-    padding: 0.26rem 0.72rem;
+    padding: 0.25rem 0.7rem;
     border-radius: 3px;
     border: 1px solid #475569;
     background: #1E293B;
@@ -1163,16 +1355,17 @@
     cursor: pointer;
   }
   .copy-btn:hover { border-color: #6EE7B7; color: #6EE7B7; }
-  .copy-btn.copied { background: #11633B; border-color: #45C486; color: #FFFFFF; }
+  .copy-btn.copied { background: #0E6B45; border-color: #45C88D; color: #FFFFFF; }
   .snippet-wrap pre {
     margin: 0;
-    padding: 1rem 1.1rem;
+    padding: 0.95rem 1.05rem;
     background: var(--code-bg);
     color: var(--code-ink);
     border: 1px solid var(--code-border);
+    border-radius: 0 0 4px 4px;
     overflow-x: auto;
-    font-size: 0.83rem;
-    line-height: 1.55;
+    font-size: 0.82rem;
+    line-height: 1.54;
   }
 
   /* Lightbox */
@@ -1185,9 +1378,9 @@
     padding: 1rem 1.15rem;
     background: var(--sheet);
     color: var(--ink);
-    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.45);
+    box-shadow: 0 24px 64px rgba(11, 18, 32, 0.45);
   }
-  dialog#fig-lightbox::backdrop { background: rgba(15, 23, 42, 0.74); }
+  dialog#fig-lightbox::backdrop { background: rgba(11, 18, 32, 0.74); }
   .lb-head {
     display: flex;
     justify-content: space-between;
@@ -1197,9 +1390,9 @@
     margin-bottom: 0.75rem;
     border-bottom: 1px solid var(--rule);
   }
-  .lb-title { font-size: 1rem; font-weight: 700; }
+  .lb-title { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; }
   .lb-close {
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     font-weight: 600;
     padding: 0.3rem 0.72rem;
     border-radius: 3px;
@@ -1226,27 +1419,34 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
-    font-size: 0.83rem;
+    font-size: 0.82rem;
     color: var(--muted);
   }
 
-  @media (max-width: 920px) {
+  @media (max-width: 980px) {
     .hero-split,
+    .popsci-grid,
     .video-layout,
     .two-layer-grid,
-    .code-split,
+    .fig-grid-two,
     .contrast-split,
     .lesson-item,
     .section-grid {
       grid-template-columns: 1fr;
     }
+    .popsci-card { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .popsci-card:last-child { border-bottom: 0; }
+    .ladder-strip { grid-template-columns: 1fr; }
+    .ladder-rung { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .ladder-rung.active { box-shadow: inset 3px 0 0 var(--accent); }
+    .mobile-col-tabs { display: flex; }
+    .studio-columns { grid-template-columns: 1fr; }
+    .studio-col { display: none; border-right: 0; }
+    .studio-col.mob-active { display: flex; }
     .video-stage { border-right: 0; border-bottom: 1px solid var(--rule); }
     .ledger-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ledger-cell:nth-child(2) { border-right: 0; }
     .ledger-cell:nth-child(1), .ledger-cell:nth-child(2) { border-bottom: 1px solid var(--rule); }
-    .stage-strip { grid-template-columns: 1fr; }
-    .stage-item { border-right: 0; border-bottom: 1px solid var(--rule); }
-    .stage-item:last-child { border-bottom: 0; }
     .contrast-half { border-right: 0; border-bottom: 1px solid var(--rule); }
     .contrast-half:last-child { border-bottom: 0; }
     .telemetry-row { grid-template-columns: 1fr; }
@@ -1254,12 +1454,18 @@
   @media (max-width: 720px) {
     .topbar { position: static; }
     .topbar-inner { padding: 0.65rem 1rem; gap: 0.55rem; }
-    .nav-links { gap: 0.75rem; font-size: 0.82rem; }
+    .nav-links { gap: 0.72rem; font-size: 0.81rem; }
+    .pc-row { grid-template-columns: 1fr; gap: 0.4rem; }
+    .pc-stat { text-align: left; }
   }
   @media (max-width: 560px) {
+    .page { padding: 0 1rem 4rem; }
     .ledger-strip { grid-template-columns: 1fr; }
     .ledger-cell { border-right: 0; border-bottom: 1px solid var(--rule); }
     .ledger-cell:last-child { border-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
@@ -1273,10 +1479,10 @@
     </a>
     <div class="nav-group">
       <div class="nav-links">
+        <a href="#walkthrough">Interactive Studio</a>
         <a href="#videos">Videos</a>
         <a href="#architecture">Architecture</a>
-        <a href="#walkthrough">Walkthrough</a>
-        <a href="#results">935-Episode Results</a>
+        <a href="#results">935-Episode Data</a>
         <a href="#theory">Why It Works</a>
         <a href="#reproduce">Reproduce</a>
       </div>
@@ -1287,69 +1493,69 @@
 
 <main class="page">
 
+  <!-- 01. HERO -->
   <header class="hero">
-    <span class="venue-line">ACM Transactions on Software Engineering and Methodology (Double-Anonymous Review)</span>
+    <span class="venue-pill">ACM Transactions on Software Engineering and Methodology (Double-Anonymous Review)</span>
 
     <h1 class="hero-title">Stigmergic Code Integration: Zero-Dialogue Environmental Fields for Concurrent Multi-Agent Software Engineering</h1>
 
     <div class="hero-split">
-      <div>
-        <p class="hero-lead">
-          When two coding agents concurrently implement interdependent features in one repository, peer teams regularly score below a single agent working sequentially.
-          <strong>Zero-Dialogue Environmental Field Coordination (ZDEFC)</strong> removes chat drift and whole-file overwrites by routing coordination strictly through the live repository tree with zero peer dialogue (<code>Chat = 0</code>) and zero pre-write locks.
-        </p>
-        <p class="hero-note">
-          Evaluated across 935 containerized CooperBench episodes spanning 12 open-source repositories, 25 unseen holdout tasks, and 3 commercial model backbones.
-        </p>
+      <div class="hero-copy">
+        <div>
+          <p class="hero-lead">
+            When two AI coding agents build features in the same repository at the same time, cooperating teams regularly score lower than one agent working alone.
+            <strong>Zero-Dialogue Environmental Field Coordination (ZDEFC)</strong> fixes this by turning the live code tree itself into the coordination medium, using zero natural-language chat (<code>Chat = 0</code>) and zero pre-write file locks.
+          </p>
+          <p class="hero-note">
+            Verified across 935 containerized CooperBench episodes spanning 12 open-source repositories, 25 unseen holdout tasks, and 3 commercial model backbones.
+          </p>
+        </div>
         <div class="hero-actions">
-          <a class="btn primary" href="assets/ZDEFC_TOSEM_Manuscript.pdf">Paper PDF (22 pp.)</a>
-          <a class="btn" href="#videos">Watch videos</a>
-          <a class="btn" href="#results">935-episode results</a>
+          <a class="btn primary" href="#walkthrough">Try interactive studio</a>
+          <a class="btn" href="assets/ZDEFC_TOSEM_Manuscript.pdf">Paper PDF (22 pp.)</a>
+          <a class="btn" href="#videos">Watch HD videos</a>
+          <a class="btn" href="#results">Explore 935 episodes</a>
           <a class="btn" href="#bibtex">BibTeX</a>
         </div>
       </div>
 
-      <!-- Memorable Hero Interactive Moment: Live AST Diff & BOFCQ Inspector -->
-      <div class="hero-inspector" role="region" aria-label="Interactive Concurrent Edit Comparison">
-        <div class="insp-head">
-          <span class="insp-file">tiktoken/core.py (class Encoding)</span>
-          <div class="insp-switch" role="tablist" aria-label="Select coordination mode">
-            <button class="insp-btn active" type="button" onclick="setHeroMode('zdefc', this)">ZDEFC (AST-OCC)</button>
-            <button class="insp-btn" type="button" onclick="setHeroMode('file', this)">Unconstrained Write</button>
-          </div>
+      <!-- Visual 3-Paradigm Scorecard: Instant 5-second comprehension -->
+      <div class="paradigm-card" role="region" aria-label="Comparison of three multi-agent coordination paradigms">
+        <div class="pc-head">
+          <strong>Three ways two agents edit one repository</strong>
+          <span>CooperBench-Lite (n = 100 pairs)</span>
         </div>
+        <div class="pc-rows">
+          <a class="pc-row" href="#walkthrough" onclick="setStudioLevel(1)">
+            <div class="pc-name">1. Nonstop Peer Chat<small>Vanilla Coop / STORM</small></div>
+            <div class="pc-track">
+              <div class="pc-lanes bad">Stale whole-file save wipes peer edit</div>
+              <div class="pc-caption">Prose drifts out of sync with live file lines</div>
+            </div>
+            <div class="pc-stat bad">19%–23% pass<br><span style="font-size:0.73rem;font-weight:600;">33–45 conflicts</span></div>
+          </a>
 
-        <div id="hero-mode-zdefc" class="insp-pane active">
-          <div class="insp-status good">Admitted in place without locks, emitting a 512-token max BOFCQ digest</div>
-<pre class="insp-code"><code><span class="c-dim"># Class shell hashes &lt;CHILD:encode&gt; and &lt;CHILD:decode_batch&gt;</span>
-<span class="c-key">class</span> Encoding:
-    <span class="c-key">def</span> encode(self, text: str, ...):   <span class="c-dim"># Agent 1 commits</span>
-<span class="c-add">+       if transformers: return self._enc_tr(text)</span>
+          <a class="pc-row" href="#walkthrough" onclick="setStudioLevel(1)">
+            <div class="pc-name">2. Pre-Write Locks<small>Claim Plane leases</small></div>
+            <div class="pc-track">
+              <div class="pc-lanes warn">File lease blocks B (96.7% serial)</div>
+              <div class="pc-caption">Prevents clashes by sacrificing concurrency</div>
+            </div>
+            <div class="pc-stat warn">+78.2% tokens<br><span style="font-size:0.73rem;font-weight:600;">lease overhead</span></div>
+          </a>
 
-    <span class="c-key">def</span> decode_batch(self, batch):      <span class="c-dim"># Agent 2 splices</span>
-<span class="c-add">+       if self._pool(batch): return self._dec_par(batch)</span>
-
-<span class="c-dim">// Turn-start BOFCQ digest injected to Agent 2 (Chat = 0)</span>
-{
-  <span class="c-key">"symbol"</span>: <span class="c-str">"tiktoken/core.py::Encoding.encode:FunctionDef"</span>,
-  <span class="c-key">"status"</span>: <span class="c-str">"verified_pass"</span>
-}</code></pre>
-          <div class="insp-foot">Both agents seal identical snapshot Δ₁ = Δ₂ at the symmetric barrier (0/215 post-barrier conflicts). <a href="#walkthrough">Try all 3 interactive experiments</a>.</div>
+          <a class="pc-row zdefc-row" href="#walkthrough" onclick="setStudioLevel(1)">
+            <div class="pc-name">3. ZDEFC (Ours)<small>Chat = 0, Lock-Free</small></div>
+            <div class="pc-track">
+              <div class="pc-lanes good">AST splice: encode() + decode_batch()</div>
+              <div class="pc-caption">AST-level optimistic splice + bounded repo digests</div>
+            </div>
+            <div class="pc-stat good">40.0% pass<br><span style="font-size:0.73rem;font-weight:600;">0 / 215 conflicts</span></div>
+          </a>
         </div>
-
-        <div id="hero-mode-file" class="insp-pane">
-          <div class="insp-status bad">Cached whole-file write overwrites sibling method (33%–45% merge conflicts)</div>
-<pre class="insp-code"><code><span class="c-dim"># Agent 2 writes from stale view and drops Agent 1's edit</span>
-&lt;&lt;&lt;&lt;&lt;&lt;&lt; agent1
-<span class="c-add">+       if transformers: return self._enc_tr(text)</span>
-=======
-<span class="c-del">-       # missing partner update while file view diverged</span>
-<span class="c-add">+       if self._pool(batch): return self._dec_par(batch)</span>
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; agent2
-
-<span class="c-dim">// Free-form peer chat diverges from live AST state</span>
-<span class="c-del">"I finished core.py, please rebase" (stale prose note)</span></code></pre>
-          <div class="insp-foot">Vanilla Coop (33/100 conflicts) and STORM (45/100 conflicts) lose completed work at three-way git merge. <a href="#walkthrough">Try all 3 interactive experiments</a>.</div>
+        <div class="pc-foot">
+          <span>Click any row to step through the live simulation below</span>
+          <a href="#walkthrough">Open 3-level studio</a>
         </div>
       </div>
     </div>
@@ -1358,17 +1564,17 @@
       <div class="ledger-cell">
         <div class="ledger-num">40.0%</div>
         <div class="ledger-label">CooperBench-Lite StrictPass</div>
-        <div class="ledger-detail">40/100 passes (2.1x Vanilla Coop at 19.0%, +73.9% over STORM at 23.0%)</div>
+        <div class="ledger-detail">40/100 conflict-free passes (2.1x Vanilla Coop at 19.0%, +73.9% over STORM at 23.0%)</div>
       </div>
       <div class="ledger-cell">
         <div class="ledger-num">0 / 215</div>
         <div class="ledger-label">Post-barrier merge conflicts</div>
-        <div class="ledger-detail">Across Lite-100, OOD-25, and 3-backbone Combined-30 (vs. 45/100 in STORM)</div>
+        <div class="ledger-detail">Zero conflicts across Lite-100, unseen OOD-25, and 3-backbone Combined-30</div>
       </div>
       <div class="ledger-cell">
         <div class="ledger-num">935</div>
-        <div class="ledger-label">Dockerized episodes</div>
-        <div class="ledger-detail">500 Lite-100, 360 Combined-30, and 75 task-disjoint OOD-25 runs</div>
+        <div class="ledger-label">Dockerized benchmark episodes</div>
+        <div class="ledger-detail">500 Lite-100, 360 Combined-30, and 75 task-disjoint OOD-25 container runs</div>
       </div>
       <div class="ledger-cell">
         <div class="ledger-num">1.06M</div>
@@ -1376,33 +1582,155 @@
         <div class="ledger-detail">35/100 normal submissions (vs. 2.26M in Vanilla Coop and 1.71M in STORM)</div>
       </div>
     </div>
-
-    <figure class="fig-block">
-      <div class="fig-frame svg-plate">
-        <img src="assets/overview.svg" alt="ZDEFC Closed-Loop Environmental Coordination Banner"/>
-      </div>
-      <figcaption class="fig-cap">
-        <span><strong>Closed-loop coordination overview.</strong> Concurrent agents modify and sense the shared repository without peer chat or pre-write leases, coupling the Shared-State Protocol Layer with the Swarm-Feedback Layer to seal one conflict-free joint snapshot.</span>
-      </figcaption>
-    </figure>
   </header>
 
-  <!-- VIDEO SHOWCASE -->
+  <!-- 02. SHALLOW-TO-DEEP INTUITION & INTERACTIVE 3-SCENARIO STUDIO -->
+  <section id="walkthrough" class="block">
+    <div class="block-head">
+      <div>
+        <h2>From social insects to code: interactive 3-level studio</h2>
+        <p>Grasp the intuition in thirty seconds, then click through three everyday coding scenarios to watch Vanilla Chat, Pre-Write Lock, and ZDEFC react side by side.</p>
+      </div>
+    </div>
+
+    <!-- Visual 3-Card Popular-Science Strip -->
+    <div class="popsci-grid" role="region" aria-label="Plain-English intuition comparing chatting, locking, and stigmergy">
+      <div class="popsci-card">
+        <div class="popsci-svg-wrap" aria-hidden="true">
+          <svg viewBox="0 0 280 64">
+            <circle cx="34" cy="32" r="14" fill="var(--surface)" stroke="var(--rule-strong)" stroke-width="1.5"/>
+            <text x="34" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">A</text>
+            <circle cx="246" cy="32" r="14" fill="var(--surface)" stroke="var(--rule-strong)" stroke-width="1.5"/>
+            <text x="246" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">B</text>
+            <path d="M 54 22 Q 140 6 226 22" fill="none" stroke="var(--err)" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <rect x="92" y="6" width="96" height="18" rx="3" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1"/>
+            <text x="140" y="18" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--err)">"I edited core.py"</text>
+            <rect x="86" y="36" width="108" height="20" rx="3" fill="var(--sheet)" stroke="var(--err)" stroke-width="1.3"/>
+            <text x="140" y="49" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="var(--err)">file view diverged!</text>
+          </svg>
+        </div>
+        <h3><span>Habit 1: Chatting nonstop</span><span class="popsci-pill bad">Drifts from code</span></h3>
+        <p>Agents send prose summaries while files keep mutating underneath. One stale whole-file save silently erases a teammate's work.</p>
+      </div>
+
+      <div class="popsci-card">
+        <div class="popsci-svg-wrap" aria-hidden="true">
+          <svg viewBox="0 0 280 64">
+            <circle cx="34" cy="32" r="14" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="34" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">A</text>
+            <line x1="50" y1="32" x2="92" y2="32" stroke="var(--accent)" stroke-width="2"/>
+            <rect x="94" y="16" width="84" height="32" rx="4" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1.5"/>
+            <text x="136" y="30" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">LOCKED FILE</text>
+            <text x="136" y="42" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--warn)">lease: agent A</text>
+            <line x1="194" y1="18" x2="194" y2="46" stroke="var(--warn)" stroke-width="2.5"/>
+            <line x1="230" y1="32" x2="198" y2="32" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <circle cx="246" cy="32" r="14" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.5"/>
+            <text x="246" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">B</text>
+          </svg>
+        </div>
+        <h3><span>Habit 2: Locking the door</span><span class="popsci-pill warn">96.7% serial</span></h3>
+        <p>Locking an entire file prevents overwrites, but leaves the second teammate waiting outside 97% of the time while burning lease tokens.</p>
+      </div>
+
+      <div class="popsci-card">
+        <div class="popsci-svg-wrap" aria-hidden="true">
+          <svg viewBox="0 0 280 64">
+            <circle cx="30" cy="20" r="11" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.5"/>
+            <text x="30" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ok)">A</text>
+            <circle cx="30" cy="46" r="11" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.5"/>
+            <text x="30" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ok)">B</text>
+            <line x1="43" y1="20" x2="86" y2="20" stroke="var(--ok)" stroke-width="1.8"/>
+            <line x1="43" y1="46" x2="86" y2="46" stroke="var(--ok)" stroke-width="1.8"/>
+            <rect x="88" y="8" width="108" height="48" rx="4" fill="var(--sheet)" stroke="var(--ok)" stroke-width="1.5"/>
+            <rect x="94" y="13" width="96" height="16" rx="2" fill="var(--ok-bg)"/>
+            <text x="142" y="24" text-anchor="middle" font-family="monospace" font-size="8.8" font-weight="700" fill="var(--ok)">AST slot: fn_a()</text>
+            <rect x="94" y="35" width="96" height="16" rx="2" fill="var(--ok-bg)"/>
+            <text x="142" y="46" text-anchor="middle" font-family="monospace" font-size="8.8" font-weight="700" fill="var(--ok)">AST slot: fn_b()</text>
+            <line x1="196" y1="32" x2="220" y2="32" stroke="var(--ok)" stroke-width="1.8"/>
+            <rect x="222" y="18" width="48" height="28" rx="4" fill="var(--ok)" />
+            <text x="246" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">Δ₁ = Δ₂</text>
+            <text x="246" y="41" text-anchor="middle" font-size="7.8" fill="#E6F5EE">0 confl.</text>
+          </svg>
+        </div>
+        <h3><span>Habit 3: Stigmergy (ZDEFC)</span><span class="popsci-pill good">Chat = 0</span></h3>
+        <p>Ants, fireflies, and termites never chat or lock doors; they sense changes directly in their shared structure. ZDEFC makes the AST that shared structure.</p>
+      </div>
+    </div>
+
+    <!-- Progressive 3-Level Selector -->
+    <div class="ladder-strip" role="tablist" aria-label="Progressive walkthrough levels">
+      <button class="ladder-rung active" type="button" onclick="setStudioLevel(1)">
+        <span class="rung-k">Level 1: Writing in the same file</span>
+        <strong>Which edit survives?</strong>
+        <span>Two methods in tiktoken/core.py, plus same-method collision check</span>
+      </button>
+      <button class="ladder-rung" type="button" onclick="setStudioLevel(2)">
+        <span class="rung-k">Level 2: Calling across files</span>
+        <strong>Which argument should I use?</strong>
+        <span>Renamed parameter in format_row() and 1-hop dependency awareness</span>
+      </button>
+      <button class="ladder-rung" type="button" onclick="setStudioLevel(3)">
+        <span class="rung-k">Level 3: Integrating features</span>
+        <strong>Are we submitting the same tree?</strong>
+        <span>$50 free-shipping rule vs. $10 coupon regression caught before sealing</span>
+      </button>
+    </div>
+
+    <!-- Interactive 3-Column Comparison Studio -->
+    <div class="studio" id="studio-root" role="region" aria-label="Interactive 3-Scenario Comparison Studio">
+      <div class="studio-top">
+        <div class="studio-scenario-brief" id="studio-title"><strong>Level 1:</strong> Agent A edits <code>encode()</code> while Agent B edits <code>decode_batch()</code> inside <code>tiktoken/core.py</code>.</div>
+        <div class="studio-meta">
+          <span class="studio-badge">Interactive replay</span>
+          <a href="#results">Jump to 935-episode tables</a>
+        </div>
+      </div>
+
+      <div class="studio-controls">
+        <div class="stepper-group" aria-label="Turn controls">
+          <div id="studio-step-pills" style="display:flex;gap:0.35rem;flex-wrap:wrap;"></div>
+          <button class="nav-ctrl-btn" id="btn-play" type="button" onclick="toggleAutoPlay()">Auto-play</button>
+          <button class="nav-ctrl-btn" id="btn-prev" type="button" onclick="stepStudio(-1)">Previous</button>
+          <button class="nav-ctrl-btn" id="btn-next" type="button" onclick="stepStudio(1)">Next</button>
+          <button class="nav-ctrl-btn" id="btn-reset" type="button" onclick="resetStudio()">Reset</button>
+        </div>
+        <div class="scenario-opts" id="studio-scenario-opts"></div>
+      </div>
+
+      <div class="rule-banner" id="studio-rule-banner" style="display:none"></div>
+
+      <div class="mobile-col-tabs" role="tablist" aria-label="Switch harness column on mobile">
+        <button class="mob-col-btn active" type="button" onclick="setMobileCol('vanilla', this)">Vanilla Chat</button>
+        <button class="mob-col-btn" type="button" onclick="setMobileCol('lock', this)">Pre-Write Lock</button>
+        <button class="mob-col-btn" type="button" onclick="setMobileCol('zdefc', this)">ZDEFC (Ours)</button>
+      </div>
+
+      <div class="studio-columns">
+        <div class="studio-col mob-active" id="col-vanilla"></div>
+        <div class="studio-col" id="col-lock"></div>
+        <div class="studio-col" id="col-zdefc"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. DUAL-EPISODE HD VIDEO SHOWCASE -->
   <section id="videos" class="block">
     <div class="block-head">
-      <h2>Video walkthroughs</h2>
-      <p>Two concise English-narrated motion graphics covering the problem framing, two-layer mechanism, and 935-episode experimental verification.</p>
+      <div>
+        <h2>Narrated video walkthroughs</h2>
+        <p>Two 1080p English motion-graphic briefings covering the three-stage motivation, two-layer design, and 935-episode experimental audit.</p>
+      </div>
     </div>
 
     <div class="video-theater">
       <div class="vt-tabs" role="tablist" aria-label="Select video episode">
         <button class="vt-tab active" type="button" onclick="selectEpisode(1, this)">
-          <strong>Episode 1: Background and breakthrough logic (4m29s)</strong>
-          <span>From single-issue patching to zero-dialogue environmental fields across three stages</span>
+          <strong>Episode 1: Problem framing and ZDEFC mechanism (4m29s)</strong>
+          <span>Why cooperating agents clash on shared code and how environmental fields replace chat and locks</span>
         </button>
         <button class="vt-tab" type="button" onclick="selectEpisode(2, this)">
-          <strong>Episode 2: Three-port empirical results across 935 episodes (4m17s)</strong>
-          <span>CooperBench-Lite, 100-pair File-OCC-Base control, OOD-25, and 3-vendor interleaving</span>
+          <strong>Episode 2: Empirical audit across 935 Docker episodes (4m17s)</strong>
+          <span>CooperBench-Lite, File-OCC-Base control (72 rejections, p = 1.00), OOD-25, and 3-vendor interleaving</span>
         </button>
       </div>
 
@@ -1416,63 +1744,55 @@
 
         <div class="video-notes">
           <div id="ep-notes-1">
-            <h3>Episode 1 chapters</h3>
-            <p>Walks through why concurrent coding teams underperform a sequential solo agent and how relocating coordination state into the repository fixes each stage.</p>
-            <ol class="chapter-list">
-              <li><strong>Research background:</strong> Concurrent sibling edits in <code>tiktoken/core.py</code>.</li>
-              <li><strong>Prior paradigms:</strong> Free-form dialogue, STORM workspace sync, and Claim Plane leases.</li>
-              <li><strong>Three orthogonal gaps:</strong> File overwrites, dialogue drift, and conflict vs. serialization.</li>
-              <li><strong>Core question:</strong> Conflict-free concurrency with <code>Chat = 0</code> and zero pre-write locks.</li>
-              <li><strong>ZDEFC architecture:</strong> Shared-State Protocol Layer plus Ant, Firefly, and Termite.</li>
-              <li><strong>Evaluation ports preview:</strong> Mapping the three gaps to three experimental ports.</li>
-            </ol>
+            <h3>Episode 1 chapter jump</h3>
+            <p>Click any chapter to jump directly to that timestamp in the video player.</p>
+            <ul class="chapter-list">
+              <li><button class="chapter-btn" type="button" onclick="seekVideo(0)"><span class="chapter-time">00:00</span><span><strong>Concurrent background:</strong> Sibling edits in <code>tiktoken/core.py</code></span></button></li>
+              <li><button class="chapter-btn" type="button" onclick="seekVideo(42)"><span class="chapter-time">00:42</span><span><strong>Prior paradigms:</strong> Free-form dialogue, STORM sync, and Claim Plane leases</span></button></li>
+              <li><button class="chapter-btn" type="button" onclick="seekVideo(96)"><span class="chapter-time">01:36</span><span><strong>Three sequential gaps:</strong> File overwrites, chat drift, and lock serialization</span></button></li>
+              <li><button class="chapter-btn" type="button" onclick="seekVideo(148)"><span class="chapter-time">02:28</span><span><strong>Shared-State Protocol Layer:</strong> Child-masked AST-OCC, BOFCQ, and barrier</span></button></li>
+              <li><button class="chapter-btn" type="button" onclick="seekVideo(205)"><span class="chapter-time">03:25</span><span><strong>Swarm-Feedback Layer:</strong> Ant 1-hop alerts, Firefly sync, and Termite Mold</span></button></li>
+            </ul>
           </div>
 
           <div id="ep-notes-2" style="display:none">
-            <h3>Episode 2 chapters</h3>
-            <p>Audits all 935 Docker episodes across resolution, component attribution, cross-cohort generalization, token cost, and interleaved concurrency.</p>
-            <ol class="chapter-list">
-              <li><strong>Evaluation overview:</strong> Four cohorts under matched 48K prompt budgets.</li>
-              <li><strong>Port 1 (Writing and resolution):</strong> 40.0% StrictPass, 0/215 conflicts, and 100-pair File-OCC-Base control (72 stale-write rejections, McNemar <code>p = 1.00</code>).</li>
-              <li><strong>Port 2 (Generalization):</strong> 12-repo heatmap, 7–0 OOD-25 shutout vs. STORM (<code>p = 0.016</code>), and 3 commercial backbones.</li>
-              <li><strong>Port 3 (Cost and concurrency):</strong> 1.06M tokens per completed pass and up to 70.0% multi-switch commit interleaving.</li>
-              <li><strong>Takeaway and artifact:</strong> Artifact-mediated truth and open-source reproduction kit.</li>
-            </ol>
+            <h3>Episode 2 chapter jump</h3>
+            <p>Click any chapter to inspect the corresponding benchmark cohort in Episode 2.</p>
+            <ul class="chapter-list">
+              <li><button class="chapter-btn" type="button" onclick="seekVideo(0)"><span class="chapter-time">00:00</span><span><strong>Campaign design:</strong> 935 Docker episodes under matched 48K budgets</span></button></li>
+              <li><button class="chapter-btn" type="button" onclick="seekVideo(48)"><span class="chapter-time">00:48</span><span><strong>Port 1 (Resolution):</strong> 40.0% StrictPass and File-OCC-Base tie (<code>p = 1.00</code>)</span></button></li>
+              <li><button class="chapter-btn" type="button" onclick="seekVideo(118)"><span class="chapter-time">01:58</span><span><strong>Port 2 (Generalization):</strong> 12-repo heatmap and 7–0 OOD-25 shutout vs. STORM</span></button></li>
+              <li><button class="chapter-btn" type="button" onclick="seekVideo(178)"><span class="chapter-time">02:58</span><span><strong>Port 3 (Cost &amp; concurrency):</strong> 1.06M tokens/pass and 70% interleaved commits</span></button></li>
+              <li><button class="chapter-btn" type="button" onclick="seekVideo(222)"><span class="chapter-time">03:42</span><span><strong>Engineering lessons:</strong> Artifact-mediated truth and open replication kit</span></button></li>
+            </ul>
           </div>
 
           <div class="video-link-row">
-            <a id="theater-direct" href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4" target="_blank" rel="noopener">Open Episode 1 MP4 directly</a>
-            <span style="color:var(--muted)">1080p MP4, English narration</span>
+            <a id="theater-direct" href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4" target="_blank" rel="noopener">Open Episode 1 MP4 (1080p)</a>
+            <span style="color:var(--muted)">English narration</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ARCHITECTURE & PROBLEM -->
+  <!-- 04. TWO-LAYER TECHNICAL ARCHITECTURE -->
   <section id="architecture" class="block">
     <div class="block-head">
-      <h2>Three-stage breakdown and two-layer architecture</h2>
-      <p>Paired coding agents break down sequentially across writing, coordination, and integration because existing harnesses store truth in stale file caches or free-form chat rather than the repository itself.</p>
+      <div>
+        <h2>Two-layer repository architecture</h2>
+        <p>ZDEFC runs strictly at inference time without retraining models, pairing a language-agnostic safety protocol with AST-guided convergence feedback.</p>
+      </div>
     </div>
 
-    <div class="stage-strip" role="region" aria-label="Three stages of coordination failure">
-      <div class="stage-item">
-        <div class="stage-num">Stage 1: Writing</div>
-        <h3>Whole-file overwrites</h3>
-        <p>Syntax-blind view caches overwrite sibling methods inside shared modules, producing post-hoc git merge conflicts on <strong>33/100</strong> Vanilla Coop and <strong>45/100</strong> STORM pairs.</p>
+    <figure class="fig-block">
+      <div class="fig-frame svg-plate">
+        <img src="assets/overview.svg" alt="ZDEFC Closed-Loop Environmental Coordination Banner"/>
       </div>
-      <div class="stage-item">
-        <div class="stage-num">Stage 2: Coordination</div>
-        <h3>Peer dialogue drift</h3>
-        <p>Natural-language messages become delayed, lossy summaries of a mutating syntax tree while spending context tokens on prose instead of code inspection.</p>
-      </div>
-      <div class="stage-item">
-        <div class="stage-num">Stage 3: Integration</div>
-        <h3>Collisions or lock stalls</h3>
-        <p>Uncoordinated commits collide at merge, while pre-write scope leases (<code>Claim Plane</code>) serialize <strong>96.7%</strong> of static episodes and inflate tokens by <strong>+78.2%</strong> (18.1M vs. 10.1M).</p>
-      </div>
-    </div>
+      <figcaption class="fig-cap">
+        <span><strong>Closed-loop execution flow.</strong> Concurrent agents read and commit against one live tree while bounded digests, local refresh hints, and test diagnostics close the feedback loop without peer chat.</span>
+      </figcaption>
+    </figure>
 
     <div class="table-scroll">
       <table class="sci" aria-label="Design comparison across coordination paradigms">
@@ -1481,9 +1801,9 @@
             <th>Coordination Paradigm / Harness</th>
             <th class="num">Chat = 0</th>
             <th class="num">Lock-Free</th>
-            <th>Writing</th>
-            <th>Coordination</th>
-            <th>Integration</th>
+            <th>Writing Stage</th>
+            <th>Coordination Stage</th>
+            <th>Integration Stage</th>
           </tr>
         </thead>
         <tbody>
@@ -1534,9 +1854,9 @@
     <div class="two-layer-grid">
       <div class="layer-col">
         <h3>Layer 1: Shared-State Protocol (ZDEFC-Base)</h3>
-        <p class="layer-sub">Secures conflict-free correctness with zero peer dialogue and zero pre-write locks.</p>
+        <p class="layer-sub">Secures conflict-free correctness and drives the primary +17 to +21 percentage-point resolution jump.</p>
         <ul class="mech-list">
-          <li><strong>Child-masked AST-OCC:</strong> Versions each Python <code>FunctionDef</code>, <code>AsyncFunctionDef</code>, and <code>ClassDef</code> over child-masked text (<code>&lt;CHILD:c&gt;</code>), splicing concurrent sibling edits in reverse line order. Six dynamic Python hazard categories elevate cleanly to whole-file scope, and stale writes return a ±30-line <code>refresh_hint</code> in place.</li>
+          <li><strong>Child-masked AST-OCC:</strong> Versions each Python <code>FunctionDef</code>, <code>AsyncFunctionDef</code>, and <code>ClassDef</code> over child-masked text (<code>&lt;CHILD:c&gt;</code>), splicing sibling edits in reverse line order. Six dynamic Python hazard categories fall back to whole-file scope, and stale writes return a ±30-line <code>refresh_hint</code> in place.</li>
           <li><strong>Bounded contract digests (<code>BOFCQ</code>):</strong> Emits a turn-start JSON frontier capped strictly at <code>≤ 512</code> tokens, keeping only the latest typed receipt (symbol key, test state, 160-char signature, 180-char own-line diff) per modified symbol.</li>
           <li><strong>Symmetric cached submission barrier:</strong> The first partner to pass verification waits at zero token cost (<code>deferred_barrier: true</code>); once the second passes on the joint tree (memoized by tree SHA-256 for 0.0s cache hits), both seal identical snapshot Δ₁ = Δ₂.</li>
         </ul>
@@ -1544,10 +1864,10 @@
 
       <div class="layer-col swarm">
         <h3>Layer 2: Swarm-Feedback Overlay (Full ZDEFC)</h3>
-        <p class="layer-sub">Guides coupled edits toward early convergence and guards verified tests.</p>
+        <p class="layer-sub">Accelerates cross-file convergence, raising normal submissions to 35/100 at 1.06M tokens per completed pass.</p>
         <ul class="mech-list">
           <li><strong>Ant 1-hop AST pheromone:</strong> Diffuses static call and import alerts across 1-hop AST dependency edges (attenuation <code>γ = 0.5</code>, decay <code>ρ = 0.9</code>, threshold <code>θ<sub>τ</sub> = 0.4</code>), surfacing top-3 <code>pheromone_alerts</code> for 2 turns on 1-hop neighbors and 8 turns on direct 0-hop overlap.</li>
-          <li><strong>Firefly bounded pulse sync (K<sub>max</sub> = 2):</strong> Keeps disjoint work asynchronous while emitting a 16-hex SHA-256 digest and ≤400-char live code view whenever 1-hop call-graph neighborhoods intersect, capped at two pulses to avoid oscillation.</li>
+          <li><strong>Firefly bounded pulse sync (K<sub>max</sub> = 2):</strong> Keeps disjoint work asynchronous while emitting a 16-hex SHA-256 digest and ≤400-char live code view whenever 1-hop call-graph neighborhoods intersect, capped at two pulses to prevent oscillation.</li>
           <li><strong>Termite Living Test Mold:</strong> Solidifies passing partner tests into a revision-bound guard; if a coupled partner edit breaks invariants, Termite triggers one targeted repair turn (<code>termite_repair</code>, ≤12 test IDs and ≤1200-char traceback) before falling back to a non-blocking <code>termite_warning</code>.</li>
         </ul>
       </div>
@@ -1558,83 +1878,19 @@
         <img class="zoomable" src="assets/fig1_overview.png" alt="Figure 1: ZDEFC Two-Layer Bio-Inspired Coordination Overview" onclick="openLightbox(this.src, this.alt)"/>
       </div>
       <figcaption class="fig-cap">
-        <span><strong>Figure 1.</strong> Bio-inspired coordination principles and closed-loop coupling between the Shared-State Protocol Layer and the Swarm-Feedback Layer.</span>
-        <span class="zoom-note">Click figure to open full view</span>
+        <span><strong>Figure 1 (Manuscript).</strong> Bio-inspired coordination principles and closed-loop coupling between the Shared-State Protocol Layer and the Swarm-Feedback Layer.</span>
+        <span class="zoom-note">Click figure to enlarge</span>
       </figcaption>
     </figure>
   </section>
 
-  <!-- PROGRESSIVE WALKTHROUGH & INTERACTIVE 3-SCENARIO STUDIO -->
-  <section id="walkthrough" class="block">
-    <div class="block-head">
-      <h2>How agents stop stepping on each other</h2>
-      <p>Start with the core intuition in thirty seconds, then step through three everyday coding scenarios side by side across Vanilla Chat, Pre-Write Lock, and ZDEFC.</p>
-    </div>
-
-    <div class="popsci-intro" role="region" aria-label="Plain-English intuition">
-      <p>
-        How do two AI teammates edit the same codebase without stepping on each other? Today's harnesses try two human habits: <strong>chatting nonstop</strong> (which drifts out of sync with the actual files) or <strong>locking the door</strong> (which leaves the second teammate waiting outside 97% of the time). Social insects (ants, fireflies, termites) never chat or lock doors; they coordinate solely by reading and updating the shared structure itself (<em>stigmergy</em>). ZDEFC brings that exact principle to code: the repository itself becomes the single source of truth.
-      </p>
-    </div>
-
-    <div class="ladder-strip" role="tablist" aria-label="Progressive walkthrough levels">
-      <button class="ladder-rung active" type="button" onclick="setStudioLevel(1)">
-        <span class="rung-k">Level 1: Same-file writing</span>
-        <strong>Which edit survives?</strong>
-        <span>Two methods in tiktoken/core.py, plus same-method guard</span>
-      </button>
-      <button class="ladder-rung" type="button" onclick="setStudioLevel(2)">
-        <span class="rung-k">Level 2: Cross-file awareness</span>
-        <strong>Which argument should I use?</strong>
-        <span>Renamed parameter across files and 1-hop dependency alerts</span>
-      </button>
-      <button class="ladder-rung" type="button" onclick="setStudioLevel(3)">
-        <span class="rung-k">Level 3: Joint submission and regression guard</span>
-        <strong>Are we submitting the same tree?</strong>
-        <span>$50 free shipping plus coupon regression caught before sealing</span>
-      </button>
-    </div>
-
-    <div class="studio" id="studio-root" role="region" aria-label="Interactive 3-Scenario Comparison Studio">
-      <div class="studio-top">
-        <strong id="studio-title" style="font-size:0.96rem;color:var(--ink);">Level 1: Which edit survives? (tiktoken/core.py)</strong>
-        <div class="studio-meta">
-          <span class="studio-badge">Illustrative replay</span>
-          <a href="#results">See real 935-episode results</a>
-        </div>
-      </div>
-
-      <div class="studio-controls">
-        <div class="stepper-group" aria-label="Turn controls">
-          <div id="studio-step-pills" style="display:flex;gap:0.35rem;flex-wrap:wrap;"></div>
-          <button class="nav-ctrl-btn" id="btn-prev" type="button" onclick="stepStudio(-1)">Previous</button>
-          <button class="nav-ctrl-btn" id="btn-next" type="button" onclick="stepStudio(1)">Next</button>
-          <button class="nav-ctrl-btn" id="btn-reset" type="button" onclick="resetStudio()">Reset</button>
-        </div>
-        <div class="scenario-opts" id="studio-scenario-opts"></div>
-      </div>
-
-      <div class="rule-banner" id="studio-rule-banner" style="display:none"></div>
-
-      <div class="mobile-col-tabs" role="tablist" aria-label="Switch harness column on mobile">
-        <button class="mob-col-btn active" type="button" onclick="setMobileCol('vanilla', this)">Vanilla Chat</button>
-        <button class="mob-col-btn" type="button" onclick="setMobileCol('lock', this)">Pre-Write Lock</button>
-        <button class="mob-col-btn" type="button" onclick="setMobileCol('zdefc', this)">ZDEFC</button>
-      </div>
-
-      <div class="studio-columns">
-        <div class="studio-col mob-active" id="col-vanilla"></div>
-        <div class="studio-col" id="col-lock"></div>
-        <div class="studio-col" id="col-zdefc"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 935-EPISODE RESULTS EXPLORER -->
+  <!-- 05. 935-EPISODE RESULTS EXPLORER -->
   <section id="results" class="block">
     <div class="block-head">
-      <h2>Empirical evaluation across 935 episodes</h2>
-      <p>All multi-agent runs execute inside rootless Docker sandboxes under matched 48K prompt and 64K context budgets across CooperBench-Lite (500 episodes), Combined-30 (360 episodes), and task-disjoint OOD-25 (75 episodes).</p>
+      <div>
+        <h2>Empirical evaluation across 935 episodes</h2>
+        <p>Rootless Docker sandboxes under matched 48K prompt and 64K context budgets across CooperBench-Lite (500 episodes), Combined-30 (360 episodes), and task-disjoint OOD-25 (75 episodes).</p>
+      </div>
     </div>
 
     <div class="explorer">
@@ -1649,7 +1905,7 @@
       <!-- Tab 1 -->
       <div id="tab-lite" class="tab-panel active">
         <p class="tab-desc">
-          <strong>CooperBench-Lite outcomes (n = 100 feature pairs, 500 episodes on DeepSeek Flash).</strong> <code>File-OCC-Base</code> isolates the shared-state protocol at whole-file granularity, matching <code>40/100</code> strict resolution with <code>0/100</code> post-barrier conflicts and 72 local stale-write rejections (paired McNemar <code>p = 1.00</code> vs. full ZDEFC), while full ZDEFC raises normal submissions from 32 to 35 and lowers tokens per submitted pass to 1.06M (0.93M per strict pass).
+          <strong>CooperBench-Lite outcomes (n = 100 feature pairs, 500 episodes on DeepSeek Flash).</strong> <code>File-OCC-Base</code> isolates the shared-state protocol at whole-file granularity, matching <code>40/100</code> strict resolution with <code>0/100</code> post-barrier conflicts and 72 local stale-write rejections (paired McNemar <code>p = 1.00</code> vs. full ZDEFC), while full ZDEFC raises normal submissions from 32 to 35 and lowers tokens per completed pass to 1.06M (0.93M per strict pass).
         </p>
         <div class="table-scroll">
           <table class="sci">
@@ -1669,7 +1925,7 @@
             <tbody>
               <tr>
                 <td>Vanilla Coop</td>
-                <td class="num">19/100 (19.0%)</td>
+                <td class="num"><span class="bar-cell"><span class="mini-bar"><i style="width:47.5%"></i></span>19/100 (19.0%)</span></td>
                 <td class="num">12.5–27.8%</td>
                 <td class="num">26/100</td>
                 <td class="num">17/100</td>
@@ -1680,7 +1936,7 @@
               </tr>
               <tr>
                 <td>STORM (NeurIPS)</td>
-                <td class="num">23/100 (23.0%)</td>
+                <td class="num"><span class="bar-cell"><span class="mini-bar"><i style="width:57.5%"></i></span>23/100 (23.0%)</span></td>
                 <td class="num">15.8–32.2%</td>
                 <td class="num">30/100</td>
                 <td class="num">21/100</td>
@@ -1691,7 +1947,7 @@
               </tr>
               <tr>
                 <td>ZDEFC-Base (AST-OCC Protocol)</td>
-                <td class="num">36/100 (36.0%)</td>
+                <td class="num"><span class="bar-cell"><span class="mini-bar proto"><i style="width:90%"></i></span>36/100 (36.0%)</span></td>
                 <td class="num">27.3–45.8%</td>
                 <td class="num">36/100</td>
                 <td class="num">28/100</td>
@@ -1702,7 +1958,7 @@
               </tr>
               <tr>
                 <td>File-OCC-Base (Whole-File Control)</td>
-                <td class="num">40/100 (40.0%)</td>
+                <td class="num"><span class="bar-cell"><span class="mini-bar proto"><i style="width:100%"></i></span>40/100 (40.0%)</span></td>
                 <td class="num">30.9–49.8%</td>
                 <td class="num">40/100</td>
                 <td class="num">32/100</td>
@@ -1713,7 +1969,7 @@
               </tr>
               <tr class="hl">
                 <td>ZDEFC (Full, Ours)</td>
-                <td class="num">40/100 (40.0%)</td>
+                <td class="num"><span class="bar-cell"><span class="mini-bar best"><i style="width:100%"></i></span>40/100 (40.0%)</span></td>
                 <td class="num">30.9–49.8%</td>
                 <td class="num">40/100</td>
                 <td class="num">35/100</td>
@@ -2067,70 +2323,74 @@
       </div>
     </div>
 
-    <div class="fig-stack">
-      <figure class="fig-block">
+    <div class="fig-grid-two">
+      <figure class="fig-block" style="margin-bottom:0;">
         <div class="fig-frame">
           <img class="zoomable" src="assets/fig2_main_benchmark.png" alt="Figure 2: CooperBench-Lite Outcomes, Pareto Frontier, and Episode Composition" onclick="openLightbox(this.src, this.alt)"/>
         </div>
         <figcaption class="fig-cap">
-          <span><strong>Figure 2.</strong> CooperBench-Lite (n = 100 pairs, DeepSeek Flash): forest-dumbbell plot of StrictPass (95% Wilson CI) and Strict+Submitted, cost–delivery frontier at 1.06M tokens per submitted pass (35% normal submit), and 100-pair outcome composition.</span>
-          <span class="zoom-note">Click figure to open full view</span>
+          <span><strong>Figure 2.</strong> Forest-dumbbell plot, cost–delivery frontier (1.06M tok/completed pass), and 100-pair outcome composition.</span>
+          <span class="zoom-note">Enlarge</span>
         </figcaption>
       </figure>
 
-      <figure class="fig-block">
+      <figure class="fig-block" style="margin-bottom:0;">
         <div class="fig-frame">
           <img class="zoomable" src="assets/fig3_generalization_and_interleaving.png" alt="Figure 3: 12-Repository StrictPass Heatmap and Cross-Backbone Edit-Interleaving Audit" onclick="openLightbox(this.src, this.alt)"/>
         </div>
         <figcaption class="fig-cap">
-          <span><strong>Figure 3.</strong> Per-repository StrictPass heatmap across all 12 CooperBench-Lite codebases alongside net pair differences (Δ vs. File-OCC-Base), and logical turn overlap (76.6%–92.3%) vs. multi-switch interleaved commits (23.3%–70.0%) across three commercial backbones.</span>
-          <span class="zoom-note">Click figure to open full view</span>
+          <span><strong>Figure 3.</strong> 12-repository StrictPass heatmap with Δ vs. File-OCC-Base, and logical overlap vs. interleaved commits across 3 backbones.</span>
+          <span class="zoom-note">Enlarge</span>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- WHY IT WORKS -->
+  <!-- 06. WHY IT WORKS -->
   <section id="theory" class="block">
     <div class="block-head">
-      <h2>Why shared state beats peer dialogue</h2>
-      <p>The curse of coordination is less a limit of individual coding models than a mismatch in where the team stores and reads its truth.</p>
+      <div>
+        <h2>Why shared state beats peer dialogue</h2>
+        <p>The curse of coordination is less a limit of individual coding models than a mismatch in where the team stores and reads its truth.</p>
+      </div>
     </div>
 
     <div class="contrast-split" role="region" aria-label="Instruction-Mediated vs Artifact-Mediated Conditioning">
       <div class="contrast-half">
-        <h3>Instruction-mediated conditioning (chat)</h3>
+        <h3>Instruction-mediated conditioning (peer chat)</h3>
         <p>Conversational harnesses pass partner updates as delayed prose summaries or chat requests. Acting on prose forces an agent to translate loose descriptions back into exact file paths, symbol signatures, and call-graph invariants.</p>
         <p>That indirect translation suffers from paraphrasing drift and weak structural binding whenever the underlying syntax tree keeps mutating.</p>
       </div>
       <div class="contrast-half">
         <h3>Artifact-mediated conditioning (ZDEFC)</h3>
-        <p>Every signal—<code>BOFCQ</code> receipts, Ant dependency alerts, Firefly code beacons, and Termite test tracebacks—is computed directly from committed repository state and executable test outcomes.</p>
+        <p>Every signal (<code>BOFCQ</code> receipts, Ant dependency alerts, Firefly code beacons, and Termite test tracebacks) is computed directly from committed repository state and executable test outcomes.</p>
         <p>Coding models are pretrained and reinforced on source diffs, repository trees, and test outputs rather than multi-party engineering chat, so artifact-mediated traces match the representation space in which they reason reliably.</p>
       </div>
     </div>
 
     <div class="lessons">
       <div class="lesson-item">
-        <div class="lesson-tag">Lesson 1: Single source of truth</div>
+        <div class="lesson-tag">1. Single source of truth</div>
         <p>Derive bounded, verifiable coordination digests from committed syntax units, test outcomes, and static dependencies rather than agent-authored prose. Derived signals cannot drift from live code.</p>
       </div>
       <div class="lesson-item">
-        <div class="lesson-tag">Lesson 2: Decouple safety from feedback</div>
+        <div class="lesson-tag">2. Separate safety from feedback</div>
         <p>Optimistic write validation and a symmetric submission seal form a language-agnostic core that secures conflict-free composition immediately (as shown by <code>File-OCC-Base</code> matching 40.0% StrictPass). Structural swarm alerts act as tunable accelerators on top.</p>
       </div>
       <div class="lesson-item">
-        <div class="lesson-tag">Lesson 3: Scale the environment</div>
+        <div class="lesson-tag">3. Scale the environment</div>
         <p>Every worker reads the same bounded turn-start digest regardless of team size, avoiding combinatorial chat-graph blowup. Future bottlenecks shift to environmental primitives: barriers for <code>N ≥ 3</code> asynchronous workers, polyglot AST versioning, and type or coverage fields.</p>
       </div>
     </div>
   </section>
 
-  <!-- REPRODUCTION & BIBTEX -->
+  <!-- 07. REPRODUCTION & BIBTEX -->
   <section id="reproduce" class="block">
     <div class="block-head">
-      <h2>One-command reproduction and BibTeX</h2>
-      <p>Deterministic verification of asset synchronization, all 12 CooperBench-Lite repository counts (100 pairs), and Table 2 summary invariants from frozen release snapshots.</p>
+      <div>
+        <h2>One-command reproduction and BibTeX</h2>
+        <p>Deterministic verification of asset synchronization, all 12 CooperBench-Lite repository counts (100 pairs), and Table 2 summary invariants from frozen release snapshots.</p>
+      </div>
     </div>
 
     <div class="section-grid">
@@ -2236,25 +2496,16 @@ if (window.location.protocol !== 'file:') {
     .catch(() => {});
 }
 
-function setHeroMode(mode, btn) {
-  ['zdefc', 'file'].forEach(m => {
-    const el = document.getElementById('hero-mode-' + m);
-    if (el) el.classList.toggle('active', m === mode);
-  });
-  document.querySelectorAll('.insp-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-}
-
 const EPISODES = {
   1: {
     url: 'https://st.yongan.site/share-bj/zdefc-ep1-en.mp4',
     poster: 'assets/poster_ep1.jpg',
-    linkText: 'Open Episode 1 MP4 directly'
+    linkText: 'Open Episode 1 MP4 (1080p)'
   },
   2: {
     url: 'https://st.yongan.site/share-bj/zdefc-ep2-en.mp4',
     poster: 'assets/poster_ep2.jpg',
-    linkText: 'Open Episode 2 MP4 directly'
+    linkText: 'Open Episode 2 MP4 (1080p)'
   }
 };
 
@@ -2276,6 +2527,16 @@ function selectEpisode(ep, btn) {
   link.textContent = EPISODES[ep].linkText;
 }
 
+function seekVideo(sec) {
+  const video = document.getElementById('theater-video');
+  try {
+    video.currentTime = sec;
+    const p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  } catch (_) {}
+}
+
+/* Interactive 3-Level Studio State & Synchronized Visual Diagrams */
 const studioState = {
   level: 1,
   step: 1,
@@ -2284,30 +2545,65 @@ const studioState = {
   lockReleased: false,
   unrelatedFile: false,
   callArg: 'sep',
-  repairedSubtotal: false
+  repairedSubtotal: false,
+  autoTimer: null
 };
 
 const LEVEL_META = {
   1: {
-    title: 'Level 1: Which edit survives? (tiktoken/core.py)',
+    brief: '<strong>Level 1 (Same file):</strong> Agent A edits <code>encode()</code> while Agent B edits <code>decode_batch()</code> inside <code>tiktoken/core.py</code>.',
     steps: ['1. Read original', '2. Save A (encode)', '3. Save B']
   },
   2: {
-    title: 'Level 2: Which argument should I use? (format_row to export_csv)',
+    brief: '<strong>Level 2 (Cross-file call):</strong> Agent A renames parameter <code>sep</code> to <code>delimiter</code> in <code>format_row()</code>; Agent B calls it from <code>export_csv.py</code>.',
     steps: ['1. Commit rename', "2. Start B's turn", "3. Run B's call"]
   },
   3: {
-    title: 'Level 3: Are we submitting the same tree? (cart checkout and shipping)',
-    steps: ['1. A passes and submits', '2. B adds coupon', '3. Integrate / repair']
+    brief: '<strong>Level 3 (Joint integration):</strong> Agent A passes the <code>$50</code> free-shipping test first; Agent B adds a <code>$10</code> coupon in <code>cart.py</code>.',
+    steps: ['1. A passes & submits', '2. B adds coupon', '3. Integrate / repair']
   }
 };
 
+function stopAutoPlay() {
+  if (studioState.autoTimer) {
+    clearInterval(studioState.autoTimer);
+    studioState.autoTimer = null;
+  }
+  const btn = document.getElementById('btn-play');
+  if (btn) {
+    btn.textContent = 'Auto-play';
+    btn.classList.remove('playing');
+  }
+}
+
+function toggleAutoPlay() {
+  if (studioState.autoTimer) {
+    stopAutoPlay();
+    return;
+  }
+  const btn = document.getElementById('btn-play');
+  btn.textContent = 'Pause';
+  btn.classList.add('playing');
+  if (studioState.step >= 3) studioState.step = 1;
+  else studioState.step += 1;
+  renderStudio();
+  studioState.autoTimer = setInterval(() => {
+    if (studioState.step < 3) {
+      studioState.step += 1;
+      renderStudio();
+    } else {
+      stopAutoPlay();
+    }
+  }, 1900);
+}
+
 function setStudioLevel(lv) {
+  stopAutoPlay();
   studioState.level = lv;
   studioState.step = 1;
   studioState.lockReleased = false;
   studioState.repairedSubtotal = false;
-  studioState.callArg = (lv === 2 ? 'sep' : 'sep');
+  studioState.callArg = 'sep';
   document.querySelectorAll('.ladder-rung').forEach((el, idx) => {
     el.classList.toggle('active', idx + 1 === lv);
   });
@@ -2315,15 +2611,19 @@ function setStudioLevel(lv) {
 }
 
 function setStudioStep(s) {
+  stopAutoPlay();
   studioState.step = Math.max(1, Math.min(3, s));
   renderStudio();
 }
 
 function stepStudio(delta) {
-  setStudioStep(studioState.step + delta);
+  stopAutoPlay();
+  studioState.step = Math.max(1, Math.min(3, studioState.step + delta));
+  renderStudio();
 }
 
 function resetStudio() {
+  stopAutoPlay();
   studioState.step = 1;
   studioState.lockReleased = false;
   studioState.sameMethod = false;
@@ -2343,35 +2643,163 @@ function setMobileCol(col, btn) {
 }
 
 function toggleSameMethod(checked) {
+  stopAutoPlay();
   studioState.sameMethod = checked;
+  if (studioState.step < 3) studioState.step = 3;
   renderStudio();
 }
 
 function releaseLockAndRetry() {
+  stopAutoPlay();
   studioState.lockReleased = true;
   studioState.step = 3;
   renderStudio();
 }
 
 function toggleUnrelatedFile(checked) {
+  stopAutoPlay();
   studioState.unrelatedFile = checked;
+  if (studioState.step < 2) studioState.step = 2;
   renderStudio();
 }
 
 function chooseCallArg(arg) {
+  stopAutoPlay();
   studioState.callArg = arg;
-  if (studioState.step < 3) studioState.step = 3;
+  studioState.step = 3;
   renderStudio();
 }
 
 function applySubtotalRepair() {
+  stopAutoPlay();
   studioState.repairedSubtotal = true;
   studioState.step = 3;
   renderStudio();
 }
 
-function esc(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* Visual State Diagrams for Level 1, 2, 3 */
+function vizLevel1(mode, step, same, rel) {
+  if (mode === 'vanilla') {
+    const aFill = step === 1 ? 'var(--surface)' : step === 2 ? 'var(--ok-bg)' : 'var(--err-bg)';
+    const aStroke = step === 1 ? 'var(--rule-strong)' : step === 2 ? 'var(--ok)' : 'var(--err)';
+    const aTxt = step === 1 ? 'encode() [c0]' : step === 2 ? 'encode() +A' : 'encode() WIPED!';
+    const bFill = step < 3 ? 'var(--surface)' : 'var(--err-bg)';
+    const bStroke = step < 3 ? 'var(--rule-strong)' : 'var(--err)';
+    const bTxt = step < 3 ? 'decode_batch() [c0]' : (same ? 'encode() +B (clash)' : 'decode_batch() +B');
+    return `<svg viewBox="0 0 320 94" aria-hidden="true">
+      <circle cx="26" cy="28" r="12" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4"/><text x="26" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">A</text>
+      <circle cx="26" cy="68" r="12" fill="var(--surface)" stroke="var(--rule-strong)" stroke-width="1.4"/><text x="26" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">B</text>
+      <line x1="40" y1="28" x2="86" y2="28" stroke="${step >= 2 ? 'var(--ok)' : 'var(--rule-strong)'}" stroke-width="1.8"/>
+      <line x1="40" y1="68" x2="86" y2="${step === 3 ? '48' : '68'}" stroke="${step === 3 ? 'var(--err)' : 'var(--rule-strong)'}" stroke-width="${step === 3 ? '2.2' : '1.5'}" stroke-dasharray="${step < 3 ? '3 3' : 'none'}"/>
+      <rect x="88" y="8" width="218" height="78" rx="5" fill="var(--sheet)" stroke="${step === 3 ? 'var(--err)' : 'var(--rule-strong)'}" stroke-width="1.5"/>
+      <rect x="98" y="16" width="198" height="26" rx="3" fill="${aFill}" stroke="${aStroke}" stroke-width="1.3"/>
+      <text x="197" y="33" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="${aStroke}">${aTxt}</text>
+      <rect x="98" y="50" width="198" height="26" rx="3" fill="${bFill}" stroke="${bStroke}" stroke-width="1.3"/>
+      <text x="197" y="67" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="${bStroke}">${bTxt}</text>
+    </svg>`;
+  }
+  if (mode === 'lock') {
+    const locked = !(step === 3 && rel);
+    return `<svg viewBox="0 0 320 94" aria-hidden="true">
+      <circle cx="26" cy="28" r="12" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.4"/><text x="26" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ok)">A</text>
+      <circle cx="26" cy="68" r="12" fill="${locked ? 'var(--warn-bg)' : 'var(--accent-tint)'}" stroke="${locked ? 'var(--warn)' : 'var(--accent)'}" stroke-width="1.4"/><text x="26" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="${locked ? 'var(--warn)' : 'var(--accent)'}">B</text>
+      <line x1="40" y1="28" x2="94" y2="28" stroke="var(--ok)" stroke-width="1.8"/>
+      <line x1="40" y1="68" x2="${locked ? '74' : '94'}" y2="68" stroke="${locked ? 'var(--warn)' : 'var(--accent)'}" stroke-width="1.8" stroke-dasharray="${locked ? '3 3' : 'none'}"/>
+      ${locked ? '<line x1="78" y1="54" x2="78" y2="82" stroke="var(--warn)" stroke-width="3"/>' : ''}
+      <rect x="96" y="8" width="210" height="78" rx="5" fill="${locked ? 'var(--warn-bg)' : 'var(--sheet)'}" stroke="${locked ? 'var(--warn)' : 'var(--accent)'}" stroke-width="1.5"/>
+      <text x="201" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="${locked ? 'var(--warn)' : 'var(--accent)'}">${locked ? 'WHOLE-FILE LEASE (AGENT A)' : 'SERIAL RE-READ + SAVE'}</text>
+      <text x="201" y="50" text-anchor="middle" font-family="monospace" font-size="9.5" fill="var(--ink-soft)">${step >= 2 ? 'encode(): +A saved' : 'encode(): locked by A'}</text>
+      <text x="201" y="69" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="${locked ? 'var(--warn)' : 'var(--ok)'}">${locked ? 'B blocked (0% parallel)' : 'B saved after waiting'}</text>
+    </svg>`;
+  }
+  // zdefc
+  const guardHit = (step === 3 && same);
+  return `<svg viewBox="0 0 320 94" aria-hidden="true">
+    <circle cx="26" cy="28" r="12" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.4"/><text x="26" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ok)">A</text>
+    <circle cx="26" cy="68" r="12" fill="${guardHit ? 'var(--accent-tint)' : 'var(--ok-bg)'}" stroke="${guardHit ? 'var(--accent)' : 'var(--ok)'}" stroke-width="1.4"/><text x="26" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="${guardHit ? 'var(--accent)' : 'var(--ok)'}">B</text>
+    <line x1="40" y1="28" x2="86" y2="28" stroke="var(--ok)" stroke-width="2"/>
+    <line x1="40" y1="68" x2="86" y2="${guardHit ? '34' : '68'}" stroke="${guardHit ? 'var(--accent)' : 'var(--ok)'}" stroke-width="2"/>
+    <rect x="88" y="8" width="218" height="78" rx="5" fill="var(--sheet)" stroke="${guardHit ? 'var(--accent)' : 'var(--ok)'}" stroke-width="1.6"/>
+    <rect x="98" y="16" width="198" height="26" rx="3" fill="${step >= 2 ? 'var(--ok-bg)' : 'var(--surface)'}" stroke="var(--ok)" stroke-width="1.3"/>
+    <text x="197" y="33" text-anchor="middle" font-family="monospace" font-size="9.8" font-weight="700" fill="var(--ok)">${step === 1 ? '&lt;CHILD:encode&gt; #4a19' : 'encode() +A (#d7f3)'}</text>
+    <rect x="98" y="50" width="198" height="26" rx="3" fill="${guardHit ? 'var(--accent-tint)' : (step === 3 ? 'var(--ok-bg)' : 'var(--surface)')}" stroke="${guardHit ? 'var(--accent)' : 'var(--ok)'}" stroke-width="1.3"/>
+    <text x="197" y="67" text-anchor="middle" font-family="monospace" font-size="9.6" font-weight="700" fill="${guardHit ? 'var(--accent)' : 'var(--ok)'}">${guardHit ? 'refresh_hint (±30 lines)' : (step === 3 ? 'decode_batch() +B spliced' : '&lt;CHILD:decode&gt; #8c02')}</text>
+  </svg>`;
+}
+
+function vizLevel2(mode, step, unrel, arg) {
+  const bName = unrel ? 'write_log.py' : 'export_csv.py';
+  if (mode === 'vanilla') {
+    const crash = (step === 3 && !unrel && arg === 'sep');
+    return `<svg viewBox="0 0 320 94" aria-hidden="true">
+      <rect x="14" y="46" width="118" height="36" rx="4" fill="var(--sheet)" stroke="var(--ok)" stroke-width="1.4"/>
+      <text x="73" y="61" text-anchor="middle" font-family="monospace" font-size="9.2" font-weight="700" fill="var(--ink)">format.py (A)</text>
+      <text x="73" y="75" text-anchor="middle" font-family="monospace" font-size="8.8" fill="var(--ok)">delimiter=","</text>
+      <rect x="188" y="46" width="118" height="36" rx="4" fill="${crash ? 'var(--err-bg)' : 'var(--sheet)'}" stroke="${crash ? 'var(--err)' : 'var(--rule-strong)'}" stroke-width="1.4"/>
+      <text x="247" y="61" text-anchor="middle" font-family="monospace" font-size="9.2" font-weight="700" fill="var(--ink)">${bName}</text>
+      <text x="247" y="75" text-anchor="middle" font-family="monospace" font-size="8.8" font-weight="700" fill="${crash ? 'var(--err)' : 'var(--muted)'}">${unrel ? 'no call' : (step === 3 ? (crash ? 'sep -> TypeError!' : 'delimiter -> OK') : 'reads stale chat')}</text>
+      <rect x="68" y="8" width="184" height="22" rx="3" fill="var(--err-bg)" stroke="var(--err)" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <text x="160" y="23" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--err)">Stale chat: "pass sep=','"</text>
+      ${!unrel ? '<line x1="188" y1="64" x2="132" y2="64" stroke="var(--rule-strong)" stroke-width="1.5" stroke-dasharray="4 3"/>' : ''}
+    </svg>`;
+  }
+  if (mode === 'lock') {
+    const crash = (step === 3 && !unrel && arg === 'sep');
+    return `<svg viewBox="0 0 320 94" aria-hidden="true">
+      <rect x="14" y="46" width="118" height="36" rx="4" fill="var(--sheet)" stroke="var(--rule-strong)" stroke-width="1.4"/>
+      <text x="73" y="61" text-anchor="middle" font-family="monospace" font-size="9.2" font-weight="700" fill="var(--ink)">format.py (A)</text>
+      <text x="73" y="75" text-anchor="middle" font-family="monospace" font-size="8.8" fill="var(--muted)">lease: unlocked</text>
+      <rect x="188" y="46" width="118" height="36" rx="4" fill="${crash ? 'var(--err-bg)' : 'var(--sheet)'}" stroke="${crash ? 'var(--err)' : 'var(--rule-strong)'}" stroke-width="1.4"/>
+      <text x="247" y="61" text-anchor="middle" font-family="monospace" font-size="9.2" font-weight="700" fill="var(--ink)">${bName}</text>
+      <text x="247" y="75" text-anchor="middle" font-family="monospace" font-size="8.8" font-weight="700" fill="${crash ? 'var(--err)' : 'var(--ink-soft)'}">${unrel ? 'writes log' : (step === 3 ? (crash ? 'sep -> TypeError!' : 're-read + OK') : 'no signature info')}</text>
+      <rect x="74" y="8" width="172" height="22" rx="3" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1.1"/>
+      <text x="160" y="23" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--warn)">Lease table: 0 param signatures</text>
+      ${!unrel ? '<line x1="188" y1="64" x2="132" y2="64" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="4 3"/>' : ''}
+    </svg>`;
+  }
+  // zdefc
+  return `<svg viewBox="0 0 320 94" aria-hidden="true">
+    <rect x="14" y="46" width="118" height="36" rx="4" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.5"/>
+    <text x="73" y="61" text-anchor="middle" font-family="monospace" font-size="9.2" font-weight="700" fill="var(--ok)">format.py (A)</text>
+    <text x="73" y="75" text-anchor="middle" font-family="monospace" font-size="8.8" font-weight="700" fill="var(--ok)">delimiter=","</text>
+    <rect x="188" y="46" width="118" height="36" rx="4" fill="${unrel ? 'var(--sheet)' : 'var(--ok-bg)'}" stroke="${unrel ? 'var(--rule-strong)' : 'var(--ok)'}" stroke-width="1.5"/>
+    <text x="247" y="61" text-anchor="middle" font-family="monospace" font-size="9.2" font-weight="700" fill="var(--ink)">${bName}</text>
+    <text x="247" y="75" text-anchor="middle" font-family="monospace" font-size="8.8" font-weight="700" fill="${unrel ? 'var(--muted)' : 'var(--ok)'}">${unrel ? 'Ant quiet (0 edge)' : 'Ant 1-hop τ=0.50'}</text>
+    <rect x="58" y="8" width="204" height="22" rx="3" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
+    <text x="160" y="23" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="var(--accent)">BOFCQ: format_row(*, delimiter)</text>
+    ${!unrel ? '<line x1="132" y1="64" x2="188" y2="64" stroke="var(--accent)" stroke-width="2.4"/>' : '<text x="160" y="68" text-anchor="middle" font-size="9" fill="var(--muted)">no edge</text>'}
+  </svg>`;
+}
+
+function vizLevel3(mode, step, fixed) {
+  if (mode === 'vanilla' || mode === 'lock') {
+    const broken = (step >= 2);
+    return `<svg viewBox="0 0 320 94" aria-hidden="true">
+      <rect x="14" y="14" width="90" height="28" rx="4" fill="var(--surface)" stroke="var(--rule-strong)" stroke-width="1.3"/>
+      <text x="59" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)">A seals Δ₁ early</text>
+      <rect x="14" y="52" width="90" height="28" rx="4" fill="${broken ? 'var(--warn-bg)' : 'var(--surface)'}" stroke="${broken ? 'var(--warn)' : 'var(--rule-strong)'}" stroke-width="1.3"/>
+      <text x="59" y="70" text-anchor="middle" font-size="9.3" font-weight="700" fill="${broken ? 'var(--warn)' : 'var(--muted)'}">${step >= 2 ? 'B: $55-$10=$45' : 'B pending...'}</text>
+      <line x1="104" y1="28" x2="146" y2="46" stroke="var(--rule-strong)" stroke-width="1.5"/>
+      <line x1="104" y1="66" x2="146" y2="52" stroke="${broken ? 'var(--err)' : 'var(--rule-strong)'}" stroke-width="1.6"/>
+      <rect x="148" y="22" width="158" height="52" rx="5" fill="${step === 3 ? 'var(--err-bg)' : 'var(--sheet)'}" stroke="${step === 3 ? 'var(--err)' : 'var(--rule-strong)'}" stroke-width="1.5"/>
+      <text x="227" y="43" text-anchor="middle" font-size="9.6" font-weight="700" fill="${step === 3 ? 'var(--err)' : 'var(--ink)'}">${step === 3 ? 'SHIPPING BUG ($5 != $0)' : 'Unchecked split patches'}</text>
+      <text x="227" y="61" text-anchor="middle" font-family="monospace" font-size="8.8" fill="${step === 3 ? 'var(--err)' : 'var(--muted)'}">${mode === 'vanilla' ? 'Δ₁ != Δ₂ at merge' : 'Serial lock missed bug'}</text>
+    </svg>`;
+  }
+  // zdefc
+  const caught = (step === 2 && !fixed);
+  const sealed = (step === 3 || fixed);
+  return `<svg viewBox="0 0 320 94" aria-hidden="true">
+    <rect x="12" y="14" width="92" height="28" rx="4" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4"/>
+    <text x="58" y="31" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent)">A: 0-tok barrier</text>
+    <rect x="12" y="52" width="92" height="28" rx="4" fill="${caught ? 'var(--warn-bg)' : 'var(--ok-bg)'}" stroke="${caught ? 'var(--warn)' : 'var(--ok)'}" stroke-width="1.4"/>
+    <text x="58" y="69" text-anchor="middle" font-size="9" font-weight="700" fill="${caught ? 'var(--warn)' : 'var(--ok)'}">${sealed ? 'B: subtotal $55' : (step === 2 ? 'B: total $45' : 'Termite armed')}</text>
+    <line x1="104" y1="28" x2="140" y2="45" stroke="var(--accent)" stroke-width="1.6"/>
+    <line x1="104" y1="66" x2="140" y2="51" stroke="${caught ? 'var(--warn)' : 'var(--ok)'}" stroke-width="1.8"/>
+    <rect x="142" y="18" width="166" height="58" rx="5" fill="${caught ? 'var(--warn-bg)' : (sealed ? 'var(--ok-bg)' : 'var(--sheet)')}" stroke="${caught ? 'var(--warn)' : 'var(--ok)'}" stroke-width="1.6"/>
+    <text x="225" y="41" text-anchor="middle" font-size="9.6" font-weight="700" fill="${caught ? 'var(--warn)' : 'var(--ok)'}">${caught ? 'Termite 1-shot guard!' : (sealed ? 'Joint seal Δ₁ = Δ₂' : 'Symmetric barrier wait')}</text>
+    <text x="225" y="59" text-anchor="middle" font-family="monospace" font-size="8.7" fill="var(--ink-soft)">${caught ? 'expected $0, got $5' : (sealed ? '0.0s cache, 0/215 confl.' : 'holds A until B passes')}</text>
+  </svg>`;
 }
 
 function renderColHTML(opts) {
@@ -2381,6 +2809,7 @@ function renderColHTML(opts) {
       <strong>${opts.name}</strong>
       <span class="col-tag ${opts.tagClass}">${opts.tag}</span>
     </div>
+    <div class="col-viz">${opts.viz}</div>
     <div class="col-status ${opts.statusClass}">${opts.status}</div>
     <pre><code>${opts.code}</code></pre>
     ${actHtml}
@@ -2397,109 +2826,116 @@ function buildLevel1Columns() {
   const rel = studioState.lockReleased;
   const targetB = same ? 'encode' : 'decode_batch';
 
-  // Vanilla Chat
   let vCol;
   if (s === 1) {
     vCol = {
-      name: 'Vanilla Chat', tag: 'Cached copy', tagClass: 'info',
-      status: 'Both A and B read tiktoken/core.py at commit c0.', statusClass: 'info',
-      code: `# Snapshot c0 read by both A and B\nclass Encoding:\n    def encode(self, text):\n        return self._bpe(text)\n\n    def decode_batch(self, batch):\n        return [self.decode(x) for x in batch]`,
-      m1Label: 'Parallelism', m1Val: 'Both editing stale copies',
-      m2Label: 'Risk', m2Val: 'Whole-file write overwrites partner'
+      name: 'Vanilla Chat', tag: 'Cached file', tagClass: 'info',
+      viz: vizLevel1('vanilla', s, same, rel),
+      status: 'Both A and B cache the whole file at c0.', statusClass: 'info',
+      code: `# Snapshot c0 cached by A and B\nclass Encoding:\n  def encode(self, text):\n    return self._bpe(text)\n\n  def decode_batch(self, batch):\n    return [self.decode(x) for x in batch]`,
+      m1Label: 'Concurrency', m1Val: 'Both hold whole-file copies',
+      m2Label: 'Hazard', m2Val: 'Next whole-file save overwrites peer'
     };
   } else if (s === 2) {
     vCol = {
       name: 'Vanilla Chat', tag: 'A saves', tagClass: 'info',
-      status: 'A updates encode() and sends chat note; B still holds c0.', statusClass: 'info',
-      code: `<span class="c-dim"># Chat from A: "Updated core.py, please check"</span>\nclass Encoding:\n    def encode(self, text):\n<span class="c-add">+       if tr: return self._tr(text)</span>\n        return self._bpe(text)\n\n    def decode_batch(self, batch):  <span class="c-dim"># B still at c0</span>\n        return [self.decode(x) for x in batch]`,
-      m1Label: 'Chat sent', m1Val: '1 prose message (prose omits exact diff)',
-      m2Label: 'B view', m2Val: 'Still holding stale c0 whole-file buffer'
+      viz: vizLevel1('vanilla', s, same, rel),
+      status: 'A saves encode() and chats; B still holds c0.', statusClass: 'info',
+      code: `<span class="c-dim"># Chat: "Updated core.py, please check"</span>\nclass Encoding:\n  def encode(self, text):\n<span class="c-add">+   if tr: return self._tr(text)</span>\n    return self._bpe(text)\n\n  def decode_batch(self, batch): <span class="c-dim"># B at c0</span>`,
+      m1Label: 'Chat sent', m1Val: '1 prose note (no AST line range)',
+      m2Label: 'B buffer', m2Val: 'Still editing stale c0 snapshot'
     };
   } else {
     vCol = {
       name: 'Vanilla Chat', tag: 'Lost edit', tagClass: 'bad',
-      status: `B saves ${targetB}() from c0 and wipes out A's new lines.`, statusClass: 'bad',
-      code: `class Encoding:\n    def encode(self, text):\n<span class="c-del">-       if tr: return self._tr(text)  # WIPED!</span>\n        return self._bpe(text)\n\n<span class="c-del">&lt;&lt;&lt;&lt;&lt; agent1 / ===== / &gt;&gt;&gt;&gt;&gt; agent2</span>\n    def ${targetB}(self, ...):\n<span class="c-add">+       # whole-file save drops partner edit</span>`,
-      m1Label: 'Outcome', m1Val: 'Merge conflict or silently dropped edit',
-      m2Label: 'Benchmark link', m2Val: '<a href="#results">33/100 Vanilla, 45/100 STORM conflicts</a>'
+      viz: vizLevel1('vanilla', s, same, rel),
+      status: `B saves ${targetB}() from c0 and wipes A's edit.`, statusClass: 'bad',
+      code: `class Encoding:\n  def encode(self, text):\n<span class="c-del">-   if tr: return self._tr(text) # WIPED</span>\n    return self._bpe(text)\n\n<span class="c-del">&lt;&lt;&lt;&lt;&lt; agent1 / ===== / &gt;&gt;&gt;&gt;&gt; agent2</span>\n  def ${targetB}(self, ...): <span class="c-add"># clash</span>`,
+      m1Label: 'Outcome', m1Val: 'Merge conflict or erased feature',
+      m2Label: 'Benchmark', m2Val: '<a href="#results">33/100 Vanilla, 45/100 STORM conflicts</a>'
     };
   }
 
-  // Pre-Write Lock
   let lCol;
   if (s === 1) {
     lCol = {
-      name: 'Pre-Write Lock', tag: 'A acquires lock', tagClass: 'warn',
-      status: 'A locks the entire tiktoken/core.py file before editing.', statusClass: 'warn',
-      code: `claim_intent(agent="A", file="tiktoken/core.py")\n-> ADMITTED (whole-file exclusive lease)\n\nclaim_intent(agent="B", file="tiktoken/core.py")\n-> DENIED (file locked by agent A)`,
-      m1Label: 'Parallelism', m1Val: 'B blocked at turn 1',
-      m2Label: 'Overhead', m2Val: 'Extra claim/inspect tool turns'
+      name: 'Pre-Write Lock', tag: 'A locks file', tagClass: 'warn',
+      viz: vizLevel1('lock', s, same, rel),
+      status: 'A locks tiktoken/core.py; B is denied access.', statusClass: 'warn',
+      code: `claim_intent(A, "tiktoken/core.py")\n-> ADMITTED (whole-file lease)\n\nclaim_intent(B, "tiktoken/core.py")\n-> <span class="c-str">DENIED (held by agent A)</span>`,
+      m1Label: 'Concurrency', m1Val: 'B blocked at turn 1',
+      m2Label: 'Overhead', m2Val: 'Extra claim and poll tool calls'
     };
   } else if (s === 2) {
     lCol = {
       name: 'Pre-Write Lock', tag: 'B waiting', tagClass: 'warn',
-      status: 'A edits encode(); B burns turns polling lock status.', statusClass: 'warn',
-      code: `<span class="c-dim"># Agent A holds lock and writes encode()</span>\n<span class="c-add">+ if transformers: return self._enc_tr(text)</span>\n\n<span class="c-dim"># Agent B idle loop:</span>\ninspect_claims("tiktoken/core.py")\n-> <span class="c-str">"Waiting for A to release lock..."</span>`,
-      m1Label: 'Parallelism', m1Val: 'Serialized (B idle)',
-      m2Label: 'Benchmark link', m2Val: '<a href="#results">96.7% episodes serialized under locks</a>'
+      viz: vizLevel1('lock', s, same, rel),
+      status: 'A edits encode() while B polls lock status.', statusClass: 'warn',
+      code: `<span class="c-dim"># A writes encode() under lock:</span>\n<span class="c-add">+ if tr: return self._tr(text)</span>\n\n<span class="c-dim"># B burns turns polling:</span>\ninspect_claims("tiktoken/core.py")\n-> <span class="c-str">"Waiting for A to release..."</span>`,
+      m1Label: 'Concurrency', m1Val: 'Serialized (B idle)',
+      m2Label: 'Benchmark', m2Val: '<a href="#results">96.7% episodes serialized under locks</a>'
     };
   } else if (!rel) {
     lCol = {
       name: 'Pre-Write Lock', tag: 'Blocked', tagClass: 'warn',
-      status: 'B is still waiting for A to release tiktoken/core.py.', statusClass: 'warn',
-      code: `edit_file(agent="B", fn="${targetB}")\n-> <span class="c-del">BLOCKED: Waiting for A to release</span>\n\n<span class="c-dim"># B cannot touch decode_batch() even though</span>\n<span class="c-dim"># it is a completely separate method.</span>`,
+      viz: vizLevel1('lock', s, same, rel),
+      status: 'B cannot edit decode_batch() until A unlocks.', statusClass: 'warn',
+      code: `edit_file(B, fn="${targetB}")\n-> <span class="c-del">BLOCKED: lease held by A</span>\n\n<span class="c-dim"># Separate method, yet still blocked</span>\n<span class="c-dim"># behind whole-file lease.</span>`,
       action: `<button class="inline-action-btn" type="button" onclick="releaseLockAndRetry()">Release and retry</button>`,
-      actionNote: 'Click to release A’s lease:',
-      m1Label: 'Parallelism', m1Val: '0% while locked',
-      m2Label: 'Token effect', m2Val: '<a href="#results">+78.2% tokens vs ZDEFC (18.1M vs 10.1M)</a>'
+      actionNote: 'Unlock A first:',
+      m1Label: 'Concurrency', m1Val: '0% while locked',
+      m2Label: 'Token cost', m2Val: '<a href="#results">+78.2% tokens vs ZDEFC (18.1M vs 10.1M)</a>'
     };
   } else {
     lCol = {
-      name: 'Pre-Write Lock', tag: 'Serial pass', tagClass: 'info',
-      status: 'A released lock; B re-reads whole file and saves serially.', statusClass: 'info',
-      code: `release_claim(agent="A", file="tiktoken/core.py")\nread_file(agent="B")  <span class="c-dim"># Re-read required</span>\nedit_file(agent="B", fn="${targetB}") -> SAVED\n\n<span class="c-dim"># Safe, but A and B never worked concurrently.</span>`,
-      action: `<span style="color:var(--accent);font-weight:600;">Lease released; B saved after re-reading</span>`,
-      m1Label: 'Parallelism', m1Val: 'Strict serial execution',
-      m2Label: 'Token cost', m2Val: 'High (+78.2% on Combined-30)'
+      name: 'Pre-Write Lock', tag: 'Serial save', tagClass: 'info',
+      viz: vizLevel1('lock', s, same, rel),
+      status: 'A unlocked; B re-reads whole file and saves.', statusClass: 'info',
+      code: `release_claim(A, "tiktoken/core.py")\nread_file(B, "tiktoken/core.py")\nedit_file(B, fn="${targetB}") -> SAVED\n\n<span class="c-dim"># Safe, but strictly one-after-another.</span>`,
+      action: `<span style="color:var(--accent);font-weight:600;">Saved serially after unlock</span>`,
+      m1Label: 'Concurrency', m1Val: 'Strictly sequential',
+      m2Label: 'Token cost', m2Val: '+78.2% overhead on Combined-30'
     };
   }
 
-  // ZDEFC
   let zCol;
   if (s === 1) {
     zCol = {
       name: 'ZDEFC (Chat = 0)', tag: 'Lock-free', tagClass: 'good',
-      status: 'Class shell hashes &lt;CHILD:encode&gt; and &lt;CHILD:decode_batch&gt; separately.', statusClass: 'good',
-      code: `class Encoding:  <span class="c-dim"># hash tracks child slots independently</span>\n  <span class="c-key">&lt;CHILD:encode&gt;</span>       -> sha256: 4a19...\n  <span class="c-key">&lt;CHILD:decode_batch&gt;</span> -> sha256: 8c02...\n\n<span class="c-dim"># Both agents work immediately with 0 locks, 0 chat.</span>`,
-      m1Label: 'Parallelism', m1Val: 'Both active on same file',
+      viz: vizLevel1('zdefc', s, same, rel),
+      status: 'Class shell hashes child methods independently.', statusClass: 'good',
+      code: `class Encoding: <span class="c-dim"># child-masked slots</span>\n  <span class="c-key">&lt;CHILD:encode&gt;</span>       # sha: 4a19\n  <span class="c-key">&lt;CHILD:decode_batch&gt;</span> # sha: 8c02\n\n<span class="c-dim"># Both agents edit immediately (0 locks)</span>`,
+      m1Label: 'Concurrency', m1Val: 'Both active on same file',
       m2Label: 'Peer chat', m2Val: '0 tokens'
     };
   } else if (s === 2) {
     zCol = {
       name: 'ZDEFC (Chat = 0)', tag: 'A committed', tagClass: 'good',
-      status: 'A commits encode(); decode_batch() hash stays untouched.', statusClass: 'good',
-      code: `class Encoding:\n  def encode(self, text):\n<span class="c-add">+   if tr: return self._tr(text)</span>\n  <span class="c-key">&lt;CHILD:encode&gt;</span>       -> sha256: <span class="c-add">d7f3 (updated)</span>\n  <span class="c-key">&lt;CHILD:decode_batch&gt;</span> -> sha256: 8c02 <span class="c-dim">(unchanged!)</span>`,
-      m1Label: 'B readiness', m1Val: same ? 'Hold stale encode() hash' : 'decode_batch() hash still valid',
+      viz: vizLevel1('zdefc', s, same, rel),
+      status: 'A commits encode(); decode_batch hash stays valid.', statusClass: 'good',
+      code: `class Encoding:\n  def encode(self, text):\n<span class="c-add">+   if tr: return self._tr(text)</span>\n  <span class="c-key">&lt;CHILD:encode&gt;</span>       # <span class="c-add">d7f3 (new)</span>\n  <span class="c-key">&lt;CHILD:decode_batch&gt;</span> # 8c02 <span class="c-dim">(valid)</span>`,
+      m1Label: 'B status', m1Val: same ? 'Stale on encode()' : 'decode_batch() still valid',
       m2Label: 'Peer chat', m2Val: '0 tokens (BOFCQ digest queued)'
     };
   } else if (!same) {
     zCol = {
       name: 'ZDEFC (Chat = 0)', tag: 'Clean splice', tagClass: 'good',
-      status: 'Child-masked AST-OCC splices B into decode_batch() in place.', statusClass: 'good',
-      code: `class Encoding:\n  def encode(self, text):\n<span class="c-add">+   if tr: return self._tr(text)</span>\n\n  def decode_batch(self, batch):\n<span class="c-add">+   if self._pool(batch): return self._par(batch)</span>\n<span class="c-dim"># 0 locks, 0 chat, both methods preserved</span>`,
-      m1Label: 'Outcome', m1Val: 'Clean splice, 0 merge conflicts',
-      m2Label: 'Benchmark link', m2Val: '<a href="#results">40.0% StrictPass, 0/215 conflicts</a>'
+      viz: vizLevel1('zdefc', s, same, rel),
+      status: 'AST-OCC splices decode_batch() cleanly in place.', statusClass: 'good',
+      code: `class Encoding:\n  def encode(self, text):\n<span class="c-add">+   if tr: return self._tr(text)</span>\n\n  def decode_batch(self, batch):\n<span class="c-add">+   if self._pool(batch): return par(batch)</span>`,
+      m1Label: 'Outcome', m1Val: 'Both edits kept, 0 merge conflicts',
+      m2Label: 'Benchmark', m2Val: '<a href="#results">40.0% StrictPass, 0/215 conflicts</a>'
     };
   } else {
     zCol = {
       name: 'ZDEFC (Chat = 0)', tag: 'Stale guard', tagClass: 'info',
-      status: 'B targeted stale encode(); AST-OCC blocks overwrite and sends refresh_hint.', statusClass: 'info',
-      code: `edit_file(agent="B", fn="encode")\n-> <span class="c-str">REJECTED (stale key: Encoding.encode)</span>\n\n<span class="c-key">"refresh_hint"</span>: {\n  <span class="c-key">"window"</span>: <span class="c-str">"±30 lines around Encoding.encode"</span>,\n  <span class="c-key">"live"</span>: <span class="c-str">"+ if tr: return self._tr(text)"</span>\n}`,
-      m1Label: 'Safety', m1Val: 'Zero lost edits (101/101 Lite-100 fixed locally)',
-      m2Label: 'Control check', m2Val: '<a href="#results">72 local rejections in File-OCC-Base</a>'
+      viz: vizLevel1('zdefc', s, same, rel),
+      status: 'Same-method clash caught; ±30-line hint returned.', statusClass: 'info',
+      code: `edit_file(B, fn="encode")\n-> <span class="c-str">REJECTED (stale Encoding.encode)</span>\n\n<span class="c-key">"refresh_hint"</span>: {\n  <span class="c-key">"lines"</span>: <span class="c-str">"±30 around encode()"</span>,\n  <span class="c-key">"live"</span>: <span class="c-str">"+ if tr: return self._tr(text)"</span>\n}`,
+      m1Label: 'Recovery', m1Val: '101/101 Lite-100 fixed in place',
+      m2Label: 'Whole-file ctrl', m2Val: '<a href="#results">72 local catches in File-OCC-Base</a>'
     };
   }
-
   return [vCol, lCol, zCol];
 }
 
@@ -2507,135 +2943,140 @@ function buildLevel2Columns() {
   const s = studioState.step;
   const unrel = studioState.unrelatedFile;
   const arg = studioState.callArg;
-  const bFile = unrel ? 'receipts/write_log.py' : 'receipts/export_csv.py';
+  const bFile = unrel ? 'write_log.py' : 'export_csv.py';
 
-  // Vanilla Chat
   let vCol;
   if (s === 1) {
     vCol = {
       name: 'Vanilla Chat', tag: 'Chat drifts', tagClass: 'warn',
-      status: 'A chatted "use sep" earlier, then actually committed delimiter.', statusClass: 'warn',
-      code: `<span class="c-dim"># Old chat message from A (never updated):</span>\n<span class="c-str">"Hey B, pass sep=',' to format_row()."</span>\n\n<span class="c-dim"># Actual code A commits to receipts/format.py:</span>\ndef format_row(items, *, <span class="c-add">delimiter=","</span>):\n    return delimiter.join(items)`,
-      m1Label: 'Truth gap', m1Val: 'Chat says sep, code expects delimiter',
-      m2Label: 'B awareness', m2Val: 'Relies on stale chat prose'
+      viz: vizLevel2('vanilla', s, unrel, arg),
+      status: 'A chatted "sep" earlier, then committed delimiter.', statusClass: 'warn',
+      code: `<span class="c-dim"># Earlier chat from A (stale):</span>\n<span class="c-str">"Pass sep=',' to format_row()."</span>\n\n<span class="c-dim"># Actual code A commits in format.py:</span>\ndef format_row(items, *, <span class="c-add">delimiter=","</span>):\n  return delimiter.join(items)`,
+      m1Label: 'Mismatch', m1Val: 'Chat says sep; code requires delimiter',
+      m2Label: 'B context', m2Val: 'Sees unverified prose note'
     };
   } else if (s === 2) {
     vCol = {
-      name: 'Vanilla Chat', tag: 'No digest', tagClass: 'warn',
-      status: `B opens ${bFile}; chat history still points to sep.`, statusClass: 'warn',
-      code: `<span class="c-dim"># B's prompt context at turn start:</span>\npartner_chat: "Hey B, pass sep=',' to format_row()"\n\n<span class="c-dim"># No automatic AST signature digest delivered.</span>\n<span class="c-dim"># B drafts call using stale chat name...</span>`,
-      m1Label: 'Signal type', m1Val: 'Instruction-mediated (stale prose)',
-      m2Label: 'Click to test', m2Val: 'Choose sep or delimiter above'
+      name: 'Vanilla Chat', tag: 'Stale prose', tagClass: 'warn',
+      viz: vizLevel2('vanilla', s, unrel, arg),
+      status: `B opens ${bFile}; chat history still says sep.`, statusClass: 'warn',
+      code: `<span class="c-dim"># B's turn-start context:</span>\nchat_log: "Pass sep=',' to format_row()"\n\n<span class="c-dim"># No committed AST signature digest.</span>\n<span class="c-dim"># Test sep="," vs delimiter="," above!</span>`,
+      m1Label: 'Conditioning', m1Val: 'Instruction-mediated (prose)',
+      m2Label: 'Try above', m2Val: 'Click sep="," or delimiter=","'
     };
   } else {
     const failed = (arg === 'sep');
     vCol = {
       name: 'Vanilla Chat',
-      tag: (unrel ? 'No call' : failed ? 'TypeError' : 'Lucky guess'),
+      tag: (unrel ? 'No call' : failed ? 'TypeError' : 'Manual fix'),
       tagClass: (unrel ? 'info' : failed ? 'bad' : 'good'),
+      viz: vizLevel2('vanilla', s, unrel, arg),
       status: unrel
-        ? 'B edits write_log.py (does not call format_row).'
+        ? 'write_log.py does not call format_row().'
         : failed
-        ? 'B trusted chat and called format_row(items, sep=",") -> crash.'
-        : 'Only works if B ignores chat and guesses delimiter=",". ',
+        ? 'B trusted chat (sep=",") and crashed at runtime.'
+        : 'Works only if B distrusts chat and inspects file.',
       statusClass: (unrel ? 'info' : failed ? 'bad' : 'good'),
       code: unrel
-        ? `# receipts/write_log.py\ndef write_log(msg):\n    log.append(f"[ok] {msg}")\n# No dependency on format_row`
+        ? `# write_log.py\ndef write_log(msg):\n  log.append(msg)`
         : failed
-        ? `format_row(items, <span class="c-del">sep=","</span>)\n\n<span class="c-del">TypeError: format_row() got an unexpected\nkeyword argument 'sep'</span>`
-        : `format_row(items, <span class="c-add">delimiter=","</span>)\n# -> "a,b,c" (manual override of chat)`,
-      m1Label: 'Failure mode', m1Val: 'Prose drifts from committed code',
-      m2Label: 'See paper', m2Val: '<a href="#theory">Instruction- vs. artifact-mediated</a>'
+        ? `format_row(items, <span class="c-del">sep=","</span>)\n\n<span class="c-del">TypeError: unexpected keyword\nargument 'sep'</span>`
+        : `format_row(items, <span class="c-add">delimiter=","</span>)\n<span class="c-dim"># Required ignoring stale chat</span>`,
+      m1Label: 'Root cause', m1Val: 'Chat drifts from live AST',
+      m2Label: 'Theory', m2Val: '<a href="#theory">Instruction- vs. artifact-mediated</a>'
     };
   }
 
-  // Pre-Write Lock
   let lCol;
   if (s === 1) {
     lCol = {
       name: 'Pre-Write Lock', tag: 'Lease only', tagClass: 'info',
-      status: 'A claims format.py, commits delimiter, and releases lease.', statusClass: 'info',
-      code: `claim_intent("receipts/format.py") -> ADMITTED\ndef format_row(items, *, delimiter=","): ...\nrelease_claim("receipts/format.py") -> DONE`,
-      m1Label: 'Shared metadata', m1Val: 'File ownership status only',
-      m2Label: 'Signature sent', m2Val: 'None'
+      viz: vizLevel2('lock', s, unrel, arg),
+      status: 'A locks format.py, saves delimiter, and unlocks.', statusClass: 'info',
+      code: `claim_intent("format.py") -> OK\ndef format_row(items, *, delimiter=","):\n  return delimiter.join(items)\nrelease_claim("format.py") -> DONE`,
+      m1Label: 'Metadata', m1Val: 'Tracks file owner only',
+      m2Label: 'API signature', m2Val: 'Not extracted or broadcast'
     };
   } else if (s === 2) {
     lCol = {
       name: 'Pre-Write Lock', tag: 'No signature', tagClass: 'warn',
-      status: `B sees ${bFile} is free, but gets no parameter digest for format_row.`, statusClass: 'warn',
-      code: `inspect_claims()\n-> { "receipts/format.py": "unlocked" }\n\n<span class="c-dim"># Lease log tells WHO locked WHAT,</span>\n<span class="c-dim"># not what signature changed inside.</span>`,
-      m1Label: 'Signal type', m1Val: 'Lock status + manual peer chat',
-      m2Label: 'Risk', m2Val: 'B must re-read files or guess'
+      viz: vizLevel2('lock', s, unrel, arg),
+      status: `B sees ${bFile} unlocked, with zero signature info.`, statusClass: 'warn',
+      code: `inspect_claims()\n-> { "format.py": "unlocked" }\n\n<span class="c-dim"># Locks show WHO owns a file,</span>\n<span class="c-dim"># never WHAT signature changed.</span>`,
+      m1Label: 'Awareness', m1Val: 'Lock status + manual re-reads',
+      m2Label: 'Risk', m2Val: 'B must re-read or guess kwarg'
     };
   } else {
     const failed = (arg === 'sep');
     lCol = {
       name: 'Pre-Write Lock',
-      tag: (unrel ? 'No call' : failed ? 'TypeError' : 'Passed'),
+      tag: (unrel ? 'No call' : failed ? 'TypeError' : 'Extra read'),
       tagClass: (unrel ? 'info' : failed ? 'bad' : 'good'),
+      viz: vizLevel2('lock', s, unrel, arg),
       status: unrel
-        ? 'B writes write_log.py cleanly under lock.'
+        ? 'B edits write_log.py under its own lease.'
         : failed
-        ? 'Locks prevented write collision, not stale sep="," call.'
-        : 'Passes once B re-reads format.py and switches to delimiter.',
+        ? 'File locks did not prevent stale sep="," call.'
+        : 'Passes after extra read_file("format.py") turn.',
       statusClass: (unrel ? 'info' : failed ? 'bad' : 'good'),
       code: unrel
-        ? `claim_intent("receipts/write_log.py") -> OK\ndef write_log(msg): ...`
+        ? `claim_intent("write_log.py") -> OK\ndef write_log(msg): ...`
         : failed
-        ? `format_row(items, <span class="c-del">sep=","</span>)\n<span class="c-del">TypeError: unexpected keyword argument 'sep'</span>`
-        : `read_file("receipts/format.py") <span class="c-dim"># extra turn</span>\nformat_row(items, <span class="c-add">delimiter=","</span>) <span class="c-add"># OK</span>`,
-      m1Label: 'Lesson', m1Val: 'Locks guard files, not API drift',
-      m2Label: 'Token cost', m2Val: 'Re-reads + chat inflate tokens (+78.2%)'
+        ? `format_row(items, <span class="c-del">sep=","</span>)\n<span class="c-del">TypeError: unexpected 'sep'</span>`
+        : `read_file("format.py") <span class="c-dim"># extra turn</span>\nformat_row(items, <span class="c-add">delimiter=","</span>)`,
+      m1Label: 'Takeaway', m1Val: 'Locks guard regions, not APIs',
+      m2Label: 'Token cost', m2Val: '+78.2% total tokens on Combined-30'
     };
   }
 
-  // ZDEFC
   let zCol;
   if (s === 1) {
     zCol = {
-      name: 'ZDEFC (Chat = 0)', tag: 'Receipt emitted', tagClass: 'good',
-      status: 'A commits format.py; BOFCQ records the new signature automatically.', statusClass: 'good',
-      code: `def format_row(items, *, <span class="c-add">delimiter=","</span>):\n    return delimiter.join(items)\n\n<span class="c-dim">// Machine-extracted receipt (0 chat):</span>\n<span class="c-key">"symbol"</span>: <span class="c-str">"format.py::format_row"</span>`,
-      m1Label: 'Truth source', m1Val: 'Committed AST signature',
+      name: 'ZDEFC (Chat = 0)', tag: 'AST receipt', tagClass: 'good',
+      viz: vizLevel2('zdefc', s, unrel, arg),
+      status: 'BOFCQ extracts the exact committed signature.', statusClass: 'good',
+      code: `def format_row(items, *, <span class="c-add">delimiter=","</span>):\n  return delimiter.join(items)\n\n<span class="c-dim">// Extracted from AST (0 chat):</span>\n<span class="c-key">"symbol"</span>: <span class="c-str">"format.py::format_row"</span>`,
+      m1Label: 'Truth source', m1Val: 'Committed Python AST',
       m2Label: 'Peer chat', m2Val: '0 tokens'
     };
   } else if (s === 2) {
     zCol = {
       name: 'ZDEFC (Chat = 0)',
-      tag: unrel ? 'Digest only' : 'BOFCQ + Ant',
+      tag: unrel ? 'BOFCQ only' : 'BOFCQ + Ant',
       tagClass: unrel ? 'info' : 'good',
+      viz: vizLevel2('zdefc', s, unrel, arg),
       status: unrel
-        ? 'Unrelated write_log.py receives BOFCQ digest; 1-hop Ant alert stays silent.'
-        : 'export_csv.py receives BOFCQ signature + 1-hop Ant alert (export_csv -> format_row).',
+        ? 'Unrelated write_log.py: digest shown, Ant stays quiet.'
+        : 'Caller export_csv.py gets digest + 1-hop Ant alert.',
       statusClass: unrel ? 'info' : 'good',
       code: unrel
-        ? `<span class="c-dim">// Turn-start BOFCQ digest (≤512 tok):</span>\n<span class="c-key">"signature"</span>: <span class="c-str">"def format_row(items, *, delimiter=',')"</span>\n\n<span class="c-dim">// write_log.py has NO edge to format_row:</span>\n<span class="c-key">"pheromone_alerts"</span>: [] <span class="c-dim">(hidden: unrelated file)</span>`
-        : `<span class="c-dim">// Turn-start BOFCQ digest (≤512 tok):</span>\n<span class="c-key">"signature"</span>: <span class="c-str">"def format_row(items, *, delimiter=',')"</span>\n\n<span class="c-dim">// 1-hop AST dependency edge active:</span>\n<span class="c-key">"pheromone_alerts"</span>: [<span class="c-add">"export_csv -> format_row (τ=0.50)"</span>]`,
-      m1Label: 'What changed', m1Val: 'BOFCQ always shows compact signature',
-      m2Label: 'Affects me?', m2Val: unrel ? 'No (Ant stays quiet)' : 'Yes (Ant highlights 1-hop caller)'
+        ? `<span class="c-key">"sig"</span>: <span class="c-str">"format_row(*, delimiter=',')"</span>\n\n<span class="c-dim">// No call edge from write_log.py:</span>\n<span class="c-key">"pheromone_alerts"</span>: [] <span class="c-dim">(quiet)</span>`
+        : `<span class="c-key">"sig"</span>: <span class="c-str">"format_row(*, delimiter=',')"</span>\n\n<span class="c-dim">// 1-hop AST caller edge active:</span>\n<span class="c-key">"ant_alert"</span>: <span class="c-add">"export_csv->format_row"</span>`,
+      m1Label: 'What changed', m1Val: '≤512-tok BOFCQ signature',
+      m2Label: 'Affects me?', m2Val: unrel ? 'No (Ant suppressed)' : 'Yes (1-hop Ant τ = 0.50)'
     };
   } else {
     const failed = (arg === 'sep');
     zCol = {
       name: 'ZDEFC (Chat = 0)',
-      tag: unrel ? 'Unrelated OK' : failed ? 'Caught early' : 'First-try pass',
+      tag: unrel ? 'Clean focus' : failed ? 'Mismatch' : 'First-try pass',
       tagClass: unrel ? 'good' : failed ? 'bad' : 'good',
+      viz: vizLevel2('zdefc', s, unrel, arg),
       status: unrel
-        ? 'write_log.py completes with zero distraction from unrelated alerts.'
+        ? 'write_log.py finishes with zero false-alarm noise.'
         : failed
-        ? 'Calling sep="," fails; BOFCQ digest already shows delimiter=",". '
-        : 'B wires delimiter="," on the first edit with zero extra file reads.',
+        ? 'sep="," fails; BOFCQ already provided delimiter=",".'
+        : 'B passes delimiter="," on first edit (0 re-reads).',
       statusClass: unrel ? 'good' : failed ? 'bad' : 'good',
       code: unrel
-        ? `# receipts/write_log.py\ndef write_log(msg): log.append(msg)\n<span class="c-add"># Passed cleanly (Ant kept distraction at 0)</span>`
+        ? `# write_log.py\ndef write_log(msg): log.append(msg)\n<span class="c-add"># 0 distraction on disjoint files</span>`
         : failed
-        ? `format_row(items, <span class="c-del">sep=","</span>) -> <span class="c-del">TypeError</span>\n<span class="c-dim"># BOFCQ already showed: delimiter=","</span>`
-        : `# receipts/export_csv.py\nreturn [\n  format_row(r, <span class="c-add">delimiter=","</span>)\n  for r in rows\n]\n<span class="c-add"># Passed on first run; 0 re-read turns</span>`,
-      m1Label: 'Token impact', m1Val: '<a href="#results">-9.0% fewer tokens vs w/o Ant</a>',
-      m2Label: 'Benchmark link', m2Val: '<a href="#results">+2 net pairs on dspy and jinja</a>'
+        ? `format_row(items, <span class="c-del">sep=","</span>) -> <span class="c-del">TypeError</span>\n<span class="c-dim"># Click delimiter="," above!</span>`
+        : `return [\n  format_row(r, <span class="c-add">delimiter=","</span>)\n  for r in rows\n] <span class="c-add"># Passed on 1st try</span>`,
+      m1Label: 'Token savings', m1Val: '<a href="#results">−9.0% tokens vs w/o Ant</a>',
+      m2Label: 'Benchmark', m2Val: '<a href="#results">+2 net pairs on dspy &amp; jinja</a>'
     };
   }
-
   return [vCol, lCol, zCol];
 }
 
@@ -2643,93 +3084,98 @@ function buildLevel3Columns() {
   const s = studioState.step;
   const fixed = studioState.repairedSubtotal;
 
-  // Vanilla Chat
   let vCol;
   if (s === 1) {
     vCol = {
-      name: 'Vanilla Chat', tag: 'A seals early', tagClass: 'info',
-      status: 'A passes shipping test at snapshot T1 and seals patch Δ1 early.', statusClass: 'info',
-      code: `def shipping_fee(total):\n    return 0 if total >= 50 else 5\n\ntest_free_shipping_over_50(subtotal=55) -> <span class="c-add">PASS</span>\n<span class="c-dim"># A seals Δ1 immediately before B finishes</span>`,
-      m1Label: 'Snapshot', m1Val: 'A seals T1 (incomplete tree)',
-      m2Label: 'Coordination', m2Val: 'A sends "submitted!" in chat'
+      name: 'Vanilla Chat', tag: 'Seals early', tagClass: 'info',
+      viz: vizLevel3('vanilla', s, fixed),
+      status: 'A passes shipping test at T1 and seals Δ1 early.', statusClass: 'info',
+      code: `def shipping_fee(amt):\n  return 0 if amt >= 50 else 5\n\ntest_shipping(subtotal=55) -> <span class="c-add">PASS</span>\n<span class="c-dim"># A seals Δ1 before B finishes</span>`,
+      m1Label: 'Snapshot', m1Val: 'A seals partial tree T1',
+      m2Label: 'Chat', m2Val: '"Shipping done, submitting!"'
     };
   } else if (s === 2) {
     vCol = {
-      name: 'Vanilla Chat', tag: 'B seals Δ2', tagClass: 'warn',
-      status: 'B applies $10 coupon before shipping, lowering total to $45, and seals Δ2.', statusClass: 'warn',
-      code: `def checkout(cart, coupon=10):\n    cart.total = cart.subtotal - coupon  <span class="c-del"># 55-10 = 45</span>\n    return cart.total + shipping_fee(cart.total)\n\n<span class="c-dim"># B seals Δ2 independently on its own branch</span>`,
-      m1Label: 'Snapshot', m1Val: 'Δ1 != Δ2 (two divergent patches)',
-      m2Label: 'Regression check', m2Val: 'None across combined patch'
+      name: 'Vanilla Chat', tag: 'Divergent Δ2', tagClass: 'warn',
+      viz: vizLevel3('vanilla', s, fixed),
+      status: 'B subtracts $10 coupon ($45) before shipping.', statusClass: 'warn',
+      code: `def checkout(cart, coupon=10):\n  cart.total = cart.subtotal - coupon <span class="c-del"># 45</span>\n  return cart.total + shipping_fee(cart.total)\n\n<span class="c-dim"># B seals Δ2 on separate snapshot</span>`,
+      m1Label: 'Patches', m1Val: 'Δ1 != Δ2 (split trees)',
+      m2Label: 'Cross-test', m2Val: 'Not re-checked together'
     };
   } else {
     vCol = {
-      name: 'Vanilla Chat', tag: 'Regression / clash', tagClass: 'bad',
-      status: 'Offline 3-way merge hits conflict or fails shipping acceptance rule.', statusClass: 'bad',
-      code: `checkout(subtotal=55, coupon=10)\n-> shipping_fee(45) = <span class="c-del">$5 (broken!)</span>\n\n<span class="c-del">FAIL test_free_shipping_over_50:\nexpected $0 shipping, got $5</span>`,
-      m1Label: 'Integration', m1Val: 'Divergent patches Δ1 vs Δ2',
-      m2Label: 'Outcome', m2Val: '<a href="#results">Fails StrictPass</a>'
+      name: 'Vanilla Chat', tag: 'Failed rule', tagClass: 'bad',
+      viz: vizLevel3('vanilla', s, fixed),
+      status: 'Post-hoc merge conflicts or charges $5 shipping.', statusClass: 'bad',
+      code: `checkout(subtotal=55, coupon=10)\n-> shipping_fee(45) = <span class="c-del">$5 (BUG!)</span>\n\n<span class="c-del">FAIL test_free_shipping:\nexpected $0, got $5</span>`,
+      m1Label: 'Integration', m1Val: '3-way clash or silent regression',
+      m2Label: 'Benchmark', m2Val: '<a href="#results">19/100 StrictPass</a>'
     };
   }
 
-  // Pre-Write Lock
   let lCol;
   if (s === 1) {
     lCol = {
-      name: 'Pre-Write Lock', tag: 'A locks & seals', tagClass: 'info',
-      status: 'A locks cart.py, passes its shipping test, releases lease, and submits.', statusClass: 'info',
-      code: `claim_intent("cart.py") -> ADMITTED\ndef shipping_fee(total): return 0 if total >= 50 else 5\nrelease_claim("cart.py") -> A submits Δ1`,
-      m1Label: 'Parallelism', m1Val: 'B waited for A',
-      m2Label: 'Guard', m2Val: 'No cross-agent regression guard'
+      name: 'Pre-Write Lock', tag: 'A unlocks & exits', tagClass: 'info',
+      viz: vizLevel3('lock', s, fixed),
+      status: 'A locks cart.py, passes test, unlocks, and exits.', statusClass: 'info',
+      code: `claim_intent("cart.py") -> OK\ndef shipping_fee(amt):\n  return 0 if amt >= 50 else 5\nrelease_claim("cart.py") -> A submits`,
+      m1Label: 'Concurrency', m1Val: 'B waited while A edited',
+      m2Label: 'Invariant guard', m2Val: 'None after lease release'
     };
   } else if (s === 2) {
     lCol = {
-      name: 'Pre-Write Lock', tag: 'B overwrites invariant', tagClass: 'warn',
-      status: 'B acquires cart.py after A submits and applies coupon before shipping.', statusClass: 'warn',
-      code: `claim_intent("cart.py") -> ADMITTED\ndef checkout(cart, coupon=10):\n    cart.total = cart.subtotal - coupon  <span class="c-del"># 45</span>\n    return cart.total + shipping_fee(cart.total)`,
-      m1Label: 'Snapshot', m1Val: 'A sealed early; B edits post-submit',
-      m2Label: 'Test scope', m2Val: 'B only runs coupon unit test'
+      name: 'Pre-Write Lock', tag: 'Breaks rule', tagClass: 'warn',
+      viz: vizLevel3('lock', s, fixed),
+      status: 'B locks cart.py next and passes discounted $45.', statusClass: 'warn',
+      code: `claim_intent("cart.py") -> OK\ndef checkout(cart, coupon=10):\n  cart.total = cart.subtotal - coupon <span class="c-del"># 45</span>\n  return cart.total + shipping_fee(cart.total)`,
+      m1Label: 'Snapshot', m1Val: 'A already exited; B edits later',
+      m2Label: 'Tests run', m2Val: 'B checks coupon test only'
     };
   } else {
     lCol = {
       name: 'Pre-Write Lock', tag: 'Missed bug', tagClass: 'bad',
-      status: 'Write locks kept edits serial, yet missed the joint shipping regression.', statusClass: 'bad',
-      code: `checkout(subtotal=55, coupon=10)\n-> shipping_fee(45) = <span class="c-del">$5</span>\n\n<span class="c-del">FAIL test_free_shipping_over_50:\nexpected $0 shipping, got $5</span>`,
-      m1Label: 'Outcome', m1Val: 'Serialized execution + broken invariant',
-      m2Label: 'Why', m2Val: 'No symmetric barrier or regression mold'
+      viz: vizLevel3('lock', s, fixed),
+      status: 'Serial locks still miss the $5 shipping bug.', statusClass: 'bad',
+      code: `checkout(subtotal=55, coupon=10)\n-> shipping_fee(45) = <span class="c-del">$5 (BUG!)</span>\n\n<span class="c-del">FAIL test_free_shipping:\nexpected $0, got $5</span>`,
+      m1Label: 'Outcome', m1Val: 'Serialized + broken acceptance test',
+      m2Label: 'Missing piece', m2Val: 'No joint barrier or test mold'
     };
   }
 
-  // ZDEFC
   let zCol;
   if (s === 1) {
     zCol = {
-      name: 'ZDEFC (Chat = 0)', tag: 'Barrier wait (0 tok)', tagClass: 'info',
-      status: 'A passes test_free_shipping_over_50, waits at barrier at 0 tokens/turn, and arms Termite Mold.', statusClass: 'info',
-      code: `submit(A) -> <span class="c-key">deferred_barrier: true</span> <span class="c-dim">(0 tok/turn)</span>\n\n<span class="c-dim"># Termite Living Test Mold freezes A's passing check:</span>\n<span class="c-add">guard: test_free_shipping_over_50</span>\n<span class="c-dim"># Waiting for B to reach joint snapshot</span>`,
-      m1Label: 'A token cost', m1Val: '0 tokens/turn while waiting',
-      m2Label: 'Tree seal', m2Val: 'Deferred until both pass together'
+      name: 'ZDEFC (Chat = 0)', tag: '0-tok barrier', tagClass: 'info',
+      viz: vizLevel3('zdefc', s, fixed),
+      status: 'A suspends at 0 tok/turn; Termite freezes test.', statusClass: 'info',
+      code: `submit(A) -> <span class="c-key">deferred_barrier: true</span>\n<span class="c-dim"># Cost while waiting: 0 tokens/turn</span>\n\n<span class="c-add">Termite Mold armed:</span>\n  guards test_free_shipping_over_50`,
+      m1Label: 'Wait cost', m1Val: '0 tokens/turn at barrier',
+      m2Label: 'Snapshot seal', m2Val: 'Held until both pass on one tree'
     };
   } else if (s === 2 && !fixed) {
     zCol = {
       name: 'ZDEFC (Chat = 0)', tag: 'Termite caught!', tagClass: 'warn',
-      status: 'B applies coupon to total=45; Termite Mold immediately catches expected $0, got $5.', statusClass: 'warn',
-      code: `def checkout(cart, coupon=10):\n    cart.total = cart.subtotal - coupon  <span class="c-del"># 45</span>\n    return cart.total + shipping_fee(cart.total)\n\n<span class="c-str">TERMITE REPAIR (1-shot prompt):</span>\n<span class="c-del">test_free_shipping_over_50: expected $0, got $5</span>`,
+      viz: vizLevel3('zdefc', s, fixed),
+      status: 'Termite catches $5 shipping bug on B’s check.', statusClass: 'warn',
+      code: `cart.total = cart.subtotal - coupon <span class="c-del"># 45</span>\n\n<span class="c-str">TERMITE 1-SHOT REPAIR PROMPT:</span>\n<span class="c-del">test_free_shipping_over_50 failed:\nexpected $0, got $5</span>`,
       action: `<button class="inline-action-btn" type="button" onclick="applySubtotalRepair()">Use original subtotal</button>`,
-      actionNote: '1-shot repair:',
-      m1Label: 'Guard', m1Val: 'Caught before sealing (never deadlocks)',
-      m2Label: 'Fallback', m2Val: 'Degrades to warning after 1 repair turn'
+      actionNote: 'Apply 1-shot fix:',
+      m1Label: 'Safety', m1Val: '1 repair turn, then non-blocking warn',
+      m2Label: 'Deadlock risk', m2Val: '0% (bounded 2-stage state machine)'
     };
   } else {
     zCol = {
-      name: 'ZDEFC (Chat = 0)', tag: 'Joint seal (0 confl)', tagClass: 'good',
-      status: 'B uses original subtotal ($55 >= $50), hits 0.0s tree-hash cache, and both seal identical tree.', statusClass: 'good',
-      code: `def checkout(cart, coupon=10):\n    cart.total = cart.subtotal - coupon  <span class="c-add"># 45</span>\n    ship = shipping_fee(<span class="c-add">cart.subtotal</span>)  <span class="c-add"># $0!</span>\n    return cart.total + ship\n\n<span class="c-add">tree_hash_cache: 0.0s hit\nΔ1 = Δ2 = sha256:9f4c2e8a</span>`,
-      action: fixed ? `<span style="color:var(--diff-add);font-weight:600;">1-shot repair applied; both tests pass</span>` : '',
-      m1Label: 'Sealed tree', m1Val: 'Identical Δ1 = Δ2 (sha256: 9f4c2e8a)',
-      m2Label: 'Benchmark link', m2Val: '<a href="#results">0/215 conflicts, 35/100 normal submit</a>'
+      name: 'ZDEFC (Chat = 0)', tag: 'Identical seal', tagClass: 'good',
+      viz: vizLevel3('zdefc', 3, true),
+      status: 'B passes subtotal ($55); both seal one tree.', statusClass: 'good',
+      code: `cart.total = cart.subtotal - coupon <span class="c-add"># 45</span>\nship = shipping_fee(<span class="c-add">cart.subtotal</span>)  <span class="c-add"># $0</span>\n\n<span class="c-add">tree_hash_cache: 0.0s hit\nΔ1 = Δ2 = sha256:9f4c2e8a</span>`,
+      action: `<span style="color:var(--ok);font-weight:600;">Both suites green; identical snapshot sealed</span>`,
+      m1Label: 'Sealed diff', m1Val: 'Δ1 = Δ2 (sha256: 9f4c2e8a)',
+      m2Label: 'Benchmark', m2Val: '<a href="#results">0/215 conflicts, 35/100 normal submit</a>'
     };
   }
-
   return [vCol, lCol, zCol];
 }
 
@@ -2738,18 +3184,16 @@ function renderStudio() {
   const s = studioState.step;
   const meta = LEVEL_META[lv];
 
-  document.getElementById('studio-title').textContent = meta.title;
+  document.getElementById('studio-title').innerHTML = meta.brief;
   document.getElementById('btn-prev').disabled = (s <= 1);
   document.getElementById('btn-next').disabled = (s >= 3);
 
-  // Step pills
   const pillsEl = document.getElementById('studio-step-pills');
   pillsEl.innerHTML = meta.steps.map((lbl, idx) => {
     const num = idx + 1;
     return `<button class="step-pill ${num === s ? 'active' : ''}" type="button" onclick="setStudioStep(${num})">${lbl}</button>`;
   }).join('');
 
-  // Scenario-specific options
   const optsEl = document.getElementById('studio-scenario-opts');
   const ruleEl = document.getElementById('studio-rule-banner');
 
@@ -2765,9 +3209,9 @@ function renderStudio() {
     ruleEl.style.display = 'none';
     optsEl.innerHTML = `
       <div class="ctrl-btn-group">
-        <span>Run call as B:</span>
-        <button class="choice-btn ${studioState.callArg === 'sep' ? 'active' : ''}" type="button" onclick="chooseCallArg('sep')">Call with sep=","</button>
-        <button class="choice-btn ${studioState.callArg === 'delimiter' ? 'active' : ''}" type="button" onclick="chooseCallArg('delimiter')">Call with delimiter=","</button>
+        <span>Test B's call:</span>
+        <button class="choice-btn ${studioState.callArg === 'sep' ? 'active' : ''}" type="button" onclick="chooseCallArg('sep')">sep=","</button>
+        <button class="choice-btn ${studioState.callArg === 'delimiter' ? 'active' : ''}" type="button" onclick="chooseCallArg('delimiter')">delimiter=","</button>
       </div>
       <label class="ctrl-check">
         <input type="checkbox" id="chk-unrelated-file" ${studioState.unrelatedFile ? 'checked' : ''} onchange="toggleUnrelatedFile(this.checked)"/>
@@ -2776,22 +3220,19 @@ function renderStudio() {
     `;
   } else {
     ruleEl.style.display = 'block';
-    ruleEl.innerHTML = '<strong>Acceptance rule:</strong> Free shipping applies when original subtotal &gt;= $50, even if a coupon lowers checkout to $45.';
+    ruleEl.innerHTML = '<strong>Acceptance rule:</strong> Free shipping ($0) applies whenever original subtotal &gt;= $50, even after a $10 coupon lowers checkout to $45.';
     optsEl.innerHTML = `
       <button class="choice-btn ${studioState.repairedSubtotal ? 'active' : ''}" type="button" onclick="applySubtotalRepair()">Use original subtotal</button>
     `;
   }
 
-  let cols;
-  if (lv === 1) cols = buildLevel1Columns();
-  else if (lv === 2) cols = buildLevel2Columns();
-  else cols = buildLevel3Columns();
-
+  const cols = lv === 1 ? buildLevel1Columns() : (lv === 2 ? buildLevel2Columns() : buildLevel3Columns());
   document.getElementById('col-vanilla').innerHTML = renderColHTML(cols[0]);
   document.getElementById('col-lock').innerHTML = renderColHTML(cols[1]);
   document.getElementById('col-zdefc').innerHTML = renderColHTML(cols[2]);
 }
 
+/* Results Explorer Tabs & Dynamic 12-Repo Table */
 function showTab(id, btn) {
   ['lite', 'repos', 'ood', 'c30', 'ablation'].forEach(k => {
     const el = document.getElementById('tab-' + k);

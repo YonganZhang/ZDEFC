@@ -2,33 +2,59 @@
 
 <h1>Stigmergic Code Integration:<br/>Zero-Dialogue Environmental Fields for Concurrent Multi-Agent Software Engineering</h1>
 
-<p>Relocating multi-agent coordination from free-form peer dialogue into the shared repository AST eliminates post-barrier merge conflicts and doubles concurrent feature resolution.</p>
+<p>Turning the shared repository syntax tree into a lock-free, zero-dialogue coordination medium eliminates post-barrier merge conflicts and doubles concurrent feature resolution.</p>
 
 **Anonymous Authors**, Double-Anonymous Review Artifact for ACM TOSEM
 
-[![ACM TOSEM PDF](https://img.shields.io/badge/ACM%20TOSEM-Paper%20PDF%20(22%20pp.)-0F4C81?style=flat-square)](docs/assets/ZDEFC_TOSEM_Manuscript.pdf)
-[![Interactive Website](https://img.shields.io/badge/Project%20Website-Interactive%20Explorer-11633B?style=flat-square)](https://yonganzhang.github.io/ZDEFC/)
-[![CooperBench](https://img.shields.io/badge/CooperBench-935%20Docker%20Episodes-0F4C81?style=flat-square)](#results)
-[![Zero Peer Chat](https://img.shields.io/badge/Protocol-Chat%20%3D%200%2C%20Lock--Free-11633B?style=flat-square)](#architecture)
+[![Interactive Studio](https://img.shields.io/badge/Interactive%20Website-3--Level%20Live%20Studio-0D4F8B?style=flat-square)](https://yonganzhang.github.io/ZDEFC/#walkthrough)
+[![ACM TOSEM PDF](https://img.shields.io/badge/ACM%20TOSEM-Paper%20PDF%20(22%20pp.)-0E6B45?style=flat-square)](docs/assets/ZDEFC_TOSEM_Manuscript.pdf)
+[![CooperBench](https://img.shields.io/badge/CooperBench-935%20Docker%20Episodes-0D4F8B?style=flat-square)](#results)
+[![Zero Peer Chat](https://img.shields.io/badge/Protocol-Chat%20%3D%200%2C%20Lock--Free-0E6B45?style=flat-square)](#architecture)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square)](#reproduce)
 [![MIT License](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](LICENSE)
 
 <p>
+  <a href="#walkthrough"><strong>Interactive Walkthrough</strong></a> |
   <a href="#videos"><strong>Video Walkthroughs</strong></a> |
   <a href="#architecture"><strong>Architecture</strong></a> |
-  <a href="#walkthrough"><strong>Code Walkthrough</strong></a> |
   <a href="#results"><strong>935-Episode Results</strong></a> |
   <a href="#reproduce"><strong>Reproduce</strong></a> |
   <a href="#citation"><strong>Citation</strong></a>
 </p>
 
-**935 Docker episodes, 12 open-source repositories, 3 commercial backbones, 40.0% StrictPass, 0/215 post-barrier conflicts**
+**935 Docker episodes across 12 repositories and 3 commercial backbones: `40.0%` StrictPass (`2.1x` Vanilla Coop), `0/215` post-barrier merge conflicts, `1.06M` tokens per completed pass**
 
 <br/>
 <img src="assets/overview.svg" alt="ZDEFC Closed-Loop Environmental Coordination Banner" width="98%"/>
 </div>
 
-> **In plain English:** How do two AI teammates edit the same codebase without stepping on each other? Today's harnesses either have agents chat nonstop (which drifts out of sync with actual files) or lock files (leaving the partner waiting 97% of the time); inspired by social insects (ants, fireflies, termites), **ZDEFC** turns the shared repository itself into the single source of truth with zero peer chat and zero pre-write locks.
+### 30-Second Intuition: Chat vs. Locks vs. Stigmergy
+
+How do two AI coding teammates work in the same repository at the same time without overwriting each other? Existing multi-agent harnesses copy two human habits that fail for LLMs; **ZDEFC** replaces both with **stigmergy** (indirect coordination through the shared artifact, inspired by ants, fireflies, and termites):
+
+| Everyday Habit | How Existing Harnesses Coordinate | Failure Mode on `CooperBench` | Empirical Cost / Outcome |
+|---|---|---|---|
+| **1. Chatting nonstop** | Agents send free-form Slack-like messages while editing stale file copies (`Vanilla Coop`, `STORM`) | Chat drifts behind the live syntax tree; whole-file writes overwrite sibling methods | **19.0%–23.0%** `StrictPass`, **33–45** git merge conflicts (`Lite-100`) |
+| **2. Locking the door** | One agent leases a file or scope while the partner polls and waits (`Claim Plane`) | Kills concurrency and burns context window tokens waiting on leases | **96.7%** static serialization, **+78.2%** token overhead (`Combined-30`) |
+| **3. Stigmergy (`ZDEFC`)** | **Zero peer chat, zero pre-write locks**: agents coordinate directly through AST node hashes, 512-token frontier digests, and test-guarded barriers | Both agents edit in parallel (`70.0%` interleaved schedules on Claude & Gemini) and seal one verified tree | **`40.0%` `StrictPass`**, **`0/215` post-barrier conflicts**, **`1.06M` tok / completed pass** |
+
+---
+
+<a id="walkthrough"></a>
+
+## Interactive 3-Level Walkthrough: From Sibling Edits to Barrier Seal
+
+Step through all three failure modes side by side (`Vanilla Chat` vs. `Pre-Write Lock` vs. `ZDEFC`) with live state diagrams and toggleable edge cases in the **[Interactive 3-Level Studio](https://yonganzhang.github.io/ZDEFC/#walkthrough)**:
+
+| Progressive Scenario | Concrete Multi-Agent Conflict | `Vanilla Chat` | `Pre-Write Lock` | `ZDEFC` (`Chat = 0`, Lock-Free) | Try Live |
+|---|---|---|---|---|---|
+| **Level 1: Which edit survives?** | Agent A edits `encode()` while Agent B edits `decode_batch()` in `tiktoken/core.py` *(plus same-method collision toggle)* | Whole-file save wipes out partner's method or triggers 3-way git conflict (`33–45/100`) | Second agent is blocked at file lease (`96.7%` serial) | Child-masked `AST-OCC` splices sibling methods in place; same-method stale writes recover locally (`101/101`) | [Open Level 1](https://yonganzhang.github.io/ZDEFC/?level=1#walkthrough) |
+| **Level 2: Which argument should I use?** | Agent A renames `sep` to `delimiter` in `format_row()` while Agent B writes caller `export_csv()` | Stale chat message causes runtime `TypeError` at integration | Partner waits on cross-file scope lease (`+78.2%` tokens) | Turn-start `BOFCQ` (`≤ 512` tok) + 1-hop Ant alert + `K_max = 2` Firefly snippet align the caller automatically | [Open Level 2](https://yonganzhang.github.io/ZDEFC/?level=2#walkthrough) |
+| **Level 3: Are we submitting the same tree?** | Agent A passes `$50` free-shipping rule and submits early; Agent B applies `$10` coupon in checkout | Uncoordinated early exit breaks A's test after merge | Sequential hold without cross-feature test guard | 0-token symmetric cached barrier holds A while Termite runs 1-shot regression repair (`Δ₁ = Δ₂`, `0/215` conflicts) | [Open Level 3](https://yonganzhang.github.io/ZDEFC/?level=3#walkthrough) |
+
+<div align="center">
+<img src="assets/walkthrough.svg" alt="ZDEFC Concrete Code Walkthrough: Sibling AST-OCC, BOFCQ Digest, and Symmetric Barrier" width="98%"/>
+</div>
 
 ---
 
@@ -36,101 +62,55 @@
 
 ## Video Walkthroughs
 
-Two English-narrated motion graphics walk through the motivation, two-layer protocol, and 935-episode evaluation (also embedded in the [Interactive Project Website](https://yonganzhang.github.io/ZDEFC/#videos)).
+Two English-narrated 1080p walkthroughs explain the motivation, two-layer protocol, and 935-episode evaluation (also playable with chapter seek markers on the [Project Website](https://yonganzhang.github.io/ZDEFC/#videos)):
 
-| Episode | Scope | Duration | Watch |
-|---|---|---:|---|
-| **Episode 1: Background and Breakthrough Logic** | Concurrent `tiktoken/core.py` scenario, three-stage failure breakdown, instruction- vs. artifact-mediated conditioning, and two-layer ZDEFC design | 4m29s | [Watch MP4 (1080p)](https://st.yongan.site/share-bj/zdefc-ep1-en.mp4) |
-| **Episode 2: Three-Port Empirical Results** | 935-episode CooperBench campaign, 100-pair `File-OCC-Base` control (`72` stale-write rejections, `p = 1.00`), 12-repo and `OOD-25` generalization, `1.06M` token frontier, and 70% interleaved concurrency | 4m17s | [Watch MP4 (1080p)](https://st.yongan.site/share-bj/zdefc-ep2-en.mp4) |
+<table>
+<tr>
+<td width="50%" valign="top">
+  <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4">
+    <img src="docs/assets/poster_ep1.jpg" alt="Episode 1: Background and Breakthrough Logic (4m29s)" width="100%"/>
+  </a>
+  <p>
+    <strong>Episode 1: Background and Breakthrough Logic</strong> (<code>4m29s</code>)<br/>
+    Concurrent <code>tiktoken/core.py</code> collision walkthrough, three-stage failure anatomy, artifact-mediated vs. instruction-mediated conditioning, and the two-layer ZDEFC protocol.<br/>
+    <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4"><strong>Watch 1080p MP4</strong></a> | <a href="https://yonganzhang.github.io/ZDEFC/#videos"><strong>Watch with Chapters</strong></a>
+  </p>
+</td>
+<td width="50%" valign="top">
+  <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4">
+    <img src="docs/assets/poster_ep2.jpg" alt="Episode 2: Three-Port Empirical Results (4m17s)" width="100%"/>
+  </a>
+  <p>
+    <strong>Episode 2: Three-Port Empirical Results</strong> (<code>4m17s</code>)<br/>
+    935-episode CooperBench campaign, 100-pair <code>File-OCC-Base</code> granularity control (<code>72</code> rejections, <code>p = 1.00</code>), 12-repo and <code>OOD-25</code> holdout generalization, <code>1.06M</code> token frontier, and <code>70.0%</code> interleaved concurrency.<br/>
+    <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4"><strong>Watch 1080p MP4</strong></a> | <a href="https://yonganzhang.github.io/ZDEFC/#videos"><strong>Watch with Chapters</strong></a>
+  </p>
+</td>
+</tr>
+</table>
 
 ---
 
 <a id="architecture"></a>
 
-## Why Zero-Dialogue Environmental Coordination?
+## Two-Layer Protocol Architecture
 
-Adding a second coding agent to a shared repository routinely scores below a single agent implementing both features sequentially (`Solo`). Across **935 containerized CooperBench episodes**, paired coding breaks down across three sequential stages:
+Across **935 containerized CooperBench episodes**, paired coding agents fail unless three sequential stages—**writing**, **coordination**, and **integration**—are grounded directly in the shared repository rather than peer prose:
 
-1. **Writing stage (coarse file overwrites):** Tracking whole-file snapshots or line ranges overwrites sibling methods in shared modules, triggering post-hoc git merge conflicts on **33/100** `Vanilla Coop` pairs and **45/100** `STORM` pairs (`CooperBench-Lite`).
-2. **Coordination stage (dialogue state drift):** Free-form peer chat becomes a delayed, lossy summary of a mutating syntax tree while consuming context budget needed for code inspection.
-3. **Integration stage (collisions or lock serialization):** Uncoordinated commits collide at three-way merge, whereas pessimistic pre-write scope leases (`Claim Plane`) serialize **96.7%** of static episodes and inflate provider tokens by **+78.2%** (`18.1M` vs. `10.1M` on `Combined-30`).
-
-| Coordination Paradigm / Harness | `Chat = 0` | `Lock-Free` | Writing | Coordination | Integration |
+| Coordination Paradigm / Harness | `Chat = 0` | `Lock-Free` | 1. Writing Stage | 2. Coordination Stage | 3. Integration Stage |
 |---|:---:|:---:|---|---|---|
-| Free-Form Dialogue / Blackboard | — | ✓ | — | Unstructured peer chat | Independent merge |
-| Shared-Workspace Sync (`STORM`) | — | ✓ | File-level view | Implicit conflict notes | Post-hoc 3-way git merge |
-| Pre-Write Authority (`Claim Plane`) | — | — (leases) | Region scope lock | Lease inspection and chat | Independent seal and lease release |
-| `ZDEFC-Base` *(Shared-State Layer)* | **✓** | **✓** | Child-masked `AST-OCC` | Flat `BOFCQ` (`≤ 512` tok) | Symmetric cached barrier |
-| **`ZDEFC` *(+ Swarm-Feedback, Ours)*** | **✓** | **✓** | **Child-masked `AST-OCC`** | **1-Hop Ant and `K_max=2` Firefly** | **Barrier and Termite Mold** |
+| Free-Form Dialogue (`Vanilla Coop`) | — | ✓ | Whole-file overwrite | Unstructured peer chat | Uncoordinated 3-way merge (`33/100` conflicts) |
+| Shared-Workspace Sync (`STORM`) | — | ✓ | File-level snapshot | Implicit conflict notes | Post-hoc 3-way git merge (`45/100` conflicts) |
+| Pre-Write Authority (`Claim Plane`) | — | — *(leases)* | Region scope lock | Lease polling and chat | Sequential lease release (`96.7%` serial) |
+| `File-OCC-Base` *(Whole-File Control)* | **✓** | **✓** | Whole-file SHA-256 `OCC` | Flat `BOFCQ` (`≤ 512` tok) | Symmetric cached barrier (`0/100` conflicts) |
+| `ZDEFC-Base` *(Shared-State Layer)* | **✓** | **✓** | Child-masked `AST-OCC` | Flat `BOFCQ` (`≤ 512` tok) | Symmetric cached barrier (`0/100` conflicts) |
+| **`ZDEFC` *(+ Swarm-Feedback, Ours)*** | **✓** | **✓** | **Child-masked `AST-OCC`** | **1-Hop Ant + `K_max = 2` Firefly** | **Barrier + Termite Living Mold (`0/215` conflicts)** |
 
 > [!IMPORTANT]
-> **Instruction-mediated vs. artifact-mediated conditioning:** Conversational harnesses pass partner updates as prose summaries, forcing coding models to translate natural language back into file paths, symbol signatures, and call-graph invariants. **ZDEFC** routes every signal (`BOFCQ` receipts, Ant dependency alerts, Firefly code beacons, Termite test tracebacks) directly from committed AST units and executable tests, matching the representation space on which coding models are pretrained and reinforced.
+> **Artifact-mediated vs. instruction-mediated conditioning:** Conversational harnesses pass partner updates as natural-language summaries, forcing coding LLMs to translate chat prose back into file paths, symbol signatures, and call-graph invariants. **ZDEFC** derives every coordination signal (`BOFCQ` symbol receipts, Ant dependency alerts, Firefly code snippets, Termite pytest tracebacks) directly from committed AST units and executable tests, matching the representation space on which coding models are pretrained and reinforced.
 
 > [!TIP]
-> **Choosing `File-OCC-Base` vs. full `ZDEFC`:** Language-agnostic `File-OCC-Base` isolates the zero-dialogue shared-state protocol at whole-file granularity and reaches the same **`40/100` (`40.0%`)** `StrictPass` with **`0/100`** post-barrier conflicts and **72 local stale-write rejections** (paired McNemar `p = 1.00`). Adding the Swarm-Feedback Layer (`Ant`, `Firefly`, `Termite`) lifts normal-submitted completions from `32/100` (`File-OCC-Base`) and `28/100` (`ZDEFC-Base`) to **`35/100`**, lowers token cost to **`1.06M` tokens per completed pass** (`0.93M` per strict pass), and resolves **`10/25` (`40.0%`)** on unseen `OOD-25`.
-
----
-
-<a id="walkthrough"></a>
-
-## How ZDEFC Works: Three Progressive Scenarios
-
-Walk through each layer from simplest to deepest in the [Interactive 3-Scenario Comparison Studio](https://yonganzhang.github.io/ZDEFC/#walkthrough):
-
-- **Level 1: [Which edit survives?](https://yonganzhang.github.io/ZDEFC/?level=1#walkthrough)** Two teammates edit sibling methods in `tiktoken/core.py` (with a toggle for same-method collisions): Vanilla Chat wipes out partner code, Pre-Write Lock blocks the second agent, and ZDEFC splices both cleanly in place.
-- **Level 2: [Which argument should I use?](https://yonganzhang.github.io/ZDEFC/?level=2#walkthrough)** Agent A renames a parameter across files (`format_row` -> `export_csv`): old chat causes a `TypeError`, whereas ZDEFC delivers a bounded `BOFCQ` signature digest plus a 1-hop Ant alert only when files depend on the change.
-- **Level 3: [Are we submitting the same tree?](https://yonganzhang.github.io/ZDEFC/?level=3#walkthrough)** Agent A passes a `$50` free-shipping test and submits early while Agent B applies a `$10` coupon: ZDEFC holds A at a 0-token symmetric barrier and triggers Termite's 1-shot regression repair before sealing one identical snapshot.
-
-<div align="center">
-<img src="assets/walkthrough.svg" alt="ZDEFC Concrete Code Walkthrough: Sibling AST-OCC, BOFCQ Digest, and Symmetric Barrier" width="98%"/>
-</div>
-
-Two agents edit sibling methods inside `class Encoding` in `tiktoken/core.py` without locks or peer dialogue:
-
-<table>
-<tr>
-<th width="50%">1. Writing: Child-Masked <code>AST-OCC</code> Sibling Splice</th>
-<th width="50%">2. Coordination: Turn-Start <code>BOFCQ</code> Digest (<code>≤ 512</code> tok, <code>Chat = 0</code>)</th>
-</tr>
-<tr>
-<td>
-
-```python
-# Class shell hashes <CHILD:encode>, <CHILD:decode_batch>
-class Encoding:
-    def encode(self, text: str, ...):        # Agent 1
-+       if transformers:
-+           return self._encode_transformers(text)
-
-    def decode_batch(self, batch, ...):      # Agent 2
-+       if self._use_parallel_pool(len(batch)):
-+           return self._decode_parallel(batch)
-```
-*Agent 1's commit to `encode` leaves Agent 2's read version for `decode_batch` valid. Stale writes return a local `±30`-line `refresh_hint` (`101/101` resolved locally on Lite-100).*
-
-</td>
-<td>
-
-```json
-{
-  "partner_contract_frontier": [{
-    "symbol": "tiktoken/core.py::Encoding.encode:FunctionDef",
-    "status": "verified_pass",
-    "passed": true,
-    "signature": "def encode(self, text: str, *, ...)",
-    "delta": "+    if transformers:\n+        return self._encode_transformers(text)"
-  }],
-  "partner_modified_files": ["tiktoken/core.py"],
-  "partner_status": "active"
-}
-```
-*Coupled 1-hop edits additionally receive `pheromone_alerts` (`γ=0.5, ρ=0.9, θ_τ=0.4`) and a `K_max=2` Firefly live-code beacon.*
-
-</td>
-</tr>
-</table>
-
-3. **Integration (Termite Living Mold and symmetric cached barrier):** When Agent 1 passes public tests and calls `submit`, it suspends at zero token cost (`deferred_barrier: true`) while Termite guards Agent 1's verified invariants (one targeted `termite_repair` prompt with up to 12 test IDs, then non-blocking `termite_warning`). Once Agent 2 passes on the joint tree (memoized by tree SHA-256 for `0.0s` cache hits), both seal identical snapshot `Δ₁ = Δ₂`, yielding **`0/215` post-barrier merge conflicts**.
+> **When to deploy `File-OCC-Base` vs. full `ZDEFC`:** Language-agnostic `File-OCC-Base` requires zero AST parsers and reaches the same **`40/100` (`40.0%`)** `StrictPass` with **`0/100`** post-barrier conflicts and **72 local stale-write rejections** (paired McNemar `p = 1.00` vs. `ZDEFC`). Adding child-masked `AST-OCC` and the Swarm-Feedback Layer (`Ant`, `Firefly`, `Termite`) lifts normal-submitted completions from `32/100` (`File-OCC-Base`) and `28/100` (`ZDEFC-Base`) to **`35/100`**, lowers cost to **`1.06M` tokens per completed pass** (`0.93M` per strict pass), and resolves **`10/25` (`40.0%`)** on unseen `OOD-25`.
 
 ---
 
@@ -210,7 +190,7 @@ Every variant retains the Shared-State Protocol Layer (`ZDEFC-Base`) and achieve
 | **`ZDEFC` (Full)** | None | **15/30 (50.0%, 33.2–66.8%)** | **0** | — | — | 10.1M (`-16.1%`) | 180.6 |
 | `ZDEFC w/o Termite` | Living Mold (Integration) | 13/30 (43.3%, 27.4–60.8%) | **0** | 11 / 13 | 4 / 2 (`0.69`) | 10.5M (`-13.3%`) | 162.5 |
 | `ZDEFC w/o Ant` | 1-Hop Pheromone (Coord.) | 11/30 (36.7%, 21.9–54.5%) | **0** | 11 / 15 | 4 / 0 (`0.13`) | 11.0M (`-8.5%`) | **119.2** |
-| `ZDEFC w/o Firefly` | `K_max=2` Sync (Coord.) | 11/30 (36.7%, 21.9–54.5%) | **0** | 9 / 13 | 6 / 2 (`0.29`) | **9.9M** (`-17.8%`) | 159.9 |
+| `ZDEFC w/o Firefly` | `K_max = 2` Sync (Coord.) | 11/30 (36.7%, 21.9–54.5%) | **0** | 9 / 13 | 6 / 2 (`0.29`) | **9.9M** (`-17.8%`) | 159.9 |
 
 - **Event telemetry:** On `CooperBench-Lite`, ZDEFC triggers `200` Firefly alignments and `55` Termite mold inspections (`3` escalating to 1-shot repair), while all `101/101` in-episode `AST-OCC` stale-write rejections resolve locally via `refresh_hint` (`60` / `22` / `27` on `Combined-30`, and `72` on `File-OCC-Base`).
 
@@ -271,9 +251,9 @@ Expected output:
 ```text
 zdefc_open_source_release/
 ├── assets/
-│   ├── overview.svg                  # Single-clock pure-CSS animated architecture banner
-│   ├── walkthrough.svg               # Single-clock pure-CSS concrete tiktoken/core.py walkthrough
-│   └── results_frontier.svg          # Single-clock pure-CSS 935-episode benchmark snapshot
+│   ├── overview.svg                  # Pure-CSS animated architecture banner
+│   ├── walkthrough.svg               # Pure-CSS concrete tiktoken/core.py walkthrough
+│   └── results_frontier.svg          # Pure-CSS 935-episode benchmark snapshot
 ├── data/
 │   └── figure_data.json              # Canonical 12-repository & Table 2 summary benchmark snapshot
 ├── docs/
@@ -284,7 +264,9 @@ zdefc_open_source_release/
 │       ├── fig2_main_benchmark.png
 │       ├── fig3_generalization_and_interleaving.png
 │       ├── figure_data.json          # Synced copy verified by reproduce_tables_and_figs.sh
-│       └── overview.svg              # Synced copy verified by reproduce_tables_and_figs.sh
+│       ├── overview.svg              # Synced copy verified by reproduce_tables_and_figs.sh
+│       ├── poster_ep1.jpg            # 16:9 poster frame for Episode 1 walkthrough video
+│       └── poster_ep2.jpg            # 16:9 poster frame for Episode 2 empirical results video
 ├── Dockerfile                        # Reproducible Python 3.11 + matplotlib/numpy/pillow environment
 ├── LICENSE                           # MIT License
 ├── reproduce_tables_and_figs.sh      # Asset sync & benchmark invariant verification script
