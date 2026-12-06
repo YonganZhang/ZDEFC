@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/zdefc_mascot.png" width="136" alt="ZDEFC Zero-Dialogue Mascot"/>
+  <img src="assets/zdefc_mascot.png" width="260" alt="ZDEFC Zero-Dialogue Mascot"/>
 </p>
 
 <h1 align="center">ZDEFC</h1>
