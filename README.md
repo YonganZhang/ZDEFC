@@ -2,6 +2,8 @@
 
 <p align="center"><b>Stigmergic Code Integration: Zero-Dialogue Environmental Fields for Concurrent Multi-Agent Software Engineering</b></p>
 
+<p align="center"><b>Zero-dialogue multi-agent coding.</b> Peer chat drifts and file locks stall—ZDEFC coordinates concurrent coding agents directly through the live repository itself.</p>
+
 <p align="center">Anonymous Authors &nbsp;&nbsp;|&nbsp;&nbsp; Double-Anonymous Review Artifact for ACM TOSEM</p>
 
 <p align="center">

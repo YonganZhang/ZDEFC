@@ -5,12 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZDEFC — Zero-dialogue multi-agent coding</title>
 <meta name="description" content="Zero-Dialogue Environmental Field Coordination (ZDEFC): concurrent multi-agent software engineering coordinated directly through the shared repository AST.">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('assets/fonts/plus-jakarta-sans-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('assets/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('assets/fonts/jetbrains-mono-greek.woff2') format('woff2');
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+  }
   :root {
     --white: #FFFFFF;
     --surface: #F5F5F7;
     --surface-hover: #EBEBED;
     --ink: #1D1D1F;
+    --h2-teal: #0E7490;
+    --h3-caramel: #A64B2A;
+    --code-mint-bg: #E6F4EA;
+    --code-mint-fg: #137333;
     --secondary: #6E6E73;
     --tertiary: #86868B;
     --blue: #0071E3;
@@ -22,8 +68,8 @@
     --red: #C9342B;
     --red-soft: #FDECEB;
     --hairline: rgba(0, 0, 0, 0.08);
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
-    --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Display", "SF Pro Text", sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
     --stage-w: 1040px;
   }
 
@@ -44,6 +90,21 @@
   a:hover { text-decoration: underline; }
   :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
   section[id], div[id] { scroll-margin-top: 56px; }
+
+  /* Hierarchical Semantic Markdown Colors */
+  :not(pre):not(.cmd-bar) > code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    font-weight: 500;
+    background: var(--code-mint-bg);
+    color: var(--code-mint-fg);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  p strong, li strong, figcaption strong, td strong {
+    color: var(--h3-caramel);
+    font-weight: 600;
+  }
 
   /* Apple Frosted Navigation Bar */
   .global-nav {
@@ -113,22 +174,25 @@
   /* Centered Section Headers */
   .sec-head {
     text-align: center;
-    max-width: 720px;
+    max-width: 760px;
     margin: 0 auto 48px;
   }
   .sec-head h2 {
-    font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+    font-size: clamp(2.05rem, 3.1vw, 2.65rem);
     font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
-    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.16;
+    color: var(--h2-teal);
     margin: 0 0 14px;
   }
-  .sec-head h2 span.muted { color: var(--secondary); }
+  .sec-head h2 span.muted {
+    display: block;
+    color: var(--secondary);
+  }
   .sec-head p {
-    font-size: 1.18rem;
-    line-height: 1.47;
-    letter-spacing: -0.01em;
+    font-size: 1.14rem;
+    line-height: 1.52;
+    letter-spacing: 0;
     color: var(--secondary);
     margin: 0;
   }
@@ -147,23 +211,23 @@
     font-size: 0.92rem;
     font-weight: 600;
     color: var(--secondary);
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
     margin: 0 0 8px;
   }
   .hero-copy h1 {
     font-size: clamp(2.4rem, 3.45vw, 3.1rem);
     font-weight: 700;
-    letter-spacing: -0.034em;
-    line-height: 1.08;
+    letter-spacing: -0.022em;
+    line-height: 1.1;
     color: var(--ink);
     margin: 0 0 12px;
   }
   .hero-copy p {
-    font-size: 1.16rem;
-    line-height: 1.45;
-    letter-spacing: -0.012em;
+    font-size: 1.14rem;
+    line-height: 1.52;
+    letter-spacing: 0;
     color: var(--secondary);
-    max-width: 620px;
+    max-width: 720px;
     margin: 0 auto 20px;
   }
   .hero-actions {
@@ -392,11 +456,11 @@
   .status-chip.bad { background: var(--red-soft); color: var(--red); }
 
   .demo-headline {
-    font-size: 1.42rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.24;
-    color: var(--ink);
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    line-height: 1.26;
+    color: var(--h3-caramel);
     margin: 0;
   }
   .demo-sub {
@@ -558,9 +622,9 @@
   }
   .pillar h3 {
     font-size: 1.18rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.015em;
-    color: var(--ink);
+    color: var(--h3-caramel);
     margin: 0 0 8px;
   }
   .pillar p {
@@ -599,7 +663,7 @@
     line-height: 1.48;
     color: var(--secondary);
   }
-  .fig-plate figcaption strong { color: var(--ink); font-weight: 600; }
+  .fig-plate figcaption strong { color: var(--h3-caramel); font-weight: 600; }
 
   /* Expandable Scientific Data Drawer */
   details.data-drawer {
@@ -728,6 +792,7 @@
     font-size: 2.2rem;
     font-weight: 700;
     letter-spacing: -0.028em;
+    color: var(--h2-teal);
     margin: 0 0 10px;
   }
   .repro-wrap p {
@@ -888,7 +953,7 @@
     <div class="hero-copy">
       <p class="hero-eyebrow">Zero-Dialogue Environmental Field Coordination</p>
       <h1>Zero-dialogue multi-agent coding.</h1>
-      <p>Two AI engineers edit the same repository in parallel, coordinated silently through the syntax tree itself.</p>
+      <p>Peer chat drifts and file locks stall—ZDEFC coordinates concurrent coding agents directly through the live repository itself.</p>
       <div class="hero-actions">
         <button class="btn-pill primary" type="button" onclick="playCinema(0)">Watch the film</button>
         <a class="btn-pill secondary" href="#walkthrough">Try interactive demo</a>
@@ -935,7 +1000,7 @@
     <div class="container">
       <div class="sec-head">
         <h2>Zero dialogue. Zero locks. <span class="muted">Code coordinates itself.</span></h2>
-        <p>When agents coordinate through the live repository instead of chat, overwrites and lock queues disappear.</p>
+        <p>With <code>Chat = 0</code>, concurrent agents read and commit directly against live AST slots instead of trading prose or waiting in lock queues.</p>
       </div>
 
       <div class="demo-toolbar">
@@ -957,7 +1022,7 @@
           <div class="demo-top-group">
             <span class="status-chip good" id="demo-chip">Merged cleanly</span>
             <h3 class="demo-headline" id="demo-headline">Both methods splice into one syntax tree.</h3>
-            <p class="demo-sub" id="demo-sub">Child-masked AST hashing lets Agent A edit encode() while Agent B edits decode_batch() without locks.</p>
+            <p class="demo-sub" id="demo-sub">Child-masked <code>AST-OCC</code> hashing lets Agent A edit <code>encode()</code> while Agent B edits <code>decode_batch()</code> in parallel.</p>
           </div>
 
           <div class="demo-svg-card" id="demo-svg"></div>
@@ -998,15 +1063,15 @@
       <div class="pillars">
         <div class="pillar">
           <h3>Child-Masked AST-OCC</h3>
-          <p>Class shells hash method slots independently so sibling edits splice in place, while true same-method clashes return a local 30-line refresh hint.</p>
+          <p>Class shells hash <code>&lt;CHILD&gt;</code> method slots independently so sibling edits splice in place, while true same-method clashes return a local 30-line <code>refresh_hint</code>.</p>
         </div>
         <div class="pillar">
           <h3>Bounded Frontier Digest</h3>
-          <p>Each turn opens with a compact 512-token receipt of verified partner signatures, paired with 1-hop Ant alerts and Firefly code snippets when APIs change.</p>
+          <p>Each turn opens with a compact 512-token <code>BOFCQ</code> receipt of verified partner signatures, paired with 1-hop <strong>Ant</strong> alerts and <strong>Firefly</strong> snippets when APIs change.</p>
         </div>
         <div class="pillar">
           <h3>Symmetric Test Barrier</h3>
-          <p>An early-finishing agent pauses at zero token cost while Termite guards its passing tests until both features pass on one identical snapshot.</p>
+          <p>An early-finishing agent pauses at zero token cost while <strong>Termite</strong> guards its passing tests until both features pass on one identical snapshot.</p>
         </div>
       </div>
     </div>
@@ -1358,7 +1423,7 @@ function makeDiagram(aText, bText, boxTitle, boxSub, tone) {
     warn: { bg: '#FFF4E5', stroke: '#B25900', fg: '#B25900' },
     bad:  { bg: '#FDECEB', stroke: '#C9342B', fg: '#C9342B' }
   }[tone];
-  return `<svg viewBox="0 0 440 112" aria-hidden="true">
+  return `<svg viewBox="0 0 440 112" aria-hidden="true" style="font-family:var(--font-sans)">
     <rect x="6" y="14" width="160" height="34" rx="10" fill="#FFFFFF" stroke="rgba(0,0,0,0.12)"/>
     <text x="86" y="35" text-anchor="middle" font-size="11.2" font-weight="600" fill="#1D1D1F">${aText}</text>
     <rect x="6" y="64" width="160" height="34" rx="10" fill="#FFFFFF" stroke="rgba(0,0,0,0.12)"/>
@@ -1367,7 +1432,7 @@ function makeDiagram(aText, bText, boxTitle, boxSub, tone) {
     <line x1="168" y1="81" x2="204" y2="64" stroke="${palette.stroke}" stroke-width="1.8" stroke-dasharray="${tone === 'warn' ? '4 3' : 'none'}"/>
     <rect x="206" y="18" width="228" height="76" rx="14" fill="${palette.bg}" stroke="${palette.stroke}" stroke-width="1.4"/>
     <text x="320" y="50" text-anchor="middle" font-size="12.2" font-weight="700" fill="${palette.fg}">${boxTitle}</text>
-    <text x="320" y="71" text-anchor="middle" font-family="monospace" font-size="10.6" fill="#1D1D1F">${boxSub}</text>
+    <text x="320" y="71" text-anchor="middle" style="font-family:var(--font-mono)" font-size="10.4" fill="#1D1D1F">${boxSub}</text>
   </svg>`;
 }
 
@@ -1385,7 +1450,7 @@ function getDemoView() {
         chip: s < 3 ? 'Stale file cache' : 'Overwrite conflict',
         tone: s < 3 ? 'warn' : 'bad',
         headline: s < 3 ? 'Prose lags behind live code.' : 'Stale save wipes out partner feature.',
-        sub: 'Both agents cache the whole file at c0; when Agent B saves from its stale copy, Agent A’s method is erased.',
+        sub: 'Both agents cache the whole file at <code>c0</code>; when Agent B saves from its stale copy, Agent A’s method is erased.',
         svg: makeDiagram('Agent A: encode()', 'Agent B: ' + fnB, s < 3 ? 'Snapshot c0 diverging' : '3-way merge conflict', s < 3 ? '"Updated core.py"' : '33–45/100 Lite conflicts', s < 3 ? 'warn' : 'bad'),
         code: s < 3
           ? `<span class="ln-muted"># Both agents cache whole-file snapshot c0</span>\nclass Encoding:\n    def encode(self, text):\n<span class="ln-add">+       if tr: return self._tr(text)  # Agent A</span>`
@@ -1404,7 +1469,7 @@ function getDemoView() {
         chip: unl ? 'Saved sequentially' : 'Partner blocked',
         tone: 'warn',
         headline: unl ? 'Safe, but strictly one at a time.' : 'Whole-file lease leaves Agent B idle.',
-        sub: 'Locking prevents overwrites by serializing 96.7% of static episodes and inflating token cost by +78.2%.',
+        sub: 'Locking prevents overwrites by serializing <strong>96.7%</strong> of static episodes and inflating token cost by <strong>+78.2%</strong>.',
         svg: makeDiagram('Agent A: holds lease', unl ? 'Agent B: re-reads' : 'Agent B: waiting', unl ? 'Sequential execution' : '96.7% episodes serial', unl ? '+78.2% token overhead' : 'DENIED (held by Agent A)', 'warn'),
         code: unl
           ? `release_claim("A", "tiktoken/core.py")\nread_file("B", "tiktoken/core.py")\n<span class="ln-warn">edit_file("B", "${fnB}")  # 0% parallel</span>`
@@ -1423,8 +1488,8 @@ function getDemoView() {
       tone: 'good',
       headline: clash ? 'Same-method clash resolved locally.' : 'Both methods splice into one syntax tree.',
       sub: clash
-        ? 'AST-OCC catches stale node hashes at commit and returns a 30-line live hint (101/101 recovered in place).'
-        : 'Child-masked AST hashing lets Agent A edit encode() while Agent B edits decode_batch() in parallel.',
+        ? '<code>AST-OCC</code> catches stale node hashes at commit and returns a 30-line live <code>refresh_hint</code> (<strong>101/101</strong> recovered in place).'
+        : 'Child-masked <code>AST-OCC</code> hashing lets Agent A edit <code>encode()</code> while Agent B edits <code>decode_batch()</code> in parallel.',
       svg: makeDiagram('Agent A: encode()', 'Agent B: ' + fnB, clash ? '101/101 local recovery' : 'AST sibling splice', clash ? 'refresh_hint (±30 lines)' : '0 / 215 merge conflicts', 'good'),
       code: s === 1
         ? `class Encoding:  <span class="ln-muted"># independent AST slots</span>\n    &lt;CHILD:encode&gt;        <span class="ln-muted"># sha: 4a19</span>\n    &lt;CHILD:decode_batch&gt;  <span class="ln-muted"># sha: 8c02</span>`
@@ -1446,7 +1511,7 @@ function getDemoView() {
         chip: 'Runtime TypeError',
         tone: 'bad',
         headline: 'Stale chat message breaks caller.',
-        sub: 'Agent A mentioned sep="," earlier in chat, then committed delimiter="," in format_row().',
+        sub: 'Agent A mentioned <code>sep=","</code> earlier in chat, then committed <code>delimiter=","</code> in <code>format_row()</code>.',
         svg: makeDiagram('format.py: delimiter', 'Chat: "use sep"', 'TypeError at runtime', "unexpected keyword 'sep'", 'bad'),
         code: `<span class="ln-muted"># Stale chat: "Pass sep=',' to format_row"</span>\ndef export_csv(row):\n<span class="ln-del">    return format_row(row, sep=",")</span>\n<span class="ln-del"># TypeError: unexpected keyword 'sep'</span>`,
         foot: 'Instruction prose drifts from AST',
@@ -1462,7 +1527,7 @@ function getDemoView() {
         chip: 'No signature signal',
         tone: 'warn',
         headline: 'File locks carry zero API signatures.',
-        sub: 'Leases track who holds format.py, forcing Agent B to spend extra turns reading peer files.',
+        sub: 'Leases track who holds <code>format.py</code>, forcing Agent B to spend extra turns reading peer files.',
         svg: makeDiagram('format.py: unlocked', 'export_csv.py: blind', 'No parameter metadata', 'Extra read_file() turn', 'warn'),
         code: `inspect_claims()  <span class="ln-muted"># {"format.py": "free"}</span>\n<span class="ln-warn">read_file("format.py")  # extra turn</span>\nreturn format_row(row, delimiter=",")`,
         foot: 'Locks guard regions, not interfaces',
@@ -1477,7 +1542,7 @@ function getDemoView() {
       chip: 'Aligned on first try',
       tone: 'good',
       headline: 'Live signature arrives automatically.',
-      sub: 'A 512-token BOFCQ digest and 1-hop Ant alert deliver the verified delimiter="," signature at turn start.',
+      sub: 'A 512-token <code>BOFCQ</code> digest and 1-hop <strong>Ant</strong> alert deliver the verified <code>delimiter=","</code> signature at turn start.',
       svg: makeDiagram('format.py: verified', 'Ant 1-hop import edge', 'First-try call alignment', 'delimiter: str = ","', 'good'),
       code: `<span class="ln-muted"># BOFCQ + Ant: format_row(*, delimiter)</span>\ndef export_csv(row):\n<span class="ln-add">    return format_row(row, delimiter=",")</span>\n<span class="ln-muted"># Passes integration on first edit</span>`,
       foot: '+2 net pairs each on jinja and dspy',
@@ -1494,7 +1559,7 @@ function getDemoView() {
       chip: 'Silent regression',
       tone: 'bad',
       headline: 'Early exit misses cross-feature bug.',
-      sub: 'Agent A passes the $50 free-shipping test and exits; Agent B’s $10 coupon drops total to $45 and charges $5 shipping.',
+      sub: 'Agent A passes the <strong>$50</strong> free-shipping test and exits; Agent B’s <strong>$10</strong> coupon drops total to $45 and charges $5 shipping.',
       svg: makeDiagram('Agent A: exited early', 'Agent B: $55 - $10 = $45', 'Broken $50 shipping rule', 'got $5 fee, expected $0', 'bad'),
       code: `def checkout(cart, coupon=10):\n    cart.total = cart.subtotal - coupon  <span class="ln-muted"># 45</span>\n<span class="ln-del">    fee = shipping_fee(cart.total)       # $5!</span>\n<span class="ln-del"># FAIL test_free_shipping: expected $0</span>`,
       foot: 'Separate trees miss joint test regressions',
@@ -1512,8 +1577,8 @@ function getDemoView() {
     tone: fixed ? 'good' : 'warn',
     headline: fixed ? 'Both features pass on one tree.' : 'Symmetric barrier catches the $5 bug.',
     sub: fixed
-      ? 'Agent B passes original cart.subtotal ($55); SHA-256 cache hits in 0.0s and both agents seal Δ₁ = Δ₂.'
-      : 'Agent A pauses at 0 tokens/turn while Termite runs A’s frozen test and hands Agent B one targeted repair prompt.',
+      ? 'Agent B passes original <code>cart.subtotal</code> ($55); <code>SHA-256</code> cache hits in <strong>0.0s</strong> and both agents seal <code>Δ₁ = Δ₂</code>.'
+      : 'Agent A pauses at 0 tokens/turn while <strong>Termite</strong> runs A’s frozen test and hands Agent B one targeted repair prompt.',
     svg: makeDiagram('Agent A: 0-tok barrier', fixed ? 'Agent B: subtotal $55' : 'Agent B: total $45', fixed ? 'Sealed Δ₁ = Δ₂ (0 conflicts)' : 'Termite 1-shot guard', fixed ? '35/100 normal submissions' : 'expected $0, got $5', fixed ? 'good' : 'warn'),
     code: fixed
       ? `def checkout(cart, coupon=10):\n    cart.total = cart.subtotal - coupon\n<span class="ln-add">    fee = shipping_fee(cart.subtotal)  # $0</span>\n<span class="ln-add"># Both suites green (sha256: 9f4c2e8a)</span>`
@@ -1531,7 +1596,7 @@ function renderDemo() {
   chip.className = 'status-chip ' + v.tone;
   chip.textContent = v.chip;
   document.getElementById('demo-headline').textContent = v.headline;
-  document.getElementById('demo-sub').textContent = v.sub;
+  document.getElementById('demo-sub').innerHTML = v.sub;
   document.getElementById('demo-svg').innerHTML = v.svg;
   document.getElementById('demo-file').textContent = v.file;
   document.getElementById('demo-meta').textContent = v.meta;
