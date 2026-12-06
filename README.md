@@ -3,14 +3,35 @@
 </p>
 
 <p align="center">
-  <a href="docs/assets/ZDEFC_TOSEM_Manuscript.pdf"><img src="assets/badge_paper.svg" alt="Paper PDF (22 pp.)"></a>
-  <a href="https://yonganzhang.github.io/ZDEFC/"><img src="assets/badge_website.svg" alt="Interactive Website"></a>
-  <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4"><img src="assets/badge_film1.svg" alt="Part 1: The Idea (4:29)"></a>
-  <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4"><img src="assets/badge_film2.svg" alt="Part 2: The Proof (4:17)"></a>
-  <a href="#quick-start"><img src="assets/badge_docker.svg" alt="Docker + CLI Artifact"></a>
+  <a href="docs/assets/ZDEFC_TOSEM_Manuscript.pdf"><img alt="ACM TOSEM Paper" src="https://img.shields.io/badge/ACM%20TOSEM-Paper%20(22%20pp.)-B31B1B?style=for-the-badge&logo=acm&logoColor=white"></a>
+  <a href="https://yonganzhang.github.io/ZDEFC/"><img alt="Project Website" src="https://img.shields.io/badge/Website-Interactive%20Demo-0E7490?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4"><img alt="Video Part 1" src="https://img.shields.io/badge/Video%201-The%20Idea%20(4:29)-A64B2A?style=for-the-badge&logo=youtube&logoColor=white"></a>
+  <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4"><img alt="Video Part 2" src="https://img.shields.io/badge/Video%202-The%20Proof%20(4:17)-137333?style=for-the-badge&logo=youtube&logoColor=white"></a>
 </p>
 
-## Video Overview
+<p align="center">
+  <img alt="Zero Dialogue" src="https://img.shields.io/badge/Peer%20Chat-0%20Messages-0E7490?style=flat-square&logo=wechat&logoColor=white">
+  <img alt="Lock-Free" src="https://img.shields.io/badge/Concurrency-Lock--Free%20AST--OCC-137333?style=flat-square&logo=git&logoColor=white">
+  <img alt="Merge Conflicts" src="https://img.shields.io/badge/Post--Barrier%20Conflicts-0%20%2F%20215-2ea44f?style=flat-square&logo=githubactions&logoColor=white">
+  <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-Reproducible-2496ED?style=flat-square&logo=docker&logoColor=white">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-6E6E73?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <b>🧭 Quick Navigation:</b>&nbsp;
+  <a href="#-video-overview">🎬 Video Overview</a> &nbsp;·&nbsp;
+  <a href="#-abstract">📄 Abstract</a> &nbsp;·&nbsp;
+  <a href="#-quick-overview">⚡ Quick Overview</a> &nbsp;·&nbsp;
+  <a href="#quick-start">🚀 Quick Start</a> &nbsp;·&nbsp;
+  <a href="#-how-zdefc-works">🔬 How It Works</a> &nbsp;·&nbsp;
+  <a href="#-benchmark-results">📊 Results</a> &nbsp;·&nbsp;
+  <a href="#-citation">📚 Citation</a>
+</p>
+
+---
+
+## 🎬 Video Overview
 
 <p align="center">
   <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4">
@@ -24,11 +45,11 @@
   </a>
 </p>
 
-## Abstract
+## 📄 Abstract
 
 Existing multi-agent coding harnesses rely on natural-language chat (which drifts from live code) or pre-write file locks (which serialize 96.7% of runs). **ZDEFC** eliminates both—coordinating concurrent coding agents directly through the live repository syntax tree, bounded contract digests, and test-guarded barriers.
 
-### ✨ At a Glance
+## ⚡ Quick Overview
 
 | | Capability |
 |---|---|
