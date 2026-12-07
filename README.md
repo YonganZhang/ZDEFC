@@ -32,6 +32,7 @@
   <a href="#walkthrough">🛠️ Live Clashes</a> &nbsp;·&nbsp;
   <a href="#results">📊 Benchmark</a> &nbsp;·&nbsp;
   <a href="#quick-start">🚀 Quick Start</a> &nbsp;·&nbsp;
+  <a href="#faq">❓ FAQ</a> &nbsp;·&nbsp;
   <a href="#citation">📚 Citation</a>
 </p>
 
@@ -57,6 +58,8 @@
     <img src="docs/assets/poster_ep2_play.jpg" width="100%" alt="Part 2: Experimental Results"/>
   </a>
 </p>
+
+<a id="abstract"></a>
 
 ## 📄 Abstract
 
@@ -333,14 +336,15 @@ assert ok_a and ok_b and seal["post_barrier_conflicts"] == 0
 | `scripts/zdefc_demo.py` | Dependency-free reference implementation and CLI walkthrough of `AST-OCC`, `BOFCQ`, and the symmetric barrier |
 | `scripts/make_figures.py` | Deterministic generator building embedded-font pure-CSS animated SVGs from `data/figure_data.json` |
 | `reproduce_tables_and_figs.sh` | One-command asset synchronization, XML/SVG check, CLI smoke test, and benchmark invariant verifier |
-| `Dockerfile` | Deterministic Python 3.11 container image running `reproduce_tables_and_figs.sh` |
+| `DATA_CARD.md` | 935-episode campaign accounting, metric definitions, and licensing card |
+| `environment.yml` / `Dockerfile` | Conda environment specification and deterministic Python 3.11 container image |
 | `README.zh-CN.md` | Full Simplified Chinese documentation |
 
 </details>
 
 ---
 
-<a id="citation"></a>
+<a id="faq"></a>
 
 ## ❓ FAQ & Troubleshooting
 
@@ -359,8 +363,10 @@ Hazard-free Python modules use child-masked `AST-OCC` and 1-hop `Ant` call-graph
 <details>
 <summary><b>Where are the dataset schema and 935-episode accounting definitions documented?</b></summary>
 
-See [`DATA_CARD.md`](DATA_CARD.md) for the complete campaign breakdown, metric definitions, and `environment.yml` / `Dockerfile` setup.
+See [`DATA_CARD.md`](DATA_CARD.md) for the complete campaign breakdown, metric definitions, and [`environment.yml`](environment.yml) / [`Dockerfile`](Dockerfile) setup.
 </details>
+
+<a id="citation"></a>
 
 ## 📚 Citation
 

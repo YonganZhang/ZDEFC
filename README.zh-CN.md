@@ -32,6 +32,7 @@
   <a href="#walkthrough">🛠️ 冲突实战</a> &nbsp;·&nbsp;
   <a href="#results">📊 评测结果</a> &nbsp;·&nbsp;
   <a href="#quick-start">🚀 快速开始</a> &nbsp;·&nbsp;
+  <a href="#faq">❓ 常见问题</a> &nbsp;·&nbsp;
   <a href="#citation">📚 引用格式</a>
 </p>
 
@@ -57,6 +58,8 @@
     <img src="docs/assets/poster_ep2_play.jpg" width="100%" alt="Part 2: Experimental Results"/>
   </a>
 </p>
+
+<a id="abstract"></a>
 
 ## 📄 核心摘要
 
@@ -333,14 +336,15 @@ assert ok_a and ok_b and seal["post_barrier_conflicts"] == 0
 | `scripts/zdefc_demo.py` | 零外部依赖的 `AST-OCC`、`BOFCQ` 与对称屏障参考实现及命令行演示工具 |
 | `scripts/make_figures.py` | 从 `data/figure_data.json` 确定性生成全部内嵌字体动态 SVG 的构建脚本 |
 | `reproduce_tables_and_figs.sh` | 一键执行资源同步检查、SVG 解析校验、CLI 冒烟测试与论文统计不变量核验 |
-| `Dockerfile` | 确定性 Python 3.11 复现容器定义文件 |
+| `DATA_CARD.md` | 935 轮评测口径、核心指标定义与数据许可卡片 |
+| `environment.yml` / `Dockerfile` | Conda 环境配置清单与确定性 Python 3.11 复现容器定义文件 |
 | `README.md` | 英文默认主文档 |
 
 </details>
 
 ---
 
-<a id="citation"></a>
+<a id="faq"></a>
 
 ## ❓ 常见问题与排障（FAQ & Troubleshooting）
 
@@ -359,8 +363,10 @@ assert ok_a and ok_b and seal["post_barrier_conflicts"] == 0
 <details>
 <summary><b>935 回合评测口径与环境配置在哪里查看？</b></summary>
 
-详见 [`DATA_CARD.md`](DATA_CARD.md) 与 [`environment.yml`](environment.yml)。
+详见 [`DATA_CARD.md`](DATA_CARD.md)、[`environment.yml`](environment.yml) 与 [`Dockerfile`](Dockerfile)。
 </details>
+
+<a id="citation"></a>
 
 ## 📚 引用格式
 

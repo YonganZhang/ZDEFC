@@ -8,7 +8,7 @@ This replication package accompanies **Stigmergic Code Integration: Zero-Dialogu
 | Campaign | Scale | Harnesses / Arms Evaluated | Purpose |
 |---|---:|---|---|
 | **CooperBench-Lite** | 100 pairs × 5 arms = 500 | `Vanilla Coop`, `STORM`, `ZDEFC-Base`, `File-OCC-Base`, `ZDEFC` (Full) | Main conflict-free resolution, granularity control, and cost Pareto frontier |
-| **Combined-30 (3-Vendor)** | 30 pairs × 4 arms × 3 backbones = 360 | `Solo`, `Claim Plane`, `ZDEFC-Base`, `ZDEFC` across DeepSeek, Claude, Gemini | Cross-backbone universality, lock serialization (`96.7%`), and interleaved concurrency |
+| **Combined-30 (3-Vendor & Ablations)** | 30 pairs × 12 configurations = 360 | `DeepSeek Flash` (6 baselines: `Solo`, `Vanilla Coop`, `STORM`, `Claim Plane`, `Shared Ledger`, `ZDEFC` + 3 leave-one-out `Swarm-Feedback` ablations: `w/o Termite`, `w/o Ant`, `w/o Firefly`), `Claude Sonnet 4.5` (`Vanilla Coop`, `ZDEFC`), `Gemini 3 Flash` (`ZDEFC`) | Cross-backbone universality, lock serialization (`96.7%`), mechanism attribution, and interleaved concurrency |
 | **Task-Disjoint OOD-25** | 25 pairs × 3 arms = 75 | `Vanilla Coop`, `STORM`, `ZDEFC` (Full) | Unseen holdout task generalization (`p = 0.016` vs. `STORM`) |
 
 ## 3. Core Metrics & Definitions
