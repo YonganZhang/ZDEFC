@@ -342,6 +342,26 @@ assert ok_a and ok_b and seal["post_barrier_conflicts"] == 0
 
 <a id="citation"></a>
 
+## ❓ FAQ & Troubleshooting
+
+<details>
+<summary><b>Can I run the core ZDEFC demos without Docker or API keys?</b></summary>
+
+Yes. `python3 scripts/zdefc_demo.py --mode splice` and `bash reproduce_tables_and_figs.sh` use only the Python 3.11 standard library and run completely offline in under 2 seconds.
+</details>
+
+<details>
+<summary><b>How does ZDEFC handle non-Python repositories (e.g., Go or Rust)?</b></summary>
+
+Hazard-free Python modules use child-masked `AST-OCC` and 1-hop `Ant` call-graph alerts. Go, Rust, class containers, and dynamic Python constructs automatically fall back to whole-file `SHA-256` optimistic concurrency control (`File-OCC`), preserving zero post-barrier merge conflicts.
+</details>
+
+<details>
+<summary><b>Where are the dataset schema and 935-episode accounting definitions documented?</b></summary>
+
+See [`DATA_CARD.md`](DATA_CARD.md) for the complete campaign breakdown, metric definitions, and `environment.yml` / `Dockerfile` setup.
+</details>
+
 ## 📚 Citation
 
 ```bibtex

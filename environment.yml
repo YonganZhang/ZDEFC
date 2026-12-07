@@ -1,0 +1,12 @@
+name: zdefc
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - pytest>=8.0
+      - tree-sitter>=0.21
+      - matplotlib>=3.8
+      - numpy>=1.26

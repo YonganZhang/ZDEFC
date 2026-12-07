@@ -342,6 +342,26 @@ assert ok_a and ok_b and seal["post_barrier_conflicts"] == 0
 
 <a id="citation"></a>
 
+## ❓ 常见问题与排障（FAQ & Troubleshooting）
+
+<details>
+<summary><b>没有 Docker 或大模型 API Key 可以运行核心演示吗？</b></summary>
+
+可以。`python3 scripts/zdefc_demo.py --mode splice` 与 `bash reproduce_tables_and_figs.sh` 仅依赖 Python 3.11 标准库，2 秒内即可完全离线跑通。
+</details>
+
+<details>
+<summary><b>遇到 Go、Rust 或动态 Python 仓库时 ZDEFC 如何处理？</b></summary>
+
+标准 Python 模块自动启用子节点掩码 `AST-OCC` 与一跳 `Ant` 依赖提醒；Go、Rust 及动态构造自动平滑回退到整文件 `SHA-256` 乐观并发控制（`File-OCC`），同样保证屏障后零合并冲突。
+</details>
+
+<details>
+<summary><b>935 回合评测口径与环境配置在哪里查看？</b></summary>
+
+详见 [`DATA_CARD.md`](DATA_CARD.md) 与 [`environment.yml`](environment.yml)。
+</details>
+
 ## 📚 引用格式
 
 ```bibtex
