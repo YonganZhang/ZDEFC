@@ -5,6 +5,7 @@
 <p align="center">
   <a href="docs/assets/ZDEFC_TOSEM_Manuscript.pdf"><img alt="ACM TOSEM Paper" src="https://img.shields.io/badge/ACM%20TOSEM-Paper%20(22%20pp.)-B31B1B?style=for-the-badge&logo=acm&logoColor=white"></a>
   <a href="https://yonganzhang.github.io/ZDEFC/"><img alt="Project Website" src="https://img.shields.io/badge/Website-Interactive%20Demo-0E7490?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://yonganzhang.github.io/"><img alt="Author Homepage" src="https://img.shields.io/badge/Author%20Homepage-yonganzhang.github.io-1D1D1F?style=for-the-badge&logo=homepage&logoColor=white"></a>
   <a href="https://st.yongan.site/share-bj/zdefc-ep1-en.mp4"><img alt="Video Part 1" src="https://img.shields.io/badge/Video%201-The%20Idea%20(4:29)-A64B2A?style=for-the-badge&logo=youtube&logoColor=white"></a>
   <a href="https://st.yongan.site/share-bj/zdefc-ep2-en.mp4"><img alt="Video Part 2" src="https://img.shields.io/badge/Video%202-The%20Proof%20(4:17)-137333?style=for-the-badge&logo=youtube&logoColor=white"></a>
 </p>
